@@ -1,0 +1,306 @@
+# 欄位說明見 CLAUDE.md。counts = 拍數（72 BPM，1 拍 0.83 秒）。
+- id: mv010
+  title: 雪夜街角
+  type: view
+  at: [6.2, 11.2, 3.6]
+  look: [-1.6, 2.6, 1.7]
+  lens: 28
+  subjects: [cat, pass_man, walker]
+  ref: street
+  counts: 5
+  action: 聖誕前夕的雪夜街角，路燈與對街窗戶亮著暖光。撐傘的情侶、遛狗的人各走各的，路邊有雪人與紅色郵筒。咖啡廳的大窗最亮，一隻橘貓獨自坐在窗前的雪地上。
+  move: 從路燈高度緩慢下降並推近
+  emotion: 熱鬧裡的孤單
+  music: 風聲後，鋼琴單音前奏
+  cut: 由黑淡入
+- id: mv020
+  title: 沒人停下
+  type: insert
+  subjects: [cat, dog]
+  from: 330
+  height: 0.55
+  fill: 0.62
+  lens: 45
+  ref: street
+  counts: 3
+  action: 貼近地面的高度。遛狗的人從後方走過，狗回頭看了貓一眼，被牽繩帶走。橘貓身上積著一點雪，沒有動。
+  move: 低角度固定，路人從右往左穿過
+  emotion: 被忽略
+  music: 前奏第二句，每拍一音
+  cut: 硬切，對在小節第一拍
+- id: mv030
+  title: 窗外的觀眾
+  type: view
+  at: [0.20, 8.0, 1.35]
+  look: [0.08, 2.4, 1.05]
+  lens: 34
+  subjects: [cat, ann, ben]
+  ref: street
+  counts: 4
+  action: 從貓的背後看向窗內。暖黃的窗裡，Ann 和 Ben 對坐，誰也沒有說話。貓的耳朵轉向他們。
+  move: 緩慢往窗戶推近，焦點由貓移到兩人
+  emotion: 溫暖，但隔著玻璃
+  music: 低音進入
+  cut: 硬切，視線接續
+- id: mv040
+  title: 店裡的日常
+  type: view
+  at: [-3.0, -3.0, 1.70]
+  look: [1.5, 0.75, 1.05]
+  lens: 24
+  subjects: [barista, child, ann, ben]
+  cross_axis: true
+  counts: 4
+  action: 由窗外進到店內。店員從吧檯遞出熱可可，小女孩踮腳等著，媽媽在一旁笑。遠處窗邊，Ann 和 Ben 的桌子特別安靜。
+  move: 由吧檯緩慢橫移到窗邊那一桌
+  emotion: 別人的快樂
+  music: 節奏加入，輕快的分解和弦
+  cut: 推近的動作接續，穿過玻璃
+- id: mv050
+  title: 兩杯咖啡
+  type: insert
+  subjects: [cup_a, candle, cup_b]
+  from: 180
+  height: 1.05
+  fill: 0.62
+  lens: 60
+  counts: 3
+  action: 桌面特寫。兩杯咖啡隔著燭火，Ann 的手握著杯子，Ben 那杯一口都沒動。
+  move: 固定機位，焦點由 Ann 的手移到 Ben 的杯子
+  emotion: 沉默
+  music: 節奏抽掉，只留鋼琴
+  cut: 硬切
+- id: mv060
+  title: 她在等
+  type: single
+  subject: ann
+  size: CU
+  angle: -30
+  lens: 85
+  counts: 3
+  action: Ann 看著 Ben，嘴唇微張又閉上，想問卻沒問。燭光在眼裡晃動，身後聖誕樹燈柔和失焦。
+  move: 極慢推近
+  emotion: 猶豫不安
+  music: 主旋律第一句
+  cut: 硬切
+- id: mv070
+  title: 他避開
+  type: single
+  subject: ben
+  size: CU
+  angle: 30
+  lens: 85
+  counts: 3
+  action: Ben 垂下眼看著杯子，不敢對上她的視線，下顎繃緊。
+  move: 固定機位，與上一鏡對稱
+  emotion: 愧疚，忍著
+  music: 主旋律句尾懸著，不解決
+  cut: 硬切，正反打
+- id: mv080
+  title: 老先生的目光
+  type: single
+  subject: grandpa
+  size: MS
+  angle: 32
+  lens: 60
+  counts: 3
+  action: 靠牆的老先生停下手邊的報紙，抬眼看向窗邊那一桌，像是想起自己的往事，輕輕嘆氣。
+  move: 固定機位
+  emotion: 旁觀者的理解
+  music: 大提琴低音線
+  cut: 硬切
+- id: mv090
+  title: 起身
+  state: rise
+  type: wide
+  subjects: [ann, ben]
+  from: 186
+  height: 1.25
+  fill: 0.66
+  lens: 32
+  counts: 4
+  action: Ben 站起來，墨綠大衣搭在左手臂上，側身準備離開。Ann 仍坐著，抬頭看他，手還握著杯子。
+  move: 隨他起身微微上搖
+  emotion: 話已經說不出口
+  music: 弦樂進入，力度漸強
+  cut: 動作剪接，椅子往後的瞬間
+- id: mv100
+  title: 玻璃兩側
+  state: leave
+  type: view
+  at: [0.20, 6.0, 0.75]
+  look: [0.95, 2.4, 0.74]
+  lens: 35
+  subjects: [cat, child]
+  ref: street
+  counts: 3
+  action: 店外看進去。小女孩跑到窗邊，臉貼近玻璃呵出霧氣，睜大眼看著窗下的橘貓；貓也抬頭看她。
+  move: 固定機位，隔著玻璃對望
+  emotion: 天真，全片唯一注意到貓的人
+  music: 副歌開始，旋律上揚
+  cut: 硬切，形成對比
+- id: mv110
+  title: 門前
+  state: leave
+  type: ots
+  over: ann
+  subject: ben
+  shoulder: right
+  back: 1.0
+  side: 0.55
+  lens: 40
+  counts: 3
+  action: 越過 Ann 的肩膀看向門口。Ben 已穿上墨綠大衣，背對著我們停在門前，沒有馬上開門。前景的 Ann 失焦。
+  move: 焦點由 Ann 移到遠處的 Ben
+  emotion: 最後的機會
+  music: 弦樂加厚
+  cut: 硬切
+- id: mv120
+  title: 沒動過的杯子
+  state: leave
+  type: insert
+  subjects: [cup_a, cup_b]
+  from: 222
+  height: 1.12
+  fill: 0.55
+  lens: 50
+  counts: 3
+  action: Ann 握著自己的杯子，對面是沒動過的咖啡和空掉的椅子。燭火偏了一下，門關上了。
+  move: 由她的手緩慢橫移到空椅
+  emotion: 失去
+  music: 重拍落下
+  cut: 硬切，對在關門聲
+- id: mv130
+  title: 一個人的街
+  state: street
+  type: view
+  at: [-9.6, 6.4, 3.2]
+  look: [-5.3, 0.4, 1.2]
+  lens: 30
+  subjects: [ben, cat]
+  ref: street
+  counts: 4
+  action: 高處遠景。Ben 獨自走在咖啡廳側面的雪地人行道，身後留下一排腳印，門上的暖光照在他背後。大雪，路燈把他的影子拉長。橘貓坐在前方路中央。
+  move: 高角度緩慢下降
+  emotion: 渺小，寒冷
+  music: 全曲最高點
+  cut: 遠景硬切
+- id: mv140
+  title: 擋路的貓
+  state: street
+  type: view
+  at: [-4.90, -2.15, 1.80]
+  look: [-5.50, 1.1, 0.75]
+  subjects: [cat]
+  lens: 30
+  ref: street
+  counts: 3
+  action: 越過 Ben 看向前方，橘貓端坐在雪地正中間，抬頭直直看著他，不讓路。
+  move: 停下，與他的腳步同時靜止
+  emotion: 意外
+  music: 弦樂收掉，突然靜音
+  cut: 動作剪接，腳步停住
+- id: mv150
+  title: 去年的雪
+  state: memory
+  type: view
+  at: [0.0, -34.0, 1.7]
+  look: [0.0, 0.0, 11.0]
+  lens: 24
+  subjects: [ann, ben]
+  ref: plaza
+  counts: 4
+  action: 回憶。去年聖誕的高雄中央公園，二十六公尺高的星光聖誕樹亮著藍紫色的光，燈串向兩側展開。整點的人造雪落下，人群抬頭驚呼，Ann 和 Ben 的背影並肩站在最前面。
+  move: 由兩人背影緩慢上搖到樹頂的星星
+  emotion: 初見的悸動
+  music: 靜音中浮出音樂盒版主旋律
+  cut: 白雪疊化，貓的眼睛轉成樹頂的星光
+- id: mv160
+  title: 接住雪花
+  state: memory_close
+  type: view
+  at: [0.15, -21.4, 1.20]
+  look: [0.0, -18.0, 1.62]
+  lens: 40
+  subjects: [ann, ben]
+  ref: plaza
+  counts: 3
+  action: 回憶。人造雪花落在兩人之間，Ann 笑著看 Ben，Ben 也看著她，忘了抬頭看樹。身後是巨大的聖誕樹與模糊的燈海。
+  move: 緩慢環繞半圈
+  emotion: 心動
+  music: 音樂盒旋律上揚
+  cut: 疊化回到現在
+- id: mv170
+  title: 忍住
+  state: alone
+  type: single
+  subject: ann
+  size: CU
+  angle: -30
+  lens: 85
+  counts: 3
+  action: Ann 望著對面的空椅，眼眶濕潤但沒有落淚，努力抿住嘴唇。
+  move: 靜止，只有燭光在臉上晃
+  emotion: 忍住眼淚
+  music: 靜音一拍後，只剩鋼琴單音
+  cut: 在靜音中硬切
+- id: mv180
+  title: 他心軟了
+  state: street
+  type: single
+  subject: ben
+  size: MCU
+  angle: 28
+  lens: 70
+  ref: street
+  counts: 3
+  action: Ben 穿著墨綠大衣、肩上積雪，低頭看著貓，緊繃的表情鬆開，回頭望向還亮著的店。呼出的白氣散在路燈下。他想起了那場雪。
+  move: 極慢推近
+  emotion: 想通了
+  music: 鋼琴單音變成和弦
+  cut: 平行剪接
+- id: mv190
+  title: 燭火一晃
+  state: clear
+  type: view
+  at: [-0.35, -2.2, 1.25]
+  look: [0.05, 1.5, 0.98]
+  subjects: [ann, barista]
+  lens: 32
+  counts: 2
+  action: 與「起身」同一個角度。店員彎身要收走 Ben 的杯子，一陣冷風讓燭火猛地偏向一側，兩人同時停住。
+  move: 固定機位
+  emotion: 屏息
+  music: 門鈴輕響一聲
+  cut: 硬切
+- id: mv200
+  title: 回來
+  state: return
+  type: ots
+  over: ann
+  subject: ben
+  shoulder: right
+  back: 1.0
+  side: 0.55
+  lens: 40
+  counts: 4
+  action: 與「門前」同一個角度，但這次他面向我們。Ben 滿身是雪站在門口，懷裡用大衣裹著橘貓，有點不好意思地看著 Ann。
+  move: 焦點由遠處的 Ben 移回 Ann 的側影
+  emotion: 驚訝，鬆一口氣
+  music: 主旋律重現，弦樂與鋼琴合奏
+  cut: 硬切，與門前成對
+- id: mv210
+  title: 雪停
+  state: back
+  type: view
+  at: [0.25, 6.6, 1.15]
+  look: [0.15, 2.4, 1.28]
+  lens: 35
+  subjects: [ann, ben, cat, child]
+  ref: street
+  counts: 5
+  action: 回到開場的窗外。雪停了。窗裡 Ann 和 Ben 站在桌邊面對面微笑，小女孩踮腳摸著窗台上的橘貓；貓坐在溫暖的室內，看著我們這一側的街。
+  move: 緩慢拉遠上升，與開場相反
+  emotion: 釋懷，溫暖
+  music: 落在主和弦，自然餘音
+  cut: 停留後淡出至黑

@@ -83,7 +83,7 @@ def _depth_material(near, far):
     return mat
 
 
-def render(ents, cams, out_dir, samples=16, depth=True):
+def render(ents, cams, out_dir, samples=16, depth=True, name="scene"):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -137,4 +137,4 @@ def render(ents, cams, out_dir, samples=16, depth=True):
         sc.render.filepath = str(out_dir / f"{cam.id}_depth.png")
         bpy.ops.render.render(write_still=True)
     layer.material_override = None
-    bpy.ops.wm.save_as_mainfile(filepath=str(out_dir / "scene.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(out_dir / f"{name}.blend"))

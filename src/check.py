@@ -69,6 +69,10 @@ def supports(ents, objs, catalog, set_):
                 err.append(f"浮空: {i} 沒有貼著牆面或窗台")
         elif not {"sit_on", "hang_on"} & set(o["place"]):
             low = min(p.corners()[:, 2].min() for p in e.parts)
+            if low > 0.015 and any(      # 放在窗台等場景平面上
+                    abs(p.corners()[:, 2].max() - low) < 0.015 and (np.abs((e.pos - p.center)[:2]) <= p.size[:2] / 2 + 0.01).all()
+                    for p in ents["set"].parts):
+                continue
             if abs(low) > 0.015:
                 err.append(f"{'浮空' if low > 0 else '陷入地面'}: {i} 底部高度 {low:+.2f}m")
     return err
@@ -80,7 +84,7 @@ def clearance(ents, objs, catalog, set_):
     for name, (x0, y0, x1, y1) in set_.get("keep_clear", {}).items():
         zone = Part("zone", name, "box", np.array([(x0 + x1) / 2, (y0 + y1) / 2, 1.0]), np.eye(3), np.array([x1 - x0, y1 - y0, 2.0]), "")
         for e in ents.values():
-            if e.kind == "prop" and "mount" not in catalog["props"][objs[e.id]["asset"]] and (d := max(penetration(p, zone) for p in e.parts)) > TOUCH:
+            if e.kind == "prop" and "hang_on" not in objs[e.id]["place"] and "mount" not in catalog["props"][objs[e.id]["asset"]] and (d := max(penetration(p, zone) for p in e.parts)) > TOUCH:
                 err.append(f"擋住動線: {e.id} 侵入「{name}」淨空區 {d * 100:.0f}cm")
     return err
 
@@ -105,15 +109,20 @@ def ray_hit(origin, target, part):
 
 def shot_checks(shot, cam, ents):
     err = []
-    subjects = shot.get("subjects") or [shot["subject"]]
+    subjects = shot.get("subjects") or ([shot["subject"]] if "subject" in shot else [])
     for i in subjects:
-        u, v, z = cam.project(ents[i].head)[0]
+        e, part = ents[i], "頭部"
+        aim = e.head
+        if aim is None:                    # 道具沒有頭，改看外框中心
+            pts, part = np.vstack([p.corners() for p in e.parts]), "中心"
+            aim = (pts.min(0) + pts.max(0)) / 2
+        u, v, z = cam.project(aim)[0]
         if not (z > 0 and 0.03 < u < 0.97 and 0.03 < v < 0.97):
-            err.append(f"{shot['id']}: {i} 的頭部不在畫面內")
+            err.append(f"{shot['id']}: {i} 的{part}不在畫面內")
             continue
         for e in ents.values():
-            if e.id != i and any(ray_hit(cam.pos, ents[i].head, p) is not None for p in e.parts):
-                err.append(f"{shot['id']}: {i} 的臉被 {e.id} 擋住")
+            if e.id != i and any(ray_hit(cam.pos, aim, p) is not None for p in e.parts):
+                err.append(f"{shot['id']}: {i} 的{'臉' if part == '頭部' else part}被 {e.id} 擋住")
     if "over" in shot:
         pts = np.vstack([p.corners() for p in ents[shot["over"]].parts if p.name in ("head", "torso", "upper_arm_l", "upper_arm_r")])
         uv = cam.project(pts)
@@ -130,11 +139,11 @@ def axis_side(shot, cam, ents, objs):
     """回傳 (兩位角色, 攝影機在軸線哪一側)；沒有軸線或幾乎在線上則為 None。"""
     if shot["type"] == "ots":
         pair = [shot["over"], shot["subject"]]
-    elif shot["type"] == "wide":
-        pair = shot["subjects"][:2]
+    elif shot["type"] in ("wide", "insert", "view"):
+        pair = (shot.get("subjects") or [])[:2]
     else:
         pair = [shot["subject"], objs[shot["subject"]].get("facing")]
-    if len(set(pair)) < 2 or any(p not in ents or ents[p].kind != "character" for p in pair):
+    if len({*map(str, pair)}) < 2 or any(p not in ents or ents[p].kind != "character" for p in pair):
         return None
     a, b = sorted(pair)
     line, to = (ents[b].head - ents[a].head)[:2], (cam.pos - ents[a].head)[:2]

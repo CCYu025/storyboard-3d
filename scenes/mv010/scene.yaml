@@ -1,0 +1,107 @@
+# 《雪停之前》60 秒音樂短片，無對白。布景沿用 sc010，這裡只寫街道、配角與站位變化。
+id: mv010
+title: 雪停之前
+base: sc010
+set: cafe_town
+bpm: 72                    # 72 拍 = 18 小節 = 60.0 秒，剪接點都落在拍上
+add:
+  # 店內
+  - {id: barista, asset: barista_166, place: {at: [3.05, -0.55]}, facing: child}
+  - {id: grandpa, asset: grandpa_168, place: {sit_on: chair_c}, facing: table_2}
+  - {id: paper, asset: newspaper, place: {on: table_2}}
+  - {id: mom, asset: mom_162, place: {at: [1.45, -1.55]}, facing: barista}
+  - {id: child, asset: child_112, place: {at: [1.45, -0.95]}, facing: barista}
+  # 街上
+  - {id: cat, asset: cat_sit, place: {at: [0.35, 4.30]}, facing: south}
+  - {id: walker, asset: walker_170, place: {at: [4.20, 4.55]}, facing: west}
+  - {id: dog, asset: dog_walk, place: {at: [3.35, 4.40]}, facing: west}
+  - {id: pass_man, asset: pass_man_176, place: {at: [-2.60, 4.88]}, facing: east}
+  - {id: pass_woman, asset: pass_woman_163, place: {at: [-2.60, 4.20]}, facing: east}
+  - {id: umbrella, asset: umbrella, place: {hang_on: pass_man}}
+  - {id: lamp_n1, asset: lamp_post, place: {at: [2.20, 5.10]}}
+  - {id: lamp_n2, asset: lamp_post, place: {at: [-4.60, 5.00]}}
+  - {id: lamp_w, asset: lamp_post, place: {at: [-6.80, -2.60]}}
+  - {id: bench, asset: bench, place: {at: [-1.60, 2.98]}, facing: north}
+  - {id: snowman, asset: snowman, place: {at: [-4.75, 3.20]}, facing: 330}
+  - {id: mailbox, asset: mailbox, place: {at: [2.35, 3.00]}, facing: north}
+  - {id: car, asset: car, place: {at: [7.30, 6.60]}, facing: west}
+  - {id: tree_s1, asset: bare_tree, place: {at: [9.60, 4.90]}}
+  - {id: tree_s2, asset: bare_tree, place: {at: [-6.75, -4.60]}}
+states:
+  rise:                    # Ben 起身，拿走椅背的外套
+    ben: {place: {at: [1.02, 0.80]}, facing: 235}
+    coat_ben: null
+  leave:                   # Ben 走到門口；小孩跑到窗邊看貓
+    ben: {place: {at: [-3.05, -1.90]}, facing: west}
+    coat_ben: null
+    child: {place: {at: [1.15, 2.02]}, facing: north}
+    cat: {place: {at: [0.90, 3.30]}, facing: south}
+  street:                  # Ben 在店外，貓擋在前面
+    ben: {place: {at: [-5.60, -0.30]}, facing: cat}
+    coat_ben: null
+    child: {place: {at: [1.15, 2.02]}, facing: north}
+    cat: {place: {at: [-5.45, 1.10]}, facing: ben}
+  memory: &plaza            # 回憶：去年高雄，「星光之冠」的人造飄雪
+    set: kaohsiung_plaza
+    objects:
+      - {id: star_tree, asset: star_tree, place: {at: [0, 0]}}
+      - {id: ann, asset: woman_165, place: {at: [-0.42, -18.0]}, facing: north}
+      - {id: ben, asset: man_180, place: {at: [0.42, -18.0]}, facing: north}
+      - {id: lit_1, asset: lit_tree, place: {at: [-14, -9]}}
+      - {id: lit_2, asset: lit_tree, place: {at: [14, -9]}}
+      - {id: lit_3, asset: lit_tree, place: {at: [-15, 8]}}
+      - {id: lit_4, asset: lit_tree, place: {at: [15, 8]}}
+      - {id: by_1, asset: bystander, place: {at: [-7.34, -10.60]}}
+      - {id: by_2, asset: bystander, place: {at: [-3.64, -10.06]}}
+      - {id: by_3, asset: bystander, place: {at: [3.52, -14.91]}}
+      - {id: by_4, asset: bystander, place: {at: [-6.74, -13.39]}}
+      - {id: by_5, asset: bystander, place: {at: [13.88, -11.27]}}
+      - {id: by_6, asset: bystander, place: {at: [9.42, -11.21]}}
+      - {id: by_7, asset: bystander, place: {at: [3.89, -14.14]}}
+      - {id: by_8, asset: bystander, place: {at: [3.78, -7.69]}}
+      - {id: by_9, asset: bystander, place: {at: [4.80, -14.92]}}
+      - {id: by_10, asset: bystander, place: {at: [7.23, -10.18]}}
+      - {id: by_11, asset: bystander, place: {at: [-5.56, -15.22]}}
+      - {id: by_12, asset: bystander, place: {at: [10.23, -11.25]}}
+      - {id: by_13, asset: bystander, place: {at: [6.13, -7.59]}}
+      - {id: by_14, asset: bystander, place: {at: [-2.94, -8.29]}}
+      - {id: by_15, asset: bystander, place: {at: [10.61, -14.62]}}
+      - {id: by_16, asset: bystander, place: {at: [-10.19, -13.55]}}
+      - {id: by_17, asset: bystander, place: {at: [13.03, -11.57]}}
+      - {id: by_18, asset: bystander, place: {at: [3.55, -12.79]}}
+      - {id: by_19, asset: bystander, place: {at: [2.36, -7.36]}}
+      - {id: by_20, asset: bystander, place: {at: [5.10, -7.14]}}
+      - {id: by_21, asset: bystander, place: {at: [9.98, -6.58]}}
+      - {id: by_22, asset: bystander, place: {at: [4.80, -14.03]}}
+  memory_close:
+    <<: *plaza
+    ann: {facing: ben}
+    ben: {facing: ann}
+  alone:                   # 只剩 Ann
+    ben: null
+    coat_ben: null
+    ann: {facing: chair_b}
+    child: {place: {at: [1.15, 2.02]}, facing: north}
+    cat: null
+  clear:                   # 同上，店員來收杯子
+    ben: null
+    coat_ben: null
+    ann: {facing: chair_b}
+    child: {place: {at: [1.15, 2.02]}, facing: north}
+    barista: {place: {at: [1.05, 0.72]}, facing: cup_b}
+    cat: null
+  return:                  # Ben 抱著貓回到門口
+    ben: {place: {at: [-3.05, -1.90]}, facing: ann}
+    coat_ben: null
+    child: {place: {at: [1.15, 2.02]}, facing: ben}
+    cat: {asset: cat_held, place: {hang_on: ben}, facing: null}
+  back:                    # 兩人在桌邊面對面，貓坐在窗台往外看
+    ann: {place: {at: [-0.50, 0.78]}, pose: null, reach: null, facing: ben}
+    ben: {place: {at: [0.42, 0.78]}, facing: ann}
+    coat_ben: null
+    child: {place: {at: [1.22, 1.98]}, facing: cat}
+    cat: {place: {at: [0.78, 2.40, 0.92]}, facing: north}
+    walker: null
+    dog: null
+    pass_man: {place: {at: [3.30, 4.88]}}
+    pass_woman: {place: {at: [3.30, 4.20]}}

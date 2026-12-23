@@ -127,6 +127,11 @@ def _parts(owner, asset, pos, yaw):
     res = []
     for n, p in enumerate(asset["parts"]):
         size = np.array(p["size"], float)
+        if "to" in p:               # 斜向零件：由 at 拉到 to，size = [寬, 厚]
+            a, b = np.array(p["at"], float), np.array(p["to"], float)
+            res.append(Part(owner, f"part{n}", p["shape"], pos + R @ (a + b) / 2, R @ _bone_rot(b - a),
+                            np.array([size[0], size[1], np.linalg.norm(b - a)]), p.get("color", asset["color"]), p.get("pass_light", False)))
+            continue
         c = np.array(p["at"], float) + UP * size[2] / 2
         res.append(Part(owner, f"part{n}", p["shape"], pos + R @ c, R, size, p.get("color", asset["color"]), p.get("pass_light", False)))
     return res

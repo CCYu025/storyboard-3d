@@ -1,4 +1,5 @@
 """讀取 YAML 並驗證格式。錯誤一次全部列出，方便 AI 一輪修完。"""
+import copy
 import re
 from pathlib import Path
 
@@ -15,10 +16,13 @@ PLACE_KEYS = {  # 主鍵 -> (必填, 選填)
 }
 SHOT_KEYS = {
     "wide": ({"subjects", "from"}, {"height", "fill"}),
+    "insert": ({"subjects", "from"}, {"height", "fill"}),      # 同 wide，但主體可以是道具
+    "view": ({"at", "look"}, {"subjects"}),                    # 直接指定機位與目標，用於街景等建立鏡頭
     "ots": ({"over", "subject", "shoulder"}, {"back", "side"}),
     "single": ({"subject", "size"}, {"angle"}),
 }
-SHOT_COMMON = {"id", "type", "lens", "seconds", "action", "dialogue", "cross_axis"}
+SHOT_COMMON = {"id", "type", "lens", "seconds", "action", "dialogue", "cross_axis",
+               "state", "counts", "ref", "title", "move", "emotion", "music", "cut"}
 SIZES = {"ECU": 0.26, "CU": 0.48, "MCU": 0.70, "MS": 1.05, "FS": 2.1}  # 畫面高度涵蓋公尺數
 
 
@@ -60,10 +64,45 @@ def load(scene_dir):
         "catalog": _yaml(ROOT / "assets/catalog.yaml"),
         "poses": _yaml(ROOT / "assets/poses.yaml"),
     }
+    scene = spec["scene"]
+    if isinstance(scene, dict) and "base" in scene:        # 沿用另一場的布景，只寫差異
+        base = _yaml(scene_dir.parent / str(scene.pop("base")) / "scene.yaml")
+        extra = scene.pop("add", [])
+        spec["scene"] = scene = {**base, **scene}
+        scene["objects"] = [*scene["objects"], *extra]
+    sets = spec["catalog"]["sets"]
+    for s in sets.values():                                # 場景可延伸另一個場景（例如店內 + 街道）
+        if "extends" in s:
+            b = sets[s["extends"]]
+            s.update({**b, **s, "parts": b["parts"] + s["parts"], "marks": {**b.get("marks", {}), **s.get("marks", {})}})
+    for s in spec["shots"] if isinstance(spec["shots"], list) else []:
+        if isinstance(s, dict) and is_num(s.get("counts")) and is_num(scene.get("bpm")):
+            s["seconds"] = s["counts"] * 60 / scene["bpm"]
     errors = validate(spec)
     if errors:
         raise SpecError("\n".join(errors))
     return spec
+
+
+def staged(spec, state):
+    """套用站位狀態，回傳只含該狀態鏡頭的 spec。覆寫值 null 代表移除物件或欄位。"""
+    sub = {**spec, "scene": copy.deepcopy(spec["scene"])}
+    change = (sub["scene"].pop("states", None) or {}).get(state) or {}
+    if "set" in change:                    # 整個換景：state 可直接給 set 與 objects
+        sub["scene"].update(set=change["set"], objects=copy.deepcopy(change["objects"]))
+    objs = []
+    for o in sub["scene"]["objects"]:
+        diff = change.get(o["id"], {})
+        if diff is not None:
+            objs.append({k: v for k, v in {**o, **diff}.items() if v is not None})
+    sub["scene"]["objects"] = objs
+    sub["shots"] = [s for s in spec["shots"] if s.get("state") == state]
+    return sub
+
+
+def stages(spec):
+    """依出現順序列出 (狀態名, spec)；沒有使用狀態的場景只有一組。"""
+    return [(n, staged(spec, n)) for n in dict.fromkeys(s.get("state") for s in spec["shots"])]
 
 
 def _keys(where, d, required, optional, err):
@@ -74,13 +113,30 @@ def _keys(where, d, required, optional, err):
 
 
 def validate(spec):
+    scene, shots = spec["scene"], spec["shots"]
+    if not (isinstance(scene, dict) and isinstance(scene.get("states"), dict) and isinstance(shots, list)
+            and all(isinstance(s, dict) for s in shots) and isinstance(scene.get("objects"), list)):
+        return _validate(spec)
+    err, ids = [], [s.get("id") for s in shots]
+    known = {o.get("id") for o in scene["objects"]}
+    err += [f"{i}: 鏡頭 id 重複" for i in sorted({str(i) for i in ids if ids.count(i) > 1})]
+    err += [f"{s.get('id')}: 找不到狀態 {s['state']}" for s in shots if s.get("state") is not None and s["state"] not in scene["states"]]
+    for n, change in scene["states"].items():
+        here = {o.get("id") for o in (change or {}).get("objects", [])} | {"set", "objects"} if "set" in (change or {}) else known
+        err += [f"states.{n}: 找不到物件 {i}" for i in sorted(set(change or {}) - here)]
+    for n, sub in stages(spec):
+        err += [f"[{n or '初始'}] {e}" for e in _validate(sub)]
+    return err
+
+
+def _validate(spec):
     err = []
     scene, shots, cat = spec["scene"], spec["shots"], spec["catalog"]
     if not isinstance(scene, dict) or not isinstance(scene.get("objects"), list):
         return ["scene.yaml: 必須包含 objects 清單"]
     if not isinstance(shots, list) or not shots:
         return ["shots.yaml: 必須是非空清單"]
-    _keys("scene", scene, {"id", "title", "set", "objects"}, {"time"}, err)
+    _keys("scene", scene, {"id", "title", "set", "objects"}, {"time", "bpm"}, err)
     if scene.get("time", "day") not in ("day", "evening"):
         err.append(f"scene.time: {scene['time']} 必須是 day 或 evening")
     set_ = cat["sets"].get(scene.get("set"))
@@ -138,18 +194,23 @@ def validate(spec):
         seen.add(w)
         req, opt = SHOT_KEYS[s["type"]]
         _keys(w, s, req | {"id", "type", "lens"}, opt | SHOT_COMMON, err)
-        for k in ("lens", "height", "fill", "angle", "seconds", "back", "side"):
+        for k in ("lens", "height", "fill", "angle", "seconds", "counts", "back", "side"):
             if k in s and (not is_num(s[k]) or (k in ("lens", "fill", "back", "side") and s[k] <= 0)):
                 err.append(f"{w}: {k} 數值不正確")
         if not isinstance(s.get("cross_axis", False), bool):
             err.append(f"{w}: cross_axis 必須是 true 或 false")
-        subs = s.get("subjects", []) if s["type"] == "wide" else [s.get(k) for k in ("subject", "over") if k in s]
-        if s["type"] == "wide" and (not isinstance(subs, list) or not subs):
+        many = s["type"] in ("wide", "insert")
+        subs = s.get("subjects", []) if many else [s.get(k) for k in ("subject", "over") if k in s]
+        if s["type"] == "view":
+            subs = s.get("subjects") or []
+            if not all(isinstance(s.get(k), list) and len(s[k]) == 3 and all(map(is_num, s[k])) for k in ("at", "look")):
+                err.append(f"{w}: at 與 look 必須是 [x, y, z]")
+        if many and (not isinstance(subs, list) or not subs):
             err.append(f"{w}: subjects 必須是非空清單")
             subs = []
         for c in subs:
-            ref(w, c, chars, "角色")
-        if s["type"] == "wide" and "from" in s and not is_dir(s["from"]):
+            ref(w, c, *((objs, "物件") if s["type"] in ("insert", "view") else (chars, "角色")))
+        if many and "from" in s and not is_dir(s["from"]):
             err.append(f"{w}: from 必須是方位名稱或角度")
         if s["type"] == "single" and s.get("size") not in SIZES:
             err.append(f"{w}: size {s.get('size')} 不正確，必須是 {list(SIZES)}")
@@ -189,7 +250,7 @@ def _place(i, p, objs, chars, cat, set_, ref, err):
             err.append(f"{i}.place: m 必須搭配 toward 或 dir 其中之一")
         if "toward" in p:
             ref(f"{i}.place.toward", p["toward"])
-    if k == "hang_on" and not asset.get("back"):
+    if k == "hang_on" and not asset.get("back") and v not in chars:
         err.append(f"{i}.place: {v} 沒有椅背可以搭")
     if k == "sit_on":
         if i not in chars:

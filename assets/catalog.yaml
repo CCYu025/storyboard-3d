@@ -1,5 +1,6 @@
 # 單位公尺。原點 = 底部中心，正面 = -Y，Z 向上。
 # part.at = 該零件的「底部中心」；size = [寬 x, 深 y, 高 z]
+# part 若有 to，代表由 at 斜拉到 to 的零件，size = [寬, 厚]。
 # mount: ceiling 的資產，原點在頂部（掛點），零件的 z 為負值。
 # mount: wall 的資產，用 at: [x, y, z] 放置，背面必須貼著牆或窗台。
 # pass_light: true 的零件看得到但不擋光，用在天花板與攝影機側的牆，灰模才不會變暗。
@@ -314,7 +315,175 @@ props:
       - {shape: cylinder, size: [0.07, 0.07, 0.08], at: [0, 0, 0]}
       - {shape: sphere, size: [0.02, 0.02, 0.035], at: [0, 0, 0.08], color: "#ffb545"}
 
+  # 街道
+  lamp_post:
+    color: "#33393d"
+    parts:
+      - {shape: cylinder, size: [0.22, 0.22, 0.25], at: [0, 0, 0]}
+      - {shape: cylinder, size: [0.08, 0.08, 2.75], at: [0, 0, 0.25]}
+      - {shape: cylinder, size: [0.26, 0.26, 0.36], at: [0, 0, 3.0], color: "#ffd98a"}
+      - {shape: cone, size: [0.36, 0.36, 0.16], at: [0, 0, 3.36]}
+      - {shape: sphere, size: [0.34, 0.10, 0.34], at: [0, -0.06, 2.35], color: "#2f5d3a"}
+  bare_tree:
+    color: "#5d5148"
+    parts:
+      - {shape: cylinder, size: [0.20, 0.20, 2.1], at: [0, 0, 0]}
+      - {shape: sphere, size: [1.6, 1.6, 1.5], at: [0, 0, 1.95], color: "#c9cfd6"}
+      - {shape: sphere, size: [1.0, 1.0, 0.9], at: [0.4, 0.1, 2.9], color: "#dfe4ea"}
+  snowman:
+    color: "#f2f5f8"
+    parts:
+      - {shape: sphere, size: [0.62, 0.62, 0.55], at: [0, 0, 0]}
+      - {shape: sphere, size: [0.44, 0.44, 0.42], at: [0, 0, 0.47]}
+      - {shape: sphere, size: [0.30, 0.30, 0.30], at: [0, 0, 0.82]}
+      - {shape: cylinder, size: [0.34, 0.34, 0.07], at: [0, 0, 0.80], color: "#b3352c"}
+      - {shape: cylinder, size: [0.20, 0.20, 0.16], at: [0, 0, 1.08], color: "#33393d"}
+      - {shape: box, size: [0.03, 0.14, 0.03], at: [0, -0.20, 0.96], color: "#d9772b"}
+  bench:
+    color: "#6b4a35"
+    parts:
+      - {shape: box, size: [1.4, 0.42, 0.06], at: [0, 0, 0.40]}
+      - {shape: box, size: [1.4, 0.05, 0.36], at: [0, 0.20, 0.50]}
+      - {shape: box, size: [0.06, 0.40, 0.40], at: [0.6, 0, 0], color: "#33393d"}
+      - {shape: box, size: [0.06, 0.40, 0.40], at: [-0.6, 0, 0], color: "#33393d"}
+      - {shape: box, size: [1.36, 0.36, 0.05], at: [0, -0.02, 0.46], color: "#f2f5f8"}
+  mailbox:
+    color: "#b3352c"
+    parts:
+      - {shape: cylinder, size: [0.42, 0.42, 1.25], at: [0, 0, 0]}
+      - {shape: sphere, size: [0.48, 0.48, 0.28], at: [0, 0, 1.14], color: "#f2f5f8"}
+  car:
+    color: "#5f7f8c"
+    parts:
+      - {shape: box, size: [1.70, 4.00, 0.55], at: [0, 0, 0.28]}
+      - {shape: box, size: [1.50, 2.10, 0.52], at: [0, 0.25, 0.83], color: "#3c4a55"}
+      - {shape: box, size: [1.52, 2.12, 0.08], at: [0, 0.25, 1.35], color: "#f2f5f8"}
+      - {shape: box, size: [1.74, 0.62, 0.62], at: [0, 1.25, 0], color: "#222222"}
+      - {shape: box, size: [1.74, 0.62, 0.62], at: [0, -1.25, 0], color: "#222222"}
+  umbrella:                                   # 用 hang_on 讓角色撐著，座標以角色為準
+    color: "#8c2f39"
+    parts:
+      - {shape: cylinder, size: [0.025, 0.025, 0.95], at: [-0.28, -0.26, 1.10], color: "#33393d"}
+      - {shape: cone, size: [1.10, 1.10, 0.24], at: [-0.20, -0.18, 1.90]}
+  newspaper:
+    color: "#e6e1d3"
+    parts:
+      - {shape: box, size: [0.36, 0.26, 0.01], at: [0, 0, 0]}
+  # 高雄中央公園
+  star_tree:                                  # 高 26.5m（含星）
+    color: "#2c5a5e"
+    parts:
+      - {shape: cylinder, size: [9, 9, 0.8], at: [0, 0, 0], color: "#5b6fae"}
+      - {shape: cone, size: [8, 8, 11], at: [0, 0, 0.8]}
+      - {shape: cone, size: [5.8, 5.8, 9.5], at: [0, 0, 7.6]}
+      - {shape: cone, size: [3.7, 3.7, 7.5], at: [0, 0, 14]}
+      - {shape: cone, size: [2, 2, 5.2], at: [0, 0, 19.3]}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [3.99, 0, 1.6], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-2.9, 2.65, 2.01], color: "#ffd277"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [0.34, -3.85, 2.42], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [2.31, 3.02, 2.83], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-3.68, -0.65, 3.24], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [3.1, -1.97, 3.65], color: "#ffd277"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-0.94, 3.48, 4.06], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-1.63, -3.15, 4.47], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [3.27, 1.19, 4.88], color: "#fff6da"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-3.16, 1.3, 5.29], color: "#ffd277"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [1.42, -3.03, 5.7], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [0.98, 3.14, 6.11], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-2.79, -1.62, 6.52], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [3.09, -0.68, 6.93], color: "#ffd277"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-1.78, 2.53, 7.34], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [-0.39, -3, 7.75], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [2.27, 1.91, 8.16], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-2.9, 0.12, 8.57], color: "#ffd277"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [2.01, -2, 8.98], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-0.13, 2.77, 9.39], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-1.73, -2.08, 9.8], color: "#fff6da"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [2.62, 0.35, 10.21], color: "#ffd277"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-2.12, 1.47, 10.62], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [0.55, -2.45, 11.03], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [1.22, 2.13, 11.44], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-2.27, -0.73, 11.85], color: "#ffd277"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [2.11, -0.97, 12.26], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-0.87, 2.08, 12.67], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-0.74, -2.07, 13.08], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [1.88, 0.99, 13.49], color: "#ffd277"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-2, 0.52, 13.9], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [1.08, -1.68, 14.31], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [0.33, 1.91, 14.72], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-1.48, -1.15, 15.13], color: "#ffd277"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [1.8, -0.15, 15.54], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-1.19, 1.28, 15.95], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [0.01, -1.68, 16.36], color: "#fff6da"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [1.08, 1.2, 16.77], color: "#ffd277"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [-1.54, -0.15, 17.18], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [1.19, -0.9, 17.59], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-0.26, 1.4, 18], color: "#fff6da"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-0.72, -1.15, 18.41], color: "#ffd277"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [1.25, 0.34, 18.82], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-1.09, 0.56, 19.23], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [0.41, -1.09, 19.64], color: "#fff6da"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [0.41, 1.02, 20.05], color: "#ffd277"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-0.94, -0.45, 20.46], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [0.93, -0.28, 20.87], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [-0.46, 0.78, 21.28], color: "#fff6da"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-0.18, -0.82, 21.69], color: "#ffd277"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [0.63, 0.45, 22.1], color: "#7fb0ff"}
+      - {shape: sphere, size: [0.7, 0.7, 0.7], at: [-0.71, 0.09, 22.51], color: "#c6a3ff"}
+      - {shape: sphere, size: [0.35, 0.35, 0.35], at: [0.42, -0.49, 22.92], color: "#fff6da"}
+      - {shape: sphere, size: [0.5, 0.5, 0.5], at: [0.02, 0.59, 23.33], color: "#ffd277"}
+      - {shape: box, size: [0.28, 0.28, 2.6], at: [0, 0, 23.9], color: "#ffffff"}
+      - {shape: box, size: [1.7, 0.28, 0.28], at: [0, 0, 25.05], color: "#ffffff"}
+      - {shape: sphere, size: [0.7, 0.5, 0.7], at: [0, 0, 24.85], color: "#ffffff"}
+  lit_tree:
+    color: "#c9a14a"
+    parts:
+      - {shape: cylinder, size: [0.3, 0.3, 3], at: [0, 0, 0], color: "#6d5f50"}
+      - {shape: sphere, size: [4, 4, 3.4], at: [0, 0, 2.6], color: "#c9a14a"}
+  bystander:                                  # 遠景觀眾，不是角色
+    color: "#4a5163"
+    parts:
+      - {shape: sphere, size: [0.42, 0.28, 1.50], at: [0, 0, 0]}
+      - {shape: sphere, size: [0.20, 0.21, 0.24], at: [0, 0, 1.42], color: "#3a302c"}
+  # 動物（正面 -Y）
+  cat_sit:
+    color: "#d98f4e"
+    parts:
+      - {shape: sphere, size: [0.19, 0.24, 0.27], at: [0, 0.02, 0]}
+      - {shape: sphere, size: [0.13, 0.10, 0.20], at: [0, -0.075, 0.03], color: "#f4efe6"}
+      - {shape: sphere, size: [0.15, 0.14, 0.13], at: [0, -0.07, 0.24]}
+      - {shape: cone, size: [0.045, 0.03, 0.06], at: [0.045, -0.06, 0.345]}
+      - {shape: cone, size: [0.045, 0.03, 0.06], at: [-0.045, -0.06, 0.345]}
+      - {shape: capsule, size: [0.04, 0.04, 0.20], at: [0.09, 0.10, 0]}
+  cat_held:                                   # 抱在胸前，座標以角色為準
+    color: "#d98f4e"
+    parts:
+      - {shape: sphere, size: [0.34, 0.18, 0.20], at: [0, -0.23, 1.10]}
+      - {shape: sphere, size: [0.14, 0.13, 0.13], at: [0.13, -0.27, 1.23]}
+      - {shape: cone, size: [0.04, 0.03, 0.05], at: [0.17, -0.27, 1.335]}
+      - {shape: cone, size: [0.04, 0.03, 0.05], at: [0.09, -0.27, 1.335]}
+  dog_walk:
+    color: "#c08a55"
+    parts:
+      - {shape: sphere, size: [0.24, 0.62, 0.28], at: [0, 0, 0.27]}
+      - {shape: sphere, size: [0.19, 0.24, 0.20], at: [0, -0.34, 0.48]}
+      - {shape: sphere, size: [0.10, 0.16, 0.09], at: [0, -0.46, 0.50], color: "#f4efe6"}
+      - {shape: cone, size: [0.06, 0.04, 0.09], at: [0.06, -0.31, 0.65]}
+      - {shape: cone, size: [0.06, 0.04, 0.09], at: [-0.06, -0.31, 0.65]}
+      - {shape: cylinder, size: [0.06, 0.06, 0.32], at: [0.07, -0.20, 0]}
+      - {shape: cylinder, size: [0.06, 0.06, 0.32], at: [-0.07, -0.20, 0]}
+      - {shape: cylinder, size: [0.06, 0.06, 0.32], at: [0.07, 0.20, 0]}
+      - {shape: cylinder, size: [0.06, 0.06, 0.32], at: [-0.07, 0.20, 0]}
+      - {shape: sphere, size: [0.09, 0.10, 0.18], at: [0, 0.30, 0.46]}
+
 characters:
+  barista_166: {height: 1.66, color: "#c9a56b"}
+  grandpa_168: {height: 1.68, color: "#7d7f6a"}
+  mom_162: {height: 1.62, color: "#8a6fa8"}
+  child_112: {height: 1.12, color: "#e0b83c"}
+  pass_man_176: {height: 1.76, color: "#4b5563"}
+  pass_woman_163: {height: 1.63, color: "#9c5b6b"}
+  walker_170: {height: 1.70, color: "#5f8a72"}
   woman_165: {height: 1.65, color: "#c8553d"}
   man_180: {height: 1.80, color: "#3d6fa8"}
 
@@ -368,3 +537,170 @@ sets:
       - {shape: box, size: [0.01, 0.30, 0.40], at: [3.947, 1.7, 1.35], color: "#c3d0d8"}
       - {shape: box, size: [0.02, 7.0, 0.85], at: [3.99, -1.0, 0], color: "#a07a56"}
       - {shape: box, size: [0.1, 7.0, 2.8], at: [4.05, -1.0, 0]}
+  cafe_town:                                  # 同一間店，外加街道；窗裡窗外共用座標
+    extends: cafe_corner
+    color: "#d9d4c7"
+    floor: [-15.0, -9.0, 12.0, 15.0]
+    marks:
+      corner: [-5.6, 0.9]
+    parts:
+      # 地面：北側與西側人行道、馬路
+      - {shape: box, size: [8.2, 2.8, 0.04], at: [0, 4.0, -0.04], color: "#e9edf2"}
+      - {shape: box, size: [7.9, 2.8, 0.04], at: [8.05, 4.0, -0.04], color: "#e9edf2"}
+      - {shape: box, size: [3.0, 14.4, 0.04], at: [-5.6, -1.8, -0.04], color: "#e9edf2"}
+      - {shape: box, size: [27, 5.2, 0.04], at: [-1.5, 8.0, -0.04], color: "#8b9099"}
+      - {shape: box, size: [7.9, 14.4, 0.04], at: [-11.05, -1.8, -0.04], color: "#8b9099"}
+      - {shape: box, size: [27, 4.4, 0.04], at: [-1.5, 12.8, -0.04], color: "#e9edf2"}
+      # 店面外牆、二樓、雨遮、店門外側
+      - {shape: box, size: [2.9, 0.05, 2.85], at: [-2.65, 2.63, 0], color: "#8a5a48"}
+      - {shape: box, size: [2.9, 0.05, 2.85], at: [2.65, 2.63, 0], color: "#8a5a48"}
+      - {shape: box, size: [2.4, 0.05, 0.88], at: [0, 2.63, 0], color: "#8a5a48"}
+      - {shape: box, size: [2.4, 0.05, 0.62], at: [0, 2.63, 2.23], color: "#8a5a48"}
+      - {shape: box, size: [0.05, 7.2, 2.85], at: [-4.13, -1.0, 0], color: "#8a5a48"}
+      - {shape: box, size: [0.06, 0.95, 2.1], at: [-4.16, -1.9, 0], color: "#7f5539"}
+      - {shape: box, size: [0.02, 0.65, 1.05], at: [-4.2, -1.9, 0.9], color: "#ffdf9e"}
+      - {shape: box, size: [2.9, 0.75, 0.05], at: [0, 3.02, 2.36], color: "#2f5d3a"}
+      - {shape: box, size: [0.65, 1.3, 0.05], at: [-4.48, -1.9, 2.3], color: "#2f5d3a"}
+      - {shape: box, size: [0.05, 0.55, 0.4], at: [-4.55, -0.75, 2.15], color: "#5b4032"}
+      - {shape: box, size: [8.4, 7.3, 3.0], at: [0, -0.98, 2.9], color: "#a8705a", pass_light: true}
+      - {shape: box, size: [8.7, 7.6, 0.15], at: [0, -0.98, 5.9], color: "#eef1f5", pass_light: true}
+      - {shape: box, size: [1.0, 0.05, 1.3], at: [-2.6, 2.69, 3.8], color: "#ffdf9e"}
+      - {shape: box, size: [1.0, 0.05, 1.3], at: [0, 2.69, 3.8], color: "#56627a"}
+      - {shape: box, size: [1.0, 0.05, 1.3], at: [2.6, 2.69, 3.8], color: "#ffdf9e"}
+      - {shape: box, size: [0.05, 1.0, 1.3], at: [-4.22, -3, 3.8], color: "#ffdf9e"}
+      - {shape: box, size: [0.05, 1.0, 1.3], at: [-4.22, 0, 3.8], color: "#56627a"}
+      # 鄰棟與對街
+      - {shape: box, size: [7.8, 7.2, 6.8], at: [8.1, -1.05, 0], color: "#8f8a80"}
+      - {shape: box, size: [8.2, 4.3, 5.2], at: [0, -6.8, 0], color: "#77808a"}
+      - {shape: box, size: [1.1, 0.05, 1.4], at: [5.6, 2.57, 0.9], color: "#56627a"}
+      - {shape: box, size: [1.1, 0.05, 1.4], at: [5.6, 2.57, 4.1], color: "#ffdf9e"}
+      - {shape: box, size: [1.1, 0.05, 1.4], at: [7.6, 2.57, 0.9], color: "#56627a"}
+      - {shape: box, size: [1.1, 0.05, 1.4], at: [7.6, 2.57, 4.1], color: "#ffdf9e"}
+      - {shape: box, size: [1.1, 0.05, 1.4], at: [9.6, 2.57, 0.9], color: "#56627a"}
+      - {shape: box, size: [1.1, 0.05, 1.4], at: [9.6, 2.57, 4.1], color: "#ffdf9e"}
+      - {shape: box, size: [6, 1, 7], at: [-11.5, 14.6, 0], color: "#8a7568"}
+      - {shape: box, size: [6.2, 1.2, 0.15], at: [-11.5, 14.6, 7], color: "#eef1f5"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-13.0, 14.08, 1.0], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-13.0, 14.08, 3.4], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-10.0, 14.08, 1.0], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-10.0, 14.08, 3.4], color: "#56627a"}
+      - {shape: box, size: [5.6, 1, 5.6], at: [-5.5, 14.6, 0], color: "#7c8792"}
+      - {shape: box, size: [5.8, 1.2, 0.15], at: [-5.5, 14.6, 5.6], color: "#eef1f5"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-6.9, 14.08, 1.0], color: "#ffdf9e"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-6.9, 14.08, 3.4], color: "#ffdf9e"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-4.1, 14.08, 1.0], color: "#ffdf9e"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-4.1, 14.08, 3.4], color: "#ffdf9e"}
+      - {shape: box, size: [5.4, 1, 6.6], at: [0.2, 14.6, 0], color: "#94705f"}
+      - {shape: box, size: [5.6000000000000005, 1.2, 0.15], at: [0.2, 14.6, 6.6], color: "#eef1f5"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-1.1500000000000001, 14.08, 1.0], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [-1.1500000000000001, 14.08, 3.4], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [1.55, 14.08, 1.0], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [1.55, 14.08, 3.4], color: "#56627a"}
+      - {shape: box, size: [5.4, 1, 5.2], at: [5.8, 14.6, 0], color: "#857f73"}
+      - {shape: box, size: [5.6000000000000005, 1.2, 0.15], at: [5.8, 14.6, 5.2], color: "#eef1f5"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [4.449999999999999, 14.08, 1.0], color: "#ffdf9e"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [4.449999999999999, 14.08, 3.4], color: "#ffdf9e"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [7.15, 14.08, 1.0], color: "#ffdf9e"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [7.15, 14.08, 3.4], color: "#ffdf9e"}
+      - {shape: box, size: [3.6, 1, 7.2], at: [10.5, 14.6, 0], color: "#76828a"}
+      - {shape: box, size: [3.8000000000000003, 1.2, 0.15], at: [10.5, 14.6, 7.2], color: "#eef1f5"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [9.6, 14.08, 1.0], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [9.6, 14.08, 3.4], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [11.4, 14.08, 1.0], color: "#56627a"}
+      - {shape: box, size: [0.9, 0.05, 1.2], at: [11.4, 14.08, 3.4], color: "#56627a"}
+      - {shape: box, size: [1, 12, 6.4], at: [-14.6, -3.0, 0], color: "#8a7568"}
+      - {shape: box, size: [0.05, 1, 1.3], at: [-14.08, -6.5, 1.1], color: "#ffdf9e"}
+      - {shape: box, size: [0.05, 1, 1.3], at: [-14.08, -3.5, 1.1], color: "#ffdf9e"}
+      - {shape: box, size: [0.05, 1, 1.3], at: [-14.08, -0.5, 1.1], color: "#ffdf9e"}
+  kaohsiung_plaza:                            # 高雄中央公園「星光之冠」，依 2026 年實景照，尺寸除樹高外為目測
+    color: "#7d8494"
+    floor: [-35.0, -35.0, 35.0, 34.0]
+    ceiling: 40
+    parts:
+      # 地面與後方建物
+      - {shape: box, size: [70, 70, 0.05], at: [0, 0, -0.05], color: "#7d8494"}
+      - {shape: box, size: [10, 4, 14], at: [-29, 32, 0], color: "#4d5668"}
+      - {shape: box, size: [8, 4, 10], at: [-18, 32, 0], color: "#4d5668"}
+      - {shape: box, size: [7, 4, 17], at: [-9, 32, 0], color: "#4d5668"}
+      - {shape: box, size: [8, 4, 12], at: [9, 32, 0], color: "#4d5668"}
+      - {shape: box, size: [6, 4, 24], at: [17, 32, 0], color: "#4d5668"}
+      - {shape: box, size: [11, 4, 13], at: [27, 32, 0], color: "#4d5668"}
+      # 捷運站翼形屋頂與斜柱
+      - {shape: box, size: [26, 9, 4.2], at: [0, 20, 0], color: "#8d86a8"}
+      - {shape: box, size: [10, 0.35], at: [0, 17, 6.6], to: [-8, 17, 7.6], color: "#f1ecf6"}
+      - {shape: box, size: [10, 0.35], at: [-8, 17, 7.6], to: [-14.5, 17, 10.4], color: "#f1ecf6"}
+      - {shape: capsule, size: [0.32, 0.32], at: [-4, 13, 0.2], to: [-6, 13, 7.1], color: "#d9772b"}
+      - {shape: capsule, size: [0.32, 0.32], at: [-6.4, 13, 0.2], to: [-9, 13, 7.8], color: "#c2507e"}
+      - {shape: capsule, size: [0.32, 0.32], at: [-8.8, 13, 0.2], to: [-12, 13, 8.5], color: "#d9a23b"}
+      - {shape: box, size: [10, 0.35], at: [0, 17, 6.6], to: [8, 17, 7.6], color: "#f1ecf6"}
+      - {shape: box, size: [10, 0.35], at: [8, 17, 7.6], to: [14.5, 17, 10.4], color: "#f1ecf6"}
+      - {shape: capsule, size: [0.32, 0.32], at: [4, 13, 0.2], to: [6, 13, 7.1], color: "#d9772b"}
+      - {shape: capsule, size: [0.32, 0.32], at: [6.4, 13, 0.2], to: [9, 13, 7.8], color: "#c2507e"}
+      - {shape: capsule, size: [0.32, 0.32], at: [8.8, 13, 0.2], to: [12, 13, 8.5], color: "#d9a23b"}
+      # 金色光拱門
+      - {shape: capsule, size: [0.3, 0.3], at: [-9.8, 4, 0.15], to: [-9.8, 4, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-9.8, 4, 1.6], to: [-10.09, 4, 2.7], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-10.09, 4, 2.7], to: [-10.9, 4, 3.51], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-10.9, 4, 3.51], to: [-12, 4, 3.8], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-12, 4, 3.8], to: [-13.1, 4, 3.51], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-13.1, 4, 3.51], to: [-13.91, 4, 2.7], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-13.91, 4, 2.7], to: [-14.2, 4, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-14.2, 4, 1.6], to: [-14.2, 4, 0.15], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-10.4, 5.2, 0.15], to: [-10.4, 5.2, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-10.4, 5.2, 1.6], to: [-10.61, 5.2, 2.4], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-10.61, 5.2, 2.4], to: [-11.2, 5.2, 2.99], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-11.2, 5.2, 2.99], to: [-12, 5.2, 3.2], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-12, 5.2, 3.2], to: [-12.8, 5.2, 2.99], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-12.8, 5.2, 2.99], to: [-13.39, 5.2, 2.4], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-13.39, 5.2, 2.4], to: [-13.6, 5.2, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [-13.6, 5.2, 1.6], to: [-13.6, 5.2, 0.15], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [14.2, 4, 0.15], to: [14.2, 4, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [14.2, 4, 1.6], to: [13.91, 4, 2.7], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [13.91, 4, 2.7], to: [13.1, 4, 3.51], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [13.1, 4, 3.51], to: [12, 4, 3.8], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [12, 4, 3.8], to: [10.9, 4, 3.51], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [10.9, 4, 3.51], to: [10.09, 4, 2.7], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [10.09, 4, 2.7], to: [9.8, 4, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [9.8, 4, 1.6], to: [9.8, 4, 0.15], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [13.6, 5.2, 0.15], to: [13.6, 5.2, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [13.6, 5.2, 1.6], to: [13.39, 5.2, 2.4], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [13.39, 5.2, 2.4], to: [12.8, 5.2, 2.99], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [12.8, 5.2, 2.99], to: [12, 5.2, 3.2], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [12, 5.2, 3.2], to: [11.2, 5.2, 2.99], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [11.2, 5.2, 2.99], to: [10.61, 5.2, 2.4], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [10.61, 5.2, 2.4], to: [10.4, 5.2, 1.6], color: "#ffd277"}
+      - {shape: capsule, size: [0.3, 0.3], at: [10.4, 5.2, 1.6], to: [10.4, 5.2, 0.15], color: "#ffd277"}
+      # 向兩側放射的燈串
+      - {shape: capsule, size: [0.09, 0.09], at: [-1.1, 0, 24.6], to: [-26, -11, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [-1.1, 0, 24.6], to: [-26, -6, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [-1.1, 0, 24.6], to: [-26, -1, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [-1.1, 0, 24.6], to: [-26, 4, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [-1.1, 0, 24.6], to: [-26, 9, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [-1.1, 0, 24.6], to: [-26, 14, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [1.1, 0, 24.6], to: [26, -11, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [1.1, 0, 24.6], to: [26, -6, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [1.1, 0, 24.6], to: [26, -1, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [1.1, 0, 24.6], to: [26, 4, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [1.1, 0, 24.6], to: [26, 9, 8.5], color: "#fff6da"}
+      - {shape: capsule, size: [0.09, 0.09], at: [1.1, 0, 24.6], to: [26, 14, 8.5], color: "#fff6da"}
+      # 市集帳篷
+      - {shape: box, size: [3, 3, 2.3], at: [-21, -20, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [-21, -20, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [21, -20, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [21, -20, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [-21, -15.8, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [-21, -15.8, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [21, -15.8, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [21, -15.8, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [-21, -11.6, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [-21, -11.6, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [21, -11.6, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [21, -11.6, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [-21, -7.4, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [-21, -7.4, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [21, -7.4, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [21, -7.4, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [-21, -3.2, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [-21, -3.2, 2.3], color: "#eef1f5"}
+      - {shape: box, size: [3, 3, 2.3], at: [21, -3.2, 0], color: "#d8c9b4"}
+      - {shape: cone, size: [4.2, 4.2, 1.4], at: [21, -3.2, 2.3], color: "#eef1f5"}

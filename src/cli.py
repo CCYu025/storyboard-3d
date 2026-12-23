@@ -5,14 +5,18 @@ import sys
 from . import check, topview
 from .camera import make_camera
 from .solve import solve
-from .spec import ROOT, SpecError, load
+from .spec import ROOT, SpecError, load, stages
 
 
 def prepare(scene_dir):
-    spec = load(scene_dir)
-    ents = solve(spec)
-    cams = [make_camera(s, ents) for s in spec["shots"]]
-    return spec, ents, cams, check.run_all(spec, ents, cams)
+    """回傳 (spec, [(狀態名, 子 spec, 物件, 攝影機)], 錯誤)。"""
+    spec, groups, errors = load(scene_dir), [], []
+    for name, sub in stages(spec):
+        ents = solve(sub)
+        cams = [make_camera(s, ents) for s in sub["shots"]]
+        groups.append((name, sub, ents, cams))
+        errors += [f"[{name}] {e}" if name else e for e in check.run_all(sub, ents, cams)]
+    return spec, groups, errors
 
 
 def main():
@@ -23,23 +27,26 @@ def main():
     ap.add_argument("--shots", nargs="+", help="只重新渲染指定鏡頭")
     a = ap.parse_args()
     try:
-        spec, ents, cams, errors = prepare(a.scene)
+        spec, groups, errors = prepare(a.scene)
     except SpecError as e:
         sys.exit(f"[格式或解算錯誤]\n{e}")
     out = ROOT / "output" / spec["scene"]["id"]
     out.mkdir(parents=True, exist_ok=True)
-    topview.draw(ents, cams, spec["catalog"]["sets"][spec["scene"]["set"]], out / "topview.png")
+    for name, sub, ents, cams in groups:
+        topview.draw(ents, cams, spec["catalog"]["sets"][sub["scene"]["set"]], out / f"topview{'_' + name if name else ''}.png")
     if errors:
-        sys.exit("[空間檢查未通過]\n" + "\n".join(errors) + f"\n俯視圖: {out / 'topview.png'}")
-    unknown = set(a.shots or []) - {c.id for c in cams}
+        sys.exit("[空間檢查未通過]\n" + "\n".join(errors) + f"\n俯視圖: {out}")
+    unknown = set(a.shots or []) - {s["id"] for s in spec["shots"]}
     if unknown:
         sys.exit(f"找不到鏡頭: {sorted(unknown)}")
     print("空間檢查通過")
     if a.check:
         return
     from . import render, sheet      # 延後匯入：--check 不需要安裝 bpy
-    render.render(ents, [c for c in cams if not a.shots or c.id in a.shots], out, a.samples)
-    if any(not (out / f"{c.id}_clay.png").exists() for c in cams):
+    for name, _, ents, cams in groups:
+        if todo := [c for c in cams if not a.shots or c.id in a.shots]:
+            render.render(ents, todo, out, a.samples, name=name or "scene")
+    if any(not (out / f"{s['id']}_clay.png").exists() for s in spec["shots"]):
         print("部分鏡頭尚未渲染，略過分鏡表")
         return
     print("完成:", sheet.write(spec, out))

@@ -27,7 +27,8 @@ def hull(pts):
 
 def draw(ents, cams, set_, path):
     x0, y0, x1, y1 = set_["floor"]
-    fig, ax = plt.subplots(figsize=(10, 10 * (y1 - y0 + 0.6) / (x1 - x0 + 0.6)))
+    big = max(1.0, (x1 - x0) / 12)
+    fig, ax = plt.subplots(figsize=(10 * big, 10 * big * (y1 - y0 + 0.6) / (x1 - x0 + 0.6)))
     for e in ents.values():
         for p in sorted(e.parts, key=lambda p: p.corners()[:, 2].max()):
             if e.id == "set" and (p.corners()[:, 2].max() <= 0.01 or p.corners()[:, 2].min() > 2.5):   # 地板、天花板、橫樑

@@ -38,11 +38,13 @@ class Camera:
 
 def make_camera(shot, ents):
     kind, lens = shot["type"], shot["lens"]
-    if kind == "wide":
+    if kind == "view":
+        return Camera(shot["id"], np.array(shot["at"], float), np.array(shot["look"], float), lens)
+    if kind in ("wide", "insert"):
         pts = np.vstack([p.corners() for i in shot["subjects"] for p in ents[i].parts])
         mid = (pts.min(0) + pts.max(0)) / 2
         back, fill = bearing(shot["from"]), shot.get("fill", 0.7)
-        for d in np.arange(0.5, 20, 0.05):      # 由近到遠，找第一個裝得下主體的距離
+        for d in np.arange(0.35, 20, 0.05):      # 由近到遠，找第一個裝得下主體的距離
             pos = mid + back * d
             pos[2] = shot.get("height", 1.5)
             cam = Camera(shot["id"], pos, mid, lens)
