@@ -1,0 +1,7 @@
+# 檢查與俯視圖：Python 3.10+
+numpy
+PyYAML
+matplotlib
+pytest
+# 渲染：bpy 5.2 只支援 Python 3.13
+bpy==5.2.6; python_version == "3.13"

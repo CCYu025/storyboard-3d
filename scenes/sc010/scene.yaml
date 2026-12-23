@@ -1,0 +1,38 @@
+id: sc010
+title: 咖啡廳．對話
+set: cafe_corner
+
+# 方位：north = 窗（+Y）、south = 攝影機側（-Y）、west = 門、east = 吧檯
+objects:
+  - id: table
+    asset: table_square
+    place: {at: [0, 0.4]}
+  - id: chair_a
+    asset: chair
+    place: {from: table, dir: west, m: 0.75}
+    facing: table
+  - id: chair_b
+    asset: chair
+    place: {from: table, dir: east, m: 0.75}
+    facing: table
+  - id: cup_a
+    asset: cup
+    place: {on: table, toward: chair_a, m: 0.22}
+  - id: counter
+    asset: counter
+    place: {at: [3.3, 0.6]}
+    facing: west
+  - id: lamp
+    asset: pendant_lamp
+    place: {at: [0, 0.4]}
+
+  - id: ann
+    asset: woman_165
+    place: {sit_on: chair_a}
+    pose: sit_reach
+    reach: cup_a
+    facing: ben
+  - id: ben
+    asset: man_180
+    place: {sit_on: chair_b}
+    facing: ann

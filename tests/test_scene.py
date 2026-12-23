@@ -1,0 +1,118 @@
+import copy
+
+import numpy as np
+import pytest
+
+from src import check, spec as sp
+from src.camera import make_camera
+from src.solve import Part, solve
+
+SCENE = sp.ROOT / "scenes/sc010"
+
+
+@pytest.fixture
+def spec():
+    return sp.load(SCENE)
+
+
+def obj(spec, i):
+    return next(o for o in spec["scene"]["objects"] if o["id"] == i)
+
+
+def run(spec):
+    assert sp.validate(spec) == []
+    ents = solve(spec)
+    cams = [make_camera(s, ents) for s in spec["shots"]]
+    return ents, cams, check.run_all(spec, ents, cams)
+
+
+def test_scene_is_clean(spec):
+    ents, cams, err = run(spec)
+    assert err == []
+    assert ents["ann"].look @ ents["ben"].look == pytest.approx(-1)      # 互相對視
+
+
+def test_hand_reaches_cup(spec):
+    ents, _, _ = run(spec)
+    hand = next(p for p in ents["ann"].parts if p.name == "hand_r")
+    assert np.linalg.norm((hand.center - ents["cup_a"].pos)[:2]) < 0.09
+
+
+def test_screen_direction_is_kept(spec):
+    """全景中 Ann 在左、Ben 在右；過肩也一樣。"""
+    ents, cams, _ = run(spec)
+    for c in cams[:2]:
+        assert c.project(ents["ann"].head)[0, 0] < c.project(ents["ben"].head)[0, 0]
+
+
+def test_one_line_move_updates_everything(spec):
+    before, cams0, _ = run(copy.deepcopy(spec))
+    obj(spec, "ben")["place"] = {"at": "window_spot"}
+    after, cams1, err = run(spec)
+    assert err == []
+    assert np.allclose(before["table"].pos, after["table"].pos)
+    assert after["ben"].head[2] > before["ben"].head[2] + 0.3            # 自動改為站姿
+    assert all(not np.allclose(a.pos, b.pos) for a, b in zip(cams0, cams1))
+
+
+def test_moving_table_carries_group(spec):
+    before, _, _ = run(copy.deepcopy(spec))
+    obj(spec, "table")["place"] = {"at": [0.5, 0.2]}
+    after, _, err = run(spec)
+    assert err == []
+    for i in ("chair_a", "cup_a", "ann", "ben"):
+        assert np.allclose(after[i].pos - before[i].pos, [0.5, -0.2, 0])
+
+
+@pytest.mark.parametrize("target,place,word", [
+    ("chair_b", {"at": [0.2, 0.4]}, "穿模"),
+    ("table", {"at": [0, 0.4, 0.3]}, "浮空"),
+    ("lamp", {"at": [0, 0.4, 2.0]}, "浮空"),
+    ("counter", {"at": [9, 0]}, "出界"),
+    ("counter", {"at": [-0.2, -1.2]}, "攝影機卡在"),
+])
+def test_spatial_errors(spec, target, place, word):
+    if word == "攝影機卡在":
+        spec["shots"] = [dict(spec["shots"][0], **{"from": 180, "height": 0.8})]
+        cam = make_camera(spec["shots"][0], solve(spec))
+        place = {"at": [float(cam.pos[0]), float(cam.pos[1])]}
+    obj(spec, target)["place"] = place
+    assert any(word in e for e in run(spec)[2])
+
+
+def test_occlusion(spec):
+    obj(spec, "ben")["place"] = {"at": [-0.6, -0.8]}       # 站在全景機位與 Ann 之間
+    assert any("被 ben 擋住" in e for e in run(spec)[2])
+
+
+def test_cup_off_table_edge(spec):
+    obj(spec, "cup_a")["place"]["m"] = 0.38
+    assert any("檯面邊緣" in e for e in check.supports(
+        solve(spec), {o["id"]: o for o in spec["scene"]["objects"]}, spec["catalog"], spec["catalog"]["sets"]["cafe_corner"]))
+
+
+def test_unreachable_cup(spec):
+    obj(spec, "cup_a")["place"]["m"] = 0.0
+    with pytest.raises(sp.SpecError, match="手構不到"):
+        solve(spec)
+
+
+def test_circular_reference(spec):
+    obj(spec, "table")["place"] = {"from": "chair_a", "dir": "east", "m": 0.75}
+    with pytest.raises(sp.SpecError, match="循環引用"):
+        solve(spec)
+
+
+def test_validation_reports_all(spec):
+    obj(spec, "ann")["pose"] = "stand"
+    obj(spec, "ben")["facing"] = "nobody"
+    spec["shots"][2]["size"] = "HUGE"
+    text = "\n".join(sp.validate(spec))
+    assert "不符" in text and "nobody" in text and "HUGE" in text
+
+
+def test_penetration_depth():
+    def box(x):
+        return Part("a", "p", "box", np.array([x, 0, 0.0]), np.eye(3), np.ones(3), "#000000")
+    assert check.penetration(box(0), box(0.9)) == pytest.approx(0.1)
+    assert check.penetration(box(0), box(1.1)) == 0

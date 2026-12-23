@@ -1,0 +1,23 @@
+# 每個關節 [pitch, out]（度）。pitch: 0=垂直向下, 90=向前平舉；out: 向身體外側張開。
+# torso = 上身前傾角。左右相同時只寫一次。
+stand:
+  torso: 0
+  upper_arm: [3, 7]
+  forearm: [12, 3]
+  thigh: [0, 2]
+  shin: [0, 2]
+sit:
+  seated: true
+  torso: 3
+  upper_arm: [22, 8]
+  forearm: [62, -8]
+  thigh: [90, 4]
+  shin: [0, 2]
+sit_reach:            # 搭配 reach: <物件 id>，手臂由 IK 解算
+  seated: true
+  reach: true
+  torso: 12
+  upper_arm: [22, 8]
+  forearm: [62, -8]
+  thigh: [90, 4]
+  shin: [0, 2]
