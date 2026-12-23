@@ -78,3 +78,6 @@ python -m src.export scenes/mv010               # → handoff/mv010/
 ## 目前限制
 - 資產只支援基本形狀，尚未支援匯入 `.glb`。
 - 遮擋檢查只看臉部中心。
+
+## 授權
+保留所有權利，公開僅供瀏覽，詳見 [LICENSE](LICENSE)。使用請先取得同意。
