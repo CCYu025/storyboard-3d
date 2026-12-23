@@ -37,6 +37,14 @@ python -m src.astra style scenes/sc010                # 主視覺定稿 → asse
 python -m src.astra paint scenes/sc010 --shots sh020  # 上畫風 → sh020_final.png、sh020_compare.png
 python -m src.astra all scenes/sc010                  # 以上全部
 ```
+角色設定圖（依序執行；外觀文字在 `assets/characters/designs.yaml`，`ref.png` 是定稿的臉與畫風）：
+```bash
+python -m src.sheets clay scenes/sc010          # 四個角度的灰模，需要 Blender
+python -m src.sheets outfit scenes/sc010        # 時裝細節圖
+python -m src.sheets turnaround scenes/sc010    # 轉面圖，以細節圖為準
+python -m src.sheets expressions scenes/sc010   # 表情集，以轉面圖為準
+```
+
 `*_compare.png` 用紅線疊上灰模輪廓，用來確認構圖沒有跑掉。會使用 ChatGPT 方案的額度。
 
 輸出在 `output/<場景 id>/`，其中 `scene.blend` 可用 Blender 5.2 以上開啟。

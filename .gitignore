@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 .venv/
 assets/style/candidates/
+*_v[0-9]*.png

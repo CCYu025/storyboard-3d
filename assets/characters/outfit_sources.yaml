@@ -1,0 +1,7 @@
+# 服裝款式參考的實穿照片（Pexels）。只取款式、版型、材質，不取模特兒長相；照片本身不放進 repo。
+ann:
+  - {use: 長版開襟衫與高腰直筒褲、鞋, url: "https://www.pexels.com/photo/woman-wearing-shirt-red-cardigan-beige-dress-pants-885575/"}
+  - {use: 寬鬆反摺羅紋高領, url: "https://www.pexels.com/photo/woman-in-a-turtleneck-sweater-5491145/"}
+ben:
+  - {use: 粗坑條毛衣疊襯衫、打褶西裝褲、皮帶, url: "https://www.pexels.com/photo/casual-young-man-leaning-against-urban-wall-28452450/"}
+  - {use: 深藍配色, url: "https://www.pexels.com/photo/bearded-man-wearing-a-blue-sweater-8866821/"}

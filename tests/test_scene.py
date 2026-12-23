@@ -131,3 +131,12 @@ def test_ots_keeps_standing_head_in_frame(spec):
     ents, cams, err = run(spec)
     hair = next(p for p in ents["ben"].parts if p.name == "hair")
     assert err == [] and cams[1].project(hair.corners())[:, 1].max() < 1
+
+
+def test_turnaround_views(spec):
+    from src.sheets import turnaround_entities
+    ents, cam = turnaround_entities(spec, "ben")
+    v = [ents[f"v{n}"] for n in range(4)]
+    assert np.allclose(v[0].look, [0, -1, 0]) and np.allclose(v[2].look, [-1, 0, 0]) and np.allclose(v[3].look, [0, 1, 0])
+    uv = cam.project(np.vstack([p.corners() for e in v for p in e.parts]))
+    assert uv[:, :2].min() > 0.01 and uv[:, :2].max() < 0.99      # 四個角度完整入鏡

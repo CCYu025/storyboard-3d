@@ -187,17 +187,20 @@ def paint(spec, out, model, shots):
         if shots and s["id"] not in shots:
             continue
         i = s["id"]
+        sheets = [(o["id"], DESIGNS.parent / o["id"] / "turnaround.png") for o in spec["scene"]["objects"]]
+        sheets = [(c, p) for c, p in sheets if p.exists()]
+        refs = "".join(f"圖 {n}：{c} 的轉面設定圖，臉、髮型、服裝必須與它一致。\n" for n, (c, _) in enumerate(sheets, 4))
         prompt = f"""你是動畫主視覺設計。使用 $imagegen 內建生圖工具，把灰模畫成 1 張分鏡完稿。
 圖 1：灰模，構圖的唯一基準（編輯對象）。
 圖 2：深度圖，越白越近，只用來判斷前後關係。
-圖 3：主視覺定稿，只參考畫風、色彩與角色造型，不要沿用它的構圖。
-{_look()}鏡頭：{_shot_text(s)}
+圖 3：主視覺定稿，只參考畫風與色彩，不要沿用它的構圖。
+{refs}{_look()}鏡頭：{_shot_text(s)}
 角色：
 {_cast(spec)}
 光線：冬季午後的淡暖陽光只從北側窗戶照入。{_light(spec, s)}
 {KEEP}
 若你認為構圖該調整，請用文字說明，不要直接改圖。"""
-        reply, images = ask(prompt, [out / f"{i}_clay.png", out / f"{i}_depth.png", STYLE], model)
+        reply, images = ask(prompt, [out / f"{i}_clay.png", out / f"{i}_depth.png", STYLE, *(p for _, p in sheets)], model)
         final = out / f"{i}_final.png"
         _save(images, reply, final)
         compare(out / f"{i}_clay.png", final, out / f"{i}_compare.png")

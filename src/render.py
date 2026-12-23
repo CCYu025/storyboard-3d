@@ -81,7 +81,7 @@ def _depth_material(near, far):
     return mat
 
 
-def render(ents, cams, out_dir, samples=16):
+def render(ents, cams, out_dir, samples=16, depth=True):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -121,6 +121,8 @@ def render(ents, cams, out_dir, samples=16):
         sc.render.filepath = str(out_dir / f"{cam.id}_clay.png")
         bpy.ops.render.render(write_still=True)
 
+        if not depth:
+            continue
         z = cam.project(pts)
         seen = z[(z[:, 2] > 0) & (np.abs(z[:, 0] - 0.5) < 0.5) & (np.abs(z[:, 1] - 0.5) < 0.5), 2]
         down = f - u * 0.5 / (cam.lens / 36 * W / H)          # 畫面下緣的視線
