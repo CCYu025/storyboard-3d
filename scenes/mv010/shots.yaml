@@ -1,6 +1,7 @@
 # 欄位說明見 CLAUDE.md。counts = 拍數（72 BPM，1 拍 0.83 秒）。
 - id: mv010
   title: 雪夜街角
+  framing: 大遠景・俯角
   type: view
   at: [6.2, 11.2, 3.6]
   look: [-1.6, 2.6, 1.7]
@@ -15,6 +16,7 @@
   cut: 由黑淡入
 - id: mv020
   title: 沒人停下
+  framing: 低角度全景
   type: insert
   subjects: [cat, dog]
   from: 330
@@ -30,6 +32,7 @@
   cut: 硬切，對在小節第一拍
 - id: mv030
   title: 窗外的觀眾
+  framing: 全景・框中框
   type: view
   at: [0.20, 8.0, 1.35]
   look: [0.08, 2.4, 1.05]
@@ -44,6 +47,7 @@
   cut: 硬切，視線接續
 - id: mv040
   title: 店裡的日常
+  framing: 店內全景
   type: view
   at: [-3.0, -3.0, 1.70]
   look: [1.5, 0.75, 1.05]
@@ -58,6 +62,7 @@
   cut: 推近的動作接續，穿過玻璃
 - id: mv050
   title: 兩杯咖啡
+  framing: 特寫・杯子
   type: insert
   subjects: [cup_a, candle, cup_b]
   from: 180
@@ -72,6 +77,7 @@
   cut: 硬切
 - id: mv060
   title: 她在等
+  framing: 特寫・Ann
   type: single
   subject: ann
   size: CU
@@ -85,6 +91,7 @@
   cut: 硬切
 - id: mv070
   title: 他避開
+  framing: 特寫・Ben
   type: single
   subject: ben
   size: CU
@@ -98,6 +105,7 @@
   cut: 硬切，正反打
 - id: mv080
   title: 老先生的目光
+  framing: 中景・老先生
   type: single
   subject: grandpa
   size: MS
@@ -111,6 +119,7 @@
   cut: 硬切
 - id: mv090
   title: 起身
+  framing: 全景・側面
   state: rise
   type: wide
   subjects: [ann, ben]
@@ -126,6 +135,7 @@
   cut: 動作剪接，椅子往後的瞬間
 - id: mv100
   title: 玻璃兩側
+  framing: 中景・隔窗
   state: window
   type: view
   at: [-0.40, 4.40, 1.28]
@@ -141,6 +151,7 @@
   cut: 硬切，形成對比
 - id: mv110
   title: 門前
+  framing: 過肩・Ann 肩後
   state: leave
   type: ots
   over: ann
@@ -158,6 +169,7 @@
   cut: 硬切
 - id: mv120
   title: 沒動過的杯子
+  framing: 特寫・桌面
   absent: Ben 的墨綠大衣（他已穿走）；他的椅背是空的，沒有任何衣物
   state: leave
   type: insert
@@ -174,6 +186,7 @@
   cut: 硬切，對在關門聲
 - id: mv130
   title: 一個人的街
+  framing: 遠景
   state: street
   type: view
   at: [-9.6, 6.4, 3.2]
@@ -190,6 +203,7 @@
   cut: 遠景硬切
 - id: mv140
   title: 擋路的貓
+  framing: 過肩・Ben 背後
   state: street
   type: view
   at: [-4.90, -2.15, 1.80]
@@ -206,6 +220,7 @@
   cut: 動作剪接，腳步停住
 - id: mv150
   title: 去年的雪
+  framing: 大遠景・仰角
   state: memory
   type: view
   at: [0.0, -34.0, 1.7]
@@ -221,6 +236,7 @@
   cut: 白雪疊化，貓的眼睛轉成樹頂的星光
 - id: mv160
   title: 接住雪花
+  framing: 中景・雙人
   state: memory_close
   type: view
   at: [0.15, -21.4, 1.20]
@@ -237,6 +253,7 @@
   cut: 疊化回到現在
 - id: mv170
   title: 忍住
+  framing: 特寫・Ann
   state: alone
   type: single
   subject: ann
@@ -251,6 +268,7 @@
   cut: 在靜音中硬切
 - id: mv180
   title: 他心軟了
+  framing: 中近景・Ben
   state: street
   type: single
   subject: ben
@@ -267,6 +285,7 @@
   cut: 平行剪接
 - id: mv190
   title: 燭火一晃
+  framing: 中景・側面
   absent: Ben 的墨綠大衣（他已穿走）；他的椅背是空的，沒有任何衣物
   state: clear
   type: view
@@ -282,6 +301,7 @@
   cut: 硬切
 - id: mv200
   title: 回來
+  framing: 過肩・Ann 肩後
   state: return
   type: ots
   over: ann
@@ -299,6 +319,7 @@
   cut: 硬切，與門前成對
 - id: mv210
   title: 雪停
+  framing: 中景・框中框
   state: back
   type: view
   at: [0.25, 6.6, 1.15]
@@ -306,7 +327,6 @@
   lens: 45
   subjects: [ann, ben, cat, child]
   ref: street
-  wear: {ben: coat}
   counts: 5
   action: 回到開場的窗外。雪停了。窗裡 Ann 和 Ben 站在桌邊面對面微笑，小女孩踮腳摸著窗台上的橘貓；貓坐在溫暖的室內，看著我們這一側的街。
   move: 緩慢拉遠上升，與開場相反

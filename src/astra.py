@@ -82,8 +82,9 @@ def ask(prompt, images, model):
             continue
     new = [p for p in gen.rglob("*") if p.suffix.lower() in (".png", ".webp", ".jpg", ".jpeg") and p.stat().st_mtime >= start]
     # 同時有其他 Codex 工作在生圖時，只取屬於這次對話的檔案
-    mine = [p for p in new if thread and thread in str(p.relative_to(gen))]
-    return reply, sorted(mine or new, key=lambda p: p.stat().st_mtime)
+    if thread:              # 知道對話編號就只認自己的圖；沒有圖要報錯，不能拿別的鏡頭來充數
+        new = [p for p in new if thread in str(p.relative_to(gen))]
+    return reply, sorted(new, key=lambda p: p.stat().st_mtime)
 
 
 def _save(images, reply, dest):

@@ -22,7 +22,7 @@ SHOT_KEYS = {
     "single": ({"subject", "size"}, {"angle"}),
 }
 SHOT_COMMON = {"id", "type", "lens", "seconds", "action", "dialogue", "cross_axis",
-               "state", "counts", "ref", "wear", "gesture", "absent", "title", "move", "emotion", "music", "cut"}
+               "state", "counts", "ref", "wear", "gesture", "absent", "framing", "title", "move", "emotion", "music", "cut"}
 SIZES = {"ECU": 0.26, "CU": 0.48, "MCU": 0.70, "MS": 1.05, "FS": 2.1}  # 畫面高度涵蓋公尺數
 
 

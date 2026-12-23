@@ -5,7 +5,10 @@
 import csv
 import json
 import shutil
+import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -50,6 +53,18 @@ def shot_data(full):
     return rows
 
 
+def animatic(rows, out):
+    """依秒數把關鍵格串成無聲影片，用來看節奏；沒有 ffmpeg 就略過。"""
+    if not shutil.which("ffmpeg"):
+        return print("找不到 ffmpeg，略過 animatic.mp4")
+    with tempfile.TemporaryDirectory() as tmp:
+        lst = Path(tmp) / "list.txt"
+        body = "".join(f"file '{(out / r['keyframe']).resolve()}'\nduration {r['seconds']}\n" for r in rows)
+        lst.write_text(body + f"file '{(out / rows[-1]['keyframe']).resolve()}'\n", encoding="utf-8")   # concat 規則：最後一張要重複
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", "scale=1280:720,fps=24,format=yuv420p",
+                        "-t", str(rows[-1]["end"]), "-c:v", "libx264", "-crf", "23", "-movflags", "+faststart", str(out / "animatic.mp4")], check=True)
+
+
 def write(scene_dir):
     full = load(scene_dir)
     sid, scene = full["scene"]["id"], full["scene"]
@@ -72,6 +87,7 @@ def write(scene_dir):
         shutil.copy(p, out / "topview")
     for n in dict.fromkeys(s.get("state") or "scene" for s in full["shots"]):
         shutil.copy(src / f"{n}.blend", out / "blend")
+    animatic(rows, out)
     data = {"id": sid, "title": scene["title"], "bpm": scene.get("bpm"), "total_seconds": rows[-1]["end"],
             "units": "meters, Z up, north=+Y, east=+X", "shots": rows}
     (out / "shotlist.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

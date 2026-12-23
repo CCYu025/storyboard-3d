@@ -26,6 +26,8 @@ def timed(shots):
 
 
 def label(s):
+    if s.get("framing"):
+        return s["framing"]
     if s["type"] in ("view", "insert"):
         return "特寫" if s["type"] == "insert" else "自訂機位"
     if s["type"] == "wide":

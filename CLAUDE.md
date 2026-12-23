@@ -35,7 +35,7 @@
 | insert | subjects（可用道具）、from、height、fill |
 | view | at、look（[x, y, z]）、subjects（選填，用來檢查是否入鏡） |
 
-選填：title、move（運鏡）、emotion、music、cut（轉場）、counts（拍數，搭配場景的 bpm 自動算秒數）、
+選填：title、framing（景別名稱）、move（運鏡）、emotion、music、cut（轉場）、counts（拍數，搭配場景的 bpm 自動算秒數）、
 ref（`street` / `plaza`，上色時用的地點設定圖）、wear（換裝，例如 `{ben: coat}`）、state（站位狀態）、
 gesture（灰模做不出的手勢；上色時只開放手臂與手，站位不變）、absent（設定圖裡有、但這一鏡已不在的東西，避免連戲錯誤）。
 

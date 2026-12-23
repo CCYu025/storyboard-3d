@@ -1,0 +1,1400 @@
+{
+ "id": "mv010",
+ "title": "雪停之前",
+ "bpm": 72,
+ "total_seconds": 60.0,
+ "units": "meters, Z up, north=+Y, east=+X",
+ "shots": [
+  {
+   "id": "mv010",
+   "title": "雪夜街角",
+   "start": 0.0,
+   "end": 4.167,
+   "seconds": 4.167,
+   "beats": 5,
+   "framing": "大遠景・俯角",
+   "action": "聖誕前夕的雪夜街角，路燈與對街窗戶亮著暖光。撐傘的情侶、遛狗的人各走各的，路邊有雪人與紅色郵筒。咖啡廳的大窗最亮，一隻橘貓獨自坐在窗前的雪地上。",
+   "camera_move": "從路燈高度緩慢下降並推近",
+   "emotion": "熱鬧裡的孤單",
+   "music": "風聲後，鋼琴單音前奏",
+   "transition": "由黑淡入",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     6.2,
+     11.2,
+     3.6
+    ],
+    "target": [
+     -1.6,
+     2.6,
+     1.7
+    ],
+    "lens_mm": 28,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "cat": {
+     "position": [
+      0.35,
+      4.3,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "walker": {
+     "position": [
+      4.2,
+      4.55,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "dog": {
+     "position": [
+      3.35,
+      4.4,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "pass_man": {
+     "position": [
+      -2.6,
+      4.88,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "pass_woman": {
+     "position": [
+      -2.6,
+      4.2,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    }
+   },
+   "keyframe": "boards/mv010.jpg",
+   "clay": "clay/mv010.jpg",
+   "depth": "depth/mv010.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/extras.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  },
+  {
+   "id": "mv020",
+   "title": "沒人停下",
+   "start": 4.167,
+   "end": 6.667,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "低角度全景",
+   "action": "貼近地面的高度。遛狗的人從後方走過，狗回頭看了貓一眼，被牽繩帶走。橘貓身上積著一點雪，沒有動。",
+   "camera_move": "低角度固定，路人從右往左穿過",
+   "emotion": "被忽略",
+   "music": "前奏第二句，每拍一音",
+   "transition": "硬切，對在小節第一拍",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     -1.548,
+     10.445,
+     0.55
+    ],
+    "target": [
+     1.977,
+     4.34,
+     0.37
+    ],
+    "lens_mm": 45,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ben": {
+     "position": [
+      0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "mom": {
+     "position": [
+      1.45,
+      -1.55,
+      0.0
+     ],
+     "yaw_deg": 122.0
+    },
+    "cat": {
+     "position": [
+      0.35,
+      4.3,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "walker": {
+     "position": [
+      4.2,
+      4.55,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "dog": {
+     "position": [
+      3.35,
+      4.4,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    }
+   },
+   "keyframe": "boards/mv020.jpg",
+   "clay": "clay/mv020.jpg",
+   "depth": "depth/mv020.png",
+   "reference_images": [
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/extras.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  },
+  {
+   "id": "mv030",
+   "title": "窗外的觀眾",
+   "start": 6.667,
+   "end": 10.0,
+   "seconds": 3.333,
+   "beats": 4,
+   "framing": "全景・框中框",
+   "action": "從貓的背後看向窗內。暖黃的窗裡，Ann 和 Ben 對坐，誰也沒有說話。貓的耳朵轉向他們。",
+   "camera_move": "緩慢往窗戶推近，焦點由貓移到兩人",
+   "emotion": "溫暖，但隔著玻璃",
+   "music": "低音進入",
+   "transition": "硬切，視線接續",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     0.2,
+     8.0,
+     1.35
+    ],
+    "target": [
+     0.08,
+     2.4,
+     1.05
+    ],
+    "lens_mm": 34,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "mom": {
+     "position": [
+      1.45,
+      -1.55,
+      0.0
+     ],
+     "yaw_deg": 122.0
+    },
+    "child": {
+     "position": [
+      1.45,
+      -0.95,
+      0.0
+     ],
+     "yaw_deg": 104.0
+    },
+    "cat": {
+     "position": [
+      0.35,
+      4.3,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "keyframe": "boards/mv030.jpg",
+   "clay": "clay/mv030.jpg",
+   "depth": "depth/mv030.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/extras.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  },
+  {
+   "id": "mv040",
+   "title": "店裡的日常",
+   "start": 10.0,
+   "end": 13.333,
+   "seconds": 3.333,
+   "beats": 4,
+   "framing": "店內全景",
+   "action": "由窗外進到店內。店員從吧檯遞出熱可可，小女孩踮腳等著，媽媽在一旁笑。遠處窗邊，Ann 和 Ben 的桌子特別安靜。",
+   "camera_move": "由吧檯緩慢橫移到窗邊那一桌",
+   "emotion": "別人的快樂",
+   "music": "節奏加入，輕快的分解和弦",
+   "transition": "推近的動作接續，穿過玻璃",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     -3.0,
+     -3.0,
+     1.7
+    ],
+    "target": [
+     1.5,
+     0.75,
+     1.05
+    ],
+    "lens_mm": 24,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "barista": {
+     "position": [
+      3.05,
+      -0.55,
+      0.0
+     ],
+     "yaw_deg": -76.0
+    },
+    "mom": {
+     "position": [
+      1.45,
+      -1.55,
+      0.0
+     ],
+     "yaw_deg": 122.0
+    },
+    "child": {
+     "position": [
+      1.45,
+      -0.95,
+      0.0
+     ],
+     "yaw_deg": 104.0
+    }
+   },
+   "keyframe": "boards/mv040.jpg",
+   "clay": "clay/mv040.jpg",
+   "depth": "depth/mv040.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/extras.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv050",
+   "title": "兩杯咖啡",
+   "start": 13.333,
+   "end": 15.833,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "特寫・杯子",
+   "action": "桌面特寫。兩杯咖啡隔著燭火，Ann 的手握著杯子，Ben 那杯一口都沒動。",
+   "camera_move": "固定機位，焦點由 Ann 的手移到 Ben 的杯子",
+   "emotion": "沉默",
+   "music": "節奏抽掉，只留鋼琴",
+   "transition": "硬切",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     0.014,
+     -0.009,
+     1.05
+    ],
+    "target": [
+     0.014,
+     1.591,
+     0.797
+    ],
+    "lens_mm": 60,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    }
+   },
+   "keyframe": "boards/mv050.jpg",
+   "clay": "clay/mv050.jpg",
+   "depth": "depth/mv050.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv060",
+   "title": "她在等",
+   "start": 15.833,
+   "end": 18.333,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "特寫・Ann",
+   "action": "Ann 看著 Ben，嘴唇微張又閉上，想問卻沒問。燭光在眼裡晃動，身後聖誕樹燈柔和失焦。",
+   "camera_move": "極慢推近",
+   "emotion": "猶豫不安",
+   "music": "主旋律第一句",
+   "transition": "硬切",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     1.062,
+     0.544,
+     1.114
+    ],
+    "target": [
+     -0.682,
+     1.552,
+     1.114
+    ],
+    "lens_mm": 85,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    }
+   },
+   "keyframe": "boards/mv060.jpg",
+   "clay": "clay/mv060.jpg",
+   "depth": "depth/mv060.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv070",
+   "title": "他避開",
+   "start": 18.333,
+   "end": 20.833,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "特寫・Ben",
+   "action": "Ben 垂下眼看著杯子，不敢對上她的視線，下顎繃緊。",
+   "camera_move": "固定機位，與上一鏡對稱",
+   "emotion": "愧疚，忍著",
+   "music": "主旋律句尾懸著，不解決",
+   "transition": "硬切，正反打",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     -0.991,
+     0.544,
+     1.202
+    ],
+    "target": [
+     0.754,
+     1.552,
+     1.202
+    ],
+    "lens_mm": 85,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ben": {
+     "position": [
+      0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    }
+   },
+   "keyframe": "boards/mv070.jpg",
+   "clay": "clay/mv070.jpg",
+   "depth": "depth/mv070.png",
+   "reference_images": [
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv080",
+   "title": "老先生的目光",
+   "start": 20.833,
+   "end": 23.333,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "中景・老先生",
+   "action": "靠牆的老先生停下手邊的報紙，抬眼看向窗邊那一桌，像是想起自己的往事，輕輕嘆氣。",
+   "camera_move": "固定機位",
+   "emotion": "旁觀者的理解",
+   "music": "大提琴低音線",
+   "transition": "硬切",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "initial",
+   "camera": {
+    "position": [
+     -2.009,
+     -1.624,
+     0.923
+    ],
+    "target": [
+     -3.657,
+     1.014,
+     0.923
+    ],
+    "lens_mm": 60,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "grandpa": {
+     "position": [
+      -3.54,
+      1.05,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "keyframe": "boards/mv080.jpg",
+   "clay": "clay/mv080.jpg",
+   "depth": "depth/mv080.png",
+   "reference_images": [
+    "assets/characters/extras.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv090",
+   "title": "起身",
+   "start": 23.333,
+   "end": 26.667,
+   "seconds": 3.333,
+   "beats": 4,
+   "framing": "全景・側面",
+   "action": "Ben 站起來，墨綠大衣搭在左手臂上，側身準備離開。Ann 仍坐著，抬頭看他，手還握著杯子。",
+   "camera_move": "隨他起身微微上搖",
+   "emotion": "話已經說不出口",
+   "music": "弦樂進入，力度漸強",
+   "transition": "動作剪接，椅子往後的瞬間",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "rise",
+   "camera": {
+    "position": [
+     -0.358,
+     -3.739,
+     1.25
+    ],
+    "target": [
+     0.154,
+     1.134,
+     0.901
+    ],
+    "lens_mm": 32,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      1.02,
+      0.8,
+      0.0
+     ],
+     "yaw_deg": -55.0
+    }
+   },
+   "keyframe": "boards/mv090.jpg",
+   "clay": "clay/mv090.jpg",
+   "depth": "depth/mv090.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv100",
+   "title": "玻璃兩側",
+   "start": 26.667,
+   "end": 29.167,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "中景・隔窗",
+   "action": "店外看進去。小女孩跑到窗邊，臉貼近玻璃呵出霧氣；橘貓跳上積雪的外窗台，兩張臉隔著玻璃，鼻子對鼻子。",
+   "camera_move": "固定機位，隔著玻璃對望",
+   "emotion": "天真，全片唯一注意到貓的人",
+   "music": "副歌開始，旋律上揚",
+   "transition": "硬切，形成對比",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "window",
+   "camera": {
+    "position": [
+     -0.4,
+     4.4,
+     1.28
+    ],
+    "target": [
+     0.9,
+     2.5,
+     1.06
+    ],
+    "lens_mm": 50,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ben": {
+     "position": [
+      1.02,
+      0.8,
+      0.0
+     ],
+     "yaw_deg": -55.0
+    },
+    "barista": {
+     "position": [
+      3.05,
+      -0.55,
+      0.0
+     ],
+     "yaw_deg": -141.0
+    },
+    "mom": {
+     "position": [
+      1.45,
+      -1.55,
+      0.0
+     ],
+     "yaw_deg": 122.0
+    },
+    "child": {
+     "position": [
+      0.92,
+      2.08,
+      0.0
+     ],
+     "yaw_deg": 180.0
+    },
+    "cat": {
+     "position": [
+      0.86,
+      2.8,
+      0.9
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "keyframe": "boards/mv100.jpg",
+   "clay": "clay/mv100.jpg",
+   "depth": "depth/mv100.png",
+   "reference_images": [
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/extras.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  },
+  {
+   "id": "mv110",
+   "title": "門前",
+   "start": 29.167,
+   "end": 31.667,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "過肩・Ann 肩後",
+   "action": "越過 Ann 的肩膀看向門口。Ben 已穿上墨綠大衣，背對著我們停在門前，沒有馬上開門。前景的 Ann 失焦。",
+   "camera_move": "焦點由 Ann 移到遠處的 Ben",
+   "emotion": "最後的機會",
+   "music": "弦樂加厚",
+   "transition": "硬切",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "leave",
+   "camera": {
+    "position": [
+     -0.595,
+     2.635,
+     1.091
+    ],
+    "target": [
+     -2.969,
+     -1.968,
+     1.564
+    ],
+    "lens_mm": 40,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      -3.05,
+      -1.9,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    }
+   },
+   "keyframe": "boards/mv110.jpg",
+   "clay": "clay/mv110.jpg",
+   "depth": "depth/mv110.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/coat.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv120",
+   "title": "沒動過的杯子",
+   "start": 31.667,
+   "end": 34.167,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "特寫・桌面",
+   "action": "Ann 握著自己的杯子，對面是沒動過的咖啡和空掉的椅子。燭火偏了一下，門關上了。",
+   "camera_move": "由她的手緩慢橫移到空椅",
+   "emotion": "失去",
+   "music": "重拍落下",
+   "transition": "硬切，對在關門聲",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "leave",
+   "camera": {
+    "position": [
+     -0.856,
+     0.534,
+     1.12
+    ],
+    "target": [
+     0.014,
+     1.5,
+     0.79
+    ],
+    "lens_mm": 50,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    }
+   },
+   "keyframe": "boards/mv120.jpg",
+   "clay": "clay/mv120.jpg",
+   "depth": "depth/mv120.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv130",
+   "title": "一個人的街",
+   "start": 34.167,
+   "end": 37.5,
+   "seconds": 3.333,
+   "beats": 4,
+   "framing": "遠景",
+   "action": "高處遠景。Ben 獨自走在咖啡廳側面的雪地人行道，身後留下一排腳印，門上的暖光照在他背後。大雪，路燈把他的影子拉長。橘貓坐在前方路中央。",
+   "camera_move": "高角度緩慢下降",
+   "emotion": "渺小，寒冷",
+   "music": "全曲最高點",
+   "transition": "遠景硬切",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "street",
+   "camera": {
+    "position": [
+     -9.6,
+     6.4,
+     3.2
+    ],
+    "target": [
+     -5.3,
+     0.4,
+     1.2
+    ],
+    "lens_mm": 30,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ben": {
+     "position": [
+      -5.6,
+      -0.3,
+      0.0
+     ],
+     "yaw_deg": 173.9
+    },
+    "cat": {
+     "position": [
+      -5.45,
+      1.1,
+      0.0
+     ],
+     "yaw_deg": -6.1
+    }
+   },
+   "keyframe": "boards/mv130.jpg",
+   "clay": "clay/mv130.jpg",
+   "depth": "depth/mv130.png",
+   "reference_images": [
+    "assets/characters/ben/coat.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  },
+  {
+   "id": "mv140",
+   "title": "擋路的貓",
+   "start": 37.5,
+   "end": 40.0,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "過肩・Ben 背後",
+   "action": "越過 Ben 看向前方，橘貓端坐在雪地正中間，抬頭直直看著他，不讓路。",
+   "camera_move": "停下，與他的腳步同時靜止",
+   "emotion": "意外",
+   "music": "弦樂收掉，突然靜音",
+   "transition": "動作剪接，腳步停住",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "street",
+   "camera": {
+    "position": [
+     -4.9,
+     -2.15,
+     1.8
+    ],
+    "target": [
+     -5.5,
+     1.1,
+     0.75
+    ],
+    "lens_mm": 30,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ben": {
+     "position": [
+      -5.6,
+      -0.3,
+      0.0
+     ],
+     "yaw_deg": 173.9
+    },
+    "cat": {
+     "position": [
+      -5.45,
+      1.1,
+      0.0
+     ],
+     "yaw_deg": -6.1
+    }
+   },
+   "keyframe": "boards/mv140.jpg",
+   "clay": "clay/mv140.jpg",
+   "depth": "depth/mv140.png",
+   "reference_images": [
+    "assets/characters/ben/coat.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  },
+  {
+   "id": "mv150",
+   "title": "去年的雪",
+   "start": 40.0,
+   "end": 43.333,
+   "seconds": 3.333,
+   "beats": 4,
+   "framing": "大遠景・仰角",
+   "action": "回憶。去年聖誕的高雄中央公園，二十六公尺高的星光聖誕樹亮著藍紫色的光，燈串向兩側展開。整點的人造雪落下，人群抬頭驚呼，Ann 和 Ben 的背影並肩站在最前面。",
+   "camera_move": "由兩人背影緩慢上搖到樹頂的星星",
+   "emotion": "初見的悸動",
+   "music": "靜音中浮出音樂盒版主旋律",
+   "transition": "白雪疊化，貓的眼睛轉成樹頂的星光",
+   "dialogue": "",
+   "location": "kaohsiung_plaza",
+   "blocking_state": "memory",
+   "camera": {
+    "position": [
+     0.0,
+     -34.0,
+     1.7
+    ],
+    "target": [
+     0.0,
+     0.0,
+     11.0
+    ],
+    "lens_mm": 24,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.42,
+      -18.0,
+      0.0
+     ],
+     "yaw_deg": 180.0
+    },
+    "ben": {
+     "position": [
+      0.42,
+      -18.0,
+      0.0
+     ],
+     "yaw_deg": 180.0
+    }
+   },
+   "keyframe": "boards/mv150.jpg",
+   "clay": "clay/mv150.jpg",
+   "depth": "depth/mv150.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/sets/kaohsiung_plaza/plaza.png"
+   ]
+  },
+  {
+   "id": "mv160",
+   "title": "接住雪花",
+   "start": 43.333,
+   "end": 45.833,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "中景・雙人",
+   "action": "回憶。Ann 伸手接住一片人造雪花，笑著遞給 Ben 看；Ben 只看著她，忘了抬頭看樹。身後是巨大的聖誕樹與模糊的燈海。",
+   "camera_move": "緩慢環繞半圈",
+   "emotion": "心動",
+   "music": "音樂盒旋律上揚",
+   "transition": "疊化回到現在",
+   "dialogue": "",
+   "location": "kaohsiung_plaza",
+   "blocking_state": "memory_close",
+   "camera": {
+    "position": [
+     0.15,
+     -21.4,
+     1.2
+    ],
+    "target": [
+     0.0,
+     -18.0,
+     1.62
+    ],
+    "lens_mm": 40,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.42,
+      -18.0,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      0.42,
+      -18.0,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    }
+   },
+   "keyframe": "boards/mv160.jpg",
+   "clay": "clay/mv160.jpg",
+   "depth": "depth/mv160.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/sets/kaohsiung_plaza/plaza.png"
+   ]
+  },
+  {
+   "id": "mv170",
+   "title": "忍住",
+   "start": 45.833,
+   "end": 48.333,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "特寫・Ann",
+   "action": "Ann 望著對面的空椅，眼眶濕潤但沒有落淚，努力抿住嘴唇。",
+   "camera_move": "靜止，只有燭光在臉上晃",
+   "emotion": "忍住眼淚",
+   "music": "靜音一拍後，只剩鋼琴單音",
+   "transition": "在靜音中硬切",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "alone",
+   "camera": {
+    "position": [
+     1.062,
+     0.544,
+     1.114
+    ],
+    "target": [
+     -0.682,
+     1.552,
+     1.114
+    ],
+    "lens_mm": 85,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    }
+   },
+   "keyframe": "boards/mv170.jpg",
+   "clay": "clay/mv170.jpg",
+   "depth": "depth/mv170.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv180",
+   "title": "他心軟了",
+   "start": 48.333,
+   "end": 50.833,
+   "seconds": 2.5,
+   "beats": 3,
+   "framing": "中近景・Ben",
+   "action": "Ben 穿著墨綠大衣、肩上積雪，低頭看著貓，緊繃的表情鬆開，回頭望向還亮著的店。呼出的白氣散在路燈下。他想起了那場雪。",
+   "camera_move": "極慢推近",
+   "emotion": "想通了",
+   "music": "鋼琴單音變成和弦",
+   "transition": "平行剪接",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "street",
+   "camera": {
+    "position": [
+     -6.424,
+     1.994,
+     1.536
+    ],
+    "target": [
+     -5.522,
+     -0.252,
+     1.536
+    ],
+    "lens_mm": 70,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ben": {
+     "position": [
+      -5.6,
+      -0.3,
+      0.0
+     ],
+     "yaw_deg": 173.9
+    }
+   },
+   "keyframe": "boards/mv180.jpg",
+   "clay": "clay/mv180.jpg",
+   "depth": "depth/mv180.png",
+   "reference_images": [
+    "assets/characters/ben/coat.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  },
+  {
+   "id": "mv190",
+   "title": "燭火一晃",
+   "start": 50.833,
+   "end": 52.5,
+   "seconds": 1.667,
+   "beats": 2,
+   "framing": "中景・側面",
+   "action": "與「起身」同一個角度。店員彎身要收走 Ben 的杯子，一陣冷風讓燭火猛地偏向一側，兩人同時停住。",
+   "camera_move": "固定機位",
+   "emotion": "屏息",
+   "music": "門鈴輕響一聲",
+   "transition": "硬切",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "clear",
+   "camera": {
+    "position": [
+     -0.4,
+     -2.55,
+     1.25
+    ],
+    "target": [
+     0.05,
+     1.5,
+     1.05
+    ],
+    "lens_mm": 32,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "barista": {
+     "position": [
+      1.05,
+      0.72,
+      0.0
+     ],
+     "yaw_deg": -133.2
+    }
+   },
+   "keyframe": "boards/mv190.jpg",
+   "clay": "clay/mv190.jpg",
+   "depth": "depth/mv190.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/extras.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv200",
+   "title": "回來",
+   "start": 52.5,
+   "end": 55.833,
+   "seconds": 3.333,
+   "beats": 4,
+   "framing": "過肩・Ann 肩後",
+   "action": "與「門前」同一個角度，但這次他面向我們。Ben 滿身是雪站在門口，懷裡用大衣裹著橘貓，有點不好意思地看著 Ann。",
+   "camera_move": "焦點由遠處的 Ben 移回 Ann 的側影",
+   "emotion": "驚訝，鬆一口氣",
+   "music": "主旋律重現，弦樂與鋼琴合奏",
+   "transition": "硬切，與門前成對",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "return",
+   "camera": {
+    "position": [
+     -0.599,
+     2.636,
+     1.09
+    ],
+    "target": [
+     -2.941,
+     -1.953,
+     1.564
+    ],
+    "lens_mm": 40,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.75,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      -3.05,
+      -1.9,
+      0.0
+     ],
+     "yaw_deg": 145.9
+    },
+    "cat": {
+     "position": [
+      -3.05,
+      -1.9,
+      0.0
+     ],
+     "yaw_deg": 145.9
+    }
+   },
+   "keyframe": "boards/mv200.jpg",
+   "clay": "clay/mv200.jpg",
+   "depth": "depth/mv200.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/coat.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_corner/evening.png"
+   ]
+  },
+  {
+   "id": "mv210",
+   "title": "雪停",
+   "start": 55.833,
+   "end": 60.0,
+   "seconds": 4.167,
+   "beats": 5,
+   "framing": "中景・框中框",
+   "action": "回到開場的窗外。雪停了。窗裡 Ann 和 Ben 站在桌邊面對面微笑，小女孩踮腳摸著窗台上的橘貓；貓坐在溫暖的室內，看著我們這一側的街。",
+   "camera_move": "緩慢拉遠上升，與開場相反",
+   "emotion": "釋懷，溫暖",
+   "music": "落在主和弦，自然餘音",
+   "transition": "停留後淡出至黑",
+   "dialogue": "",
+   "location": "cafe_town",
+   "blocking_state": "back",
+   "camera": {
+    "position": [
+     0.25,
+     6.6,
+     1.15
+    ],
+    "target": [
+     0.12,
+     2.4,
+     1.36
+    ],
+    "lens_mm": 45,
+    "sensor_mm": 36.0,
+    "aspect": 1.7778
+   },
+   "visible": {
+    "ann": {
+     "position": [
+      -0.5,
+      0.78,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "ben": {
+     "position": [
+      0.42,
+      0.78,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "mom": {
+     "position": [
+      1.45,
+      -1.55,
+      0.0
+     ],
+     "yaw_deg": 122.0
+    },
+    "child": {
+     "position": [
+      1.22,
+      1.98,
+      0.0
+     ],
+     "yaw_deg": -133.7
+    },
+    "cat": {
+     "position": [
+      0.78,
+      2.4,
+      0.92
+     ],
+     "yaw_deg": 180.0
+    }
+   },
+   "keyframe": "boards/mv210.jpg",
+   "clay": "clay/mv210.jpg",
+   "depth": "depth/mv210.png",
+   "reference_images": [
+    "assets/characters/ann/turnaround.png",
+    "assets/characters/ann/expressions.png",
+    "assets/characters/ann/outfit.png",
+    "assets/characters/ben/turnaround.png",
+    "assets/characters/ben/expressions.png",
+    "assets/characters/ben/outfit.png",
+    "assets/characters/extras.png",
+    "assets/characters/animals.png",
+    "assets/sets/cafe_town/street.png"
+   ]
+  }
+ ]
+}

@@ -6,6 +6,8 @@
 scene.yaml + shots.yaml → 格式驗證 → 解算座標 → 空間檢查 → 俯視圖 → Blender 渲染 → storyboard.html
 ```
 
+> **接手製作 MV 動畫？** 從 [HANDOFF.md](HANDOFF.md) 開始。分鏡腳本在 [handoff/mv010/script.md](handoff/mv010/script.md)。
+
 ## 安裝
 渲染需要 **Python 3.13**（`bpy` 的限制）；只做檢查與俯視圖時 3.10+ 即可。
 
@@ -51,6 +53,16 @@ python -m src.setsheets clay scenes/sc010                  # 空景與道具灰�
 python -m src.setsheets sets scenes/sc010 --only master    # 先定全景，其他視角以它為準
 python -m src.setsheets sets scenes/sc010 --only door_side counter_side south_side overview evening
 python -m src.setsheets props scenes/sc010
+```
+
+街景、高雄廣場、配角、動物與外出大衣（mv010）：
+```bash
+python -m src.setsheets extra-clay scenes/mv010
+python -m src.setsheets extra scenes/mv010 --only street plaza extras animals ben_coat
+```
+整理交接包（21 鏡都渲染並上色之後）：
+```bash
+python -m src.export scenes/mv010               # → handoff/mv010/
 ```
 
 `*_compare.png` 用紅線疊上灰模輪廓，用來確認構圖沒有跑掉。會使用 ChatGPT 方案的額度。
