@@ -14,6 +14,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageChops, ImageFilter
 
 from . import sheet
@@ -150,20 +151,41 @@ def explore(spec, out, model, shot, only=None):
 鏡頭：{_shot_text(shot)}
 角色：
 {_cast(spec)}
-光線：冬季午後的淡暖陽光只從北側窗戶照入。{_light(spec, shot)}
+光線：{_light(spec, shot)}
 {KEEP}"""
         reply, images = ask(prompt, [out / f"{shot['id']}_clay.png", out / f"{shot['id']}_depth.png"], model)
         _save(images, reply, LOOKS.parent / "candidates" / f"{key}.png")
 
 
 def _light(spec, shot):
-    """把世界方位的北側窗光換算成這個機位看到的方向。"""
+    """把光源的世界位置換算成這個機位看到的方向。"""
     from .camera import make_camera
     from .solve import solve
-    right, _, fwd = make_camera(shot, solve(spec)).axes
+    ents = solve(spec)
+    cam = make_camera(shot, ents)
+    right, _, fwd = cam.axes
+    if spec["scene"].get("time") == "evening":
+        return _evening(spec, shot, ents, cam)
     side = "畫面右側" if right[1] > 0.35 else "畫面左側" if right[1] < -0.35 else ""
     depth = "後方（逆光）" if fwd[1] > 0.35 else "攝影機後方（順光）" if fwd[1] < -0.35 else ""
-    return f"在這個鏡頭裡，光來自{side}{depth}，窗戶所在的牆面本身不會有窗格光影。"
+    return f"冬季午後的淡暖陽光只從北側窗戶照入。在這個鏡頭裡，光來自{side}{depth}，窗戶所在的牆面本身不會有窗格光影。"
+
+
+def _evening(spec, shot, ents, cam):
+    """傍晚：主光是離主體最近的吊燈，其餘為燭光、燈串，窗外只剩深藍色環境光。"""
+    assets = {o["id"]: o["asset"] for o in spec["scene"]["objects"]}
+    subj = ents[(shot.get("subjects") or [shot["subject"]])[0]].head
+    lamps = [ents[i].pos for i, a in assets.items() if a == "pendant_lamp"]
+    text = "傍晚，窗外是深藍色的雪夜，沒有陽光，地面與牆上不可有窗格光影。室內是暖金色燈光，人物的臉要夠亮、表情清楚。"
+    if lamps and len(shot.get("subjects") or []) > 1:
+        text += "主光是兩人之間桌子正上方的吊燈，照亮彼此相對的側臉，背後較暗。"
+    elif lamps:
+        d = min(lamps, key=lambda p: np.linalg.norm(p - subj)) - subj
+        side = d @ cam.axes[0]
+        text += f"主光是桌子正上方的吊燈，從人物的{'畫面右上方' if side > 0.2 else '畫面左上方' if side < -0.2 else '正上方'}照下來。"
+    if "candle_glass" in assets.values():
+        text += "桌上的燭光從下方給手與下巴一點柔和的補光。"
+    return text + "窗戶那一側的輪廓帶一點冷藍色邊光；聖誕樹與松枝上的小燈發亮。"
 
 
 def pick(look):
@@ -189,7 +211,7 @@ def paint(spec, out, model, shots):
         i = s["id"]
         sheets = [(o["id"], DESIGNS.parent / o["id"] / "turnaround.png") for o in spec["scene"]["objects"]]
         sheets = [(c, p) for c, p in sheets if p.exists()]
-        room = DESIGNS.parent.parent / "sets" / spec["scene"]["set"] / "master.png"
+        room = DESIGNS.parent.parent / "sets" / spec["scene"]["set"] / ("evening.png" if spec["scene"].get("time") == "evening" else "master.png")
         refs = "".join(f"圖 {n}：{c} 的轉面設定圖，臉、髮型、服裝必須與它一致。\n" for n, (c, _) in enumerate(sheets, 4))
         if room.exists():
             sheets.append(("set", room))
@@ -197,12 +219,12 @@ def paint(spec, out, model, shots):
         prompt = f"""你是動畫主視覺設計。使用 $imagegen 內建生圖工具，把灰模畫成 1 張分鏡完稿。
 圖 1：灰模，構圖的唯一基準（編輯對象）。
 圖 2：深度圖，越白越近，只用來判斷前後關係。
-圖 3：主視覺定稿，只參考畫風與色彩，不要沿用它的構圖。
+圖 3：主視覺定稿，只參考線條、上色方式與臉部畫法；構圖、場景與光線不要參考它。
 {refs}{_look()}鏡頭：{_shot_text(s)}
 角色：
 {_cast(spec)}
 場景：{_yaml(ROOT / "assets/sets/designs.yaml").get(spec["scene"]["set"], "")}
-光線：冬季午後的淡暖陽光只從北側窗戶照入。{_light(spec, s)}
+光線：{_light(spec, s)}
 {KEEP}
 若你認為構圖該調整，請用文字說明，不要直接改圖。"""
         reply, images = ask(prompt, [out / f"{i}_clay.png", out / f"{i}_depth.png", STYLE, *(p for _, p in sheets)], model)

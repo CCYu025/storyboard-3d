@@ -1,6 +1,7 @@
 id: sc010
 title: 咖啡廳．對話
 set: cafe_corner
+time: evening          # day（省略時的預設）或 evening，決定上色的光線與場景參考圖
 
 # 方位：north = 窗（+Y）、south = 攝影機側（-Y）、west = 門、east = 吧檯
 # 動線：西側進門 -> 主走道 -> 正對吧檯點餐 -> 靠窗或靠牆入座。桌子靠窗、靠牆，走道留空。

@@ -80,7 +80,9 @@ def validate(spec):
         return ["scene.yaml: 必須包含 objects 清單"]
     if not isinstance(shots, list) or not shots:
         return ["shots.yaml: 必須是非空清單"]
-    _keys("scene", scene, {"id", "title", "set", "objects"}, set(), err)
+    _keys("scene", scene, {"id", "title", "set", "objects"}, {"time"}, err)
+    if scene.get("time", "day") not in ("day", "evening"):
+        err.append(f"scene.time: {scene['time']} 必須是 day 或 evening")
     set_ = cat["sets"].get(scene.get("set"))
     if set_ is None:
         err.append(f"scene: 找不到場景資產 {scene.get('set')}")

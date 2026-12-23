@@ -68,3 +68,14 @@ def test_no_image_is_an_error(env, monkeypatch):
     monkeypatch.delenv("FAKE_IMAGE")
     with pytest.raises(astra.AstraError, match="沒有產生圖片"):
         astra.style(sp.load(sp.ROOT / "scenes/sc010"), env, astra.MODEL)
+
+
+def test_evening_light_and_day_light():
+    from src import astra
+    from src.spec import ROOT, load
+    spec = load(ROOT / "scenes/sc010")
+    by = {s["id"]: astra._light(spec, s) for s in spec["shots"]}
+    assert all("雪夜" in t and "陽光只" not in t for t in by.values())
+    assert "畫面右上方" in by["sh020"]           # 吊燈在 Ann 的東側，過肩鏡頭裡位於她的右方
+    spec["scene"]["time"] = "day"
+    assert "陽光" in astra._light(spec, spec["shots"][0])
