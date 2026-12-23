@@ -167,3 +167,21 @@ def test_empty_set_and_prop_cells(spec):
 def test_table_in_front_of_door_is_rejected(spec):
     obj(spec, "table_2")["place"] = {"at": [-3.0, -1.9]}
     assert any("擋住動線: table_2 侵入「門口」" in e for e in run(spec)[2])
+
+
+def test_mv_states_and_timing():
+    from src import astra
+    from src.cli import prepare
+    full, groups, err = prepare(sp.ROOT / "scenes/mv010")
+    assert err == [] and sum(s["seconds"] for s in full["shots"]) == pytest.approx(60)
+    by = {n: g for n, _, g, _ in groups}
+    assert "ben" not in by["alone"] and by["back"]["cat"].pos[2] == pytest.approx(0.92)       # 貓坐在窗台
+    assert "star_tree" in by["memory"] and "table" not in by["memory"]                        # 回憶整個換景
+    shot = next(s for s in full["shots"] if s["title"] == "忍住")
+    assert astra.visible(sp.staged(full, "alone"), shot) == ["ann"]
+
+
+def test_unknown_state_is_reported():
+    full = sp.load(sp.ROOT / "scenes/mv010")
+    full["shots"][0]["state"] = "nope"
+    assert any("找不到狀態 nope" in e for e in sp.validate(full))

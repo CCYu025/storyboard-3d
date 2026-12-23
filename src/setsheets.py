@@ -122,7 +122,21 @@ def extra_clay(spec, only):
             render.render(ents, [cam], OUT, samples=8, depth=False)
 
 
+def paint_coat(model):
+    """Ben 外出時的服裝：在定稿轉面圖上加穿大衣。"""
+    ben = astra.DESIGNS.parent / "ben"
+    prompt = f"""你是動畫角色設計。使用 $imagegen 內建生圖工具，畫 1 張換裝轉面設定圖。
+圖 1：Ben 的定稿轉面圖。人物、四個角度的排列、比例、姿勢、臉、髮型、線條與上色方式完全照它。
+{astra._look()}唯一的改變：在原本的毛衣、襯衫、長褲外面，加穿一件墨綠色羊毛雙排釦大衣。寬翻領，深金色釦子，長度到膝蓋上方，
+左右各一個帶蓋口袋，背面有腰帶扣片與下襬開衩；前襟敞開，看得到裡面的深藍毛衣與白襯衫領。沒有圍巾與帽子。
+純淺灰背景，沒有文字與邊框。輸出 16:9 橫式。生圖後不需要複製或另存檔案，程式會自動取用。"""
+    reply, new = astra.ask(prompt, [ben / "turnaround.png"], model)
+    astra._save(new, reply, ben / "coat.png")
+
+
 def paint_extra(spec, name, model, photos=()):
+    if name == "ben_coat":
+        return paint_coat(model)
     if name in WORLDS:
         s = staged(spec, WORLDS[name][0])
         dest = ROOT / "assets/sets" / s["scene"]["set"] / f"{name}.png"
@@ -217,7 +231,7 @@ def main():
     try:
         spec = load(a.scene)
         names = {"clay": [*VIEWS, "overview", *SHEETS], "sets": [*VIEWS, "overview", "evening"], "props": list(SHEETS),
-                 "extra-clay": [*WORLDS, "extras", "animals"], "extra": [*WORLDS, "extras", "animals"]}[a.step]
+                 "extra-clay": [*WORLDS, "extras", "animals"], "extra": [*WORLDS, "extras", "animals", "ben_coat"]}[a.step]
         if set(a.only or []) - set(names):
             raise SpecError(f"--only 可用: {names}")
         if a.step == "clay":

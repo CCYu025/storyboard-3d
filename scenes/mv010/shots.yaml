@@ -149,6 +149,7 @@
   back: 1.0
   side: 0.55
   lens: 40
+  wear: {ben: coat}
   counts: 3
   action: 越過 Ann 的肩膀看向門口。Ben 已穿上墨綠大衣，背對著我們停在門前，沒有馬上開門。前景的 Ann 失焦。
   move: 焦點由 Ann 移到遠處的 Ben
@@ -179,6 +180,7 @@
   lens: 30
   subjects: [ben, cat]
   ref: street
+  wear: {ben: coat}
   counts: 4
   action: 高處遠景。Ben 獨自走在咖啡廳側面的雪地人行道，身後留下一排腳印，門上的暖光照在他背後。大雪，路燈把他的影子拉長。橘貓坐在前方路中央。
   move: 高角度緩慢下降
@@ -194,6 +196,7 @@
   subjects: [cat]
   lens: 30
   ref: street
+  wear: {ben: coat}
   counts: 3
   action: 越過 Ben 看向前方，橘貓端坐在雪地正中間，抬頭直直看著他，不讓路。
   move: 停下，與他的腳步同時靜止
@@ -253,6 +256,7 @@
   angle: 28
   lens: 70
   ref: street
+  wear: {ben: coat}
   counts: 3
   action: Ben 穿著墨綠大衣、肩上積雪，低頭看著貓，緊繃的表情鬆開，回頭望向還亮著的店。呼出的白氣散在路燈下。他想起了那場雪。
   move: 極慢推近
@@ -283,6 +287,7 @@
   back: 1.0
   side: 0.55
   lens: 40
+  wear: {ben: coat}
   counts: 4
   action: 與「門前」同一個角度，但這次他面向我們。Ben 滿身是雪站在門口，懷裡用大衣裹著橘貓，有點不好意思地看著 Ann。
   move: 焦點由遠處的 Ben 移回 Ann 的側影
@@ -298,6 +303,7 @@
   lens: 35
   subjects: [ann, ben, cat, child]
   ref: street
+  wear: {ben: coat}
   counts: 5
   action: 回到開場的窗外。雪停了。窗裡 Ann 和 Ben 站在桌邊面對面微笑，小女孩踮腳摸著窗台上的橘貓；貓坐在溫暖的室內，看著我們這一側的街。
   move: 緩慢拉遠上升，與開場相反

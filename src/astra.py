@@ -197,6 +197,11 @@ EXTRAS = ["barista", "grandpa", "mom", "child", "pass_man", "pass_woman", "walke
 ANIMALS = ["cat", "dog"]
 
 
+def wardrobe(shot, char):
+    """角色在這一鏡的服裝設定圖；wear 可指定換裝，例如 {ben: coat}。"""
+    return DESIGNS.parent / char / f"{shot.get('wear', {}).get(char, 'turnaround')}.png"
+
+
 def _place_ref(spec, shot):
     """鏡頭所在地點的 (設定文字名稱, 場景設定圖)。"""
     sets = ROOT / "assets/sets"
@@ -258,7 +263,7 @@ def paint(spec, out, model, shots):
         spec = staged(full, s.get("state"))
         i = s["id"]
         seen = visible(spec, s)
-        sheets = [(c, DESIGNS.parent / c / "turnaround.png") for c in seen]
+        sheets = [(c, wardrobe(s, c)) for c in seen]
         sheets = [(c, p) for c, p in sheets if p.exists()]
         place, room = _place_ref(spec, s)
         refs = "".join(f"圖 {n}：{c} 的轉面設定圖，臉、髮型、服裝必須與它一致。\n" for n, (c, _) in enumerate(sheets, 4))
