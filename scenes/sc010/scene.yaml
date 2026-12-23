@@ -26,6 +26,31 @@ objects:
     asset: pendant_lamp
     place: {at: [0, 0.4]}
 
+  # 布景
+  - {id: coat_ben, asset: coat_draped, place: {hang_on: chair_b}}
+  - {id: coat_rack, asset: coat_rack, place: {at: [-3.60, -0.55]}, facing: east}
+  - {id: tree, asset: xmas_tree, place: {at: [-1.85, 1.85]}}
+  - {id: gifts, asset: gift_boxes, place: {from: tree, dir: 165, m: 0.68}}
+  - {id: wreath, asset: wreath, place: {at: [-3.915, 0.6, 1.40]}, facing: east}
+  - {id: garland_n, asset: garland_window, place: {at: [0, 2.465, 2.18]}, facing: south}
+  - {id: garland_w, asset: garland_short, place: {at: [-3.965, 1.75, 2.15]}, facing: east}
+  - {id: candle, asset: candle_glass, place: {on: table, dir: 340, m: 0.20}}
+  - {id: plant_big, asset: plant_floor, place: {at: [2.45, 2.15]}}
+  - {id: radiator, asset: radiator, place: {at: [0, 2.40]}}
+  - {id: pot_1, asset: poinsettia, place: {at: [-0.35, 2.44, 0.92]}}
+  - {id: pot_2, asset: poinsettia, place: {at: [0.95, 2.44, 0.92]}}
+  - {id: picture_north, asset: picture_large, place: {at: [-2.90, 2.485, 1.25]}, facing: south}
+  - {id: picture_west_1, asset: picture_small, place: {at: [-3.985, 1.55, 1.55]}, facing: east}
+  - {id: picture_west_2, asset: picture_large, place: {at: [-3.985, -1.60, 1.20]}, facing: east}
+  - {id: shelf, asset: wall_shelf, place: {at: [2.10, 2.39, 1.35]}, facing: south}
+  - {id: espresso, asset: espresso_machine, place: {on: counter, dir: north, m: 0.7}, facing: west}
+  - {id: pastry, asset: pastry_case, place: {on: counter, dir: south, m: 0.7}, facing: west}
+  - {id: table_2, asset: table_square, place: {at: [-2.75, 0.55]}}
+  - {id: chair_c, asset: chair, place: {from: table_2, dir: north, m: 0.70}, facing: table_2}
+  - {id: chair_d, asset: chair, place: {from: table_2, dir: south, m: 0.70}, facing: table_2}
+  - {id: lamp_2, asset: pendant_lamp, place: {at: [-2.75, 0.55]}}
+  - {id: lamp_3, asset: pendant_lamp, place: {at: [3.3, 0.6]}}
+
   - id: ann
     asset: woman_165
     place: {sit_on: chair_a}

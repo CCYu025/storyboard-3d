@@ -89,8 +89,10 @@ def solve(spec):
             r = base + UP * cat["props"][objs[p["on"]]["asset"]]["surface"]["z"]
             if "toward" in p:
                 r = r + flat(locate(p["toward"]) - base, f"{i}.place") * p["m"]
+            elif "dir" in p:
+                r = r + bearing(p["dir"]) * p["m"]
         else:
-            r = locate(p["sit_on"]).copy()
+            r = locate(p.get("sit_on") or p["hang_on"]).copy()
         busy.pop()
         pos[i] = r
         return r
@@ -105,8 +107,8 @@ def solve(spec):
         return flat(pos[f] - pos[i], f"{i}.facing") if f in objs else bearing(f)
 
     for i, o in objs.items():
-        seat = o["place"].get("sit_on")
-        d = aim(seat or i)      # 坐著時身體跟椅子，facing 只轉頭
+        seat = o["place"].get("sit_on") or o["place"].get("hang_on")
+        d = aim(seat or i)      # 坐著的人與搭著的外套跟椅子方向
         yaws[i] = 0.0 if d is None else yaw_of(d)
 
     out = {"set": Entity("set", "set", np.zeros(3), 0.0, _parts("set", set_, np.zeros(3), 0.0))}

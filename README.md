@@ -45,6 +45,14 @@ python -m src.sheets turnaround scenes/sc010    # 轉面圖，以細節圖為準
 python -m src.sheets expressions scenes/sc010   # 表情集，以轉面圖為準
 ```
 
+場景與道具設定圖（場景文字在 `assets/sets/designs.yaml`）：
+```bash
+python -m src.setsheets clay scenes/sc010                  # 空景與道具灰模，需要 Blender
+python -m src.setsheets sets scenes/sc010 --only master    # 先定全景，其他視角以它為準
+python -m src.setsheets sets scenes/sc010 --only door_side counter_side evening
+python -m src.setsheets props scenes/sc010
+```
+
 `*_compare.png` 用紅線疊上灰模輪廓，用來確認構圖沒有跑掉。會使用 ChatGPT 方案的額度。
 
 輸出在 `output/<場景 id>/`，其中 `scene.blend` 可用 Blender 5.2 以上開啟。

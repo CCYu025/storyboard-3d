@@ -9,8 +9,9 @@ COMPASS = {"north": 0, "east": 90, "south": 180, "west": 270}
 PLACE_KEYS = {  # 主鍵 -> (必填, 選填)
     "at": (set(), set()),
     "from": ({"dir", "m"}, set()),
-    "on": (set(), {"toward", "m"}),
+    "on": (set(), {"toward", "dir", "m"}),
     "sit_on": (set(), set()),
+    "hang_on": (set(), set()),
 }
 SHOT_KEYS = {
     "wide": ({"subjects", "from"}, {"height", "fill"}),
@@ -177,15 +178,17 @@ def _place(i, p, objs, chars, cat, set_, ref, err):
     if not ref(f"{i}.place", v):
         return
     asset = cat["props"].get(objs[v].get("asset"), {})
-    if k == "from" and "dir" in p and not is_dir(p["dir"]):
+    if k in ("from", "on") and "dir" in p and not is_dir(p["dir"]):
         err.append(f"{i}.place: dir 必須是方位名稱或角度")
     if k == "on":
         if "surface" not in asset:
             err.append(f"{i}.place: {v} 沒有檯面")
-        if ("toward" in p) != ("m" in p):
-            err.append(f"{i}.place: toward 與 m 必須一起使用")
+        if ("toward" in p) + ("dir" in p) != ("m" in p):
+            err.append(f"{i}.place: m 必須搭配 toward 或 dir 其中之一")
         if "toward" in p:
             ref(f"{i}.place.toward", p["toward"])
+    if k == "hang_on" and not asset.get("back"):
+        err.append(f"{i}.place: {v} 沒有椅背可以搭")
     if k == "sit_on":
         if i not in chars:
             err.append(f"{i}.place: 只有角色能使用 sit_on")

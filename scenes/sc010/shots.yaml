@@ -7,7 +7,7 @@
   fill: 0.60             # 主體佔畫面比例
   lens: 32
   seconds: 3.5
-  action: 冬日午後的咖啡廳，兩人隔著小桌對坐。Ann 伸手碰杯子。
+  action: 聖誕節前的冬日午後，咖啡廳裡掛著燈串、立著聖誕樹，兩人隔著小桌對坐。Ann 伸手碰杯子。
   dialogue: ""
 - id: sh020
   type: ots
@@ -27,5 +27,5 @@
   angle: -30             # 相對角色視線的偏角，負值 = 角色右側
   lens: 85
   seconds: 3
-  action: 問句落下後切入。Ann 維持視線，嘴唇輕閉，等待回答。
+  action: 問句落下後切入。Ann 維持視線，嘴唇輕閉，等待回答。背景的聖誕樹燈光柔和失焦。
   dialogue: ""

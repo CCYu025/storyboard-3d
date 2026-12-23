@@ -27,7 +27,7 @@ def penetration(a, b):
 
 def collisions(ents, objs):
     contact = {frozenset((i, o[k])) for i, o in objs.items() for k in ("reach",) if k in o}
-    contact |= {frozenset((i, o["place"]["sit_on"])) for i, o in objs.items() if "sit_on" in o["place"]}
+    contact |= {frozenset((i, o["place"][k])) for i, o in objs.items() for k in ("sit_on", "hang_on") if k in o["place"]}
     box = {i: [(p.corners().min(0), p.corners().max(0)) for p in e.parts] for i, e in ents.items()}
     err = []
     for a, b in combinations(ents.values(), 2):
@@ -60,7 +60,12 @@ def supports(ents, objs, catalog, set_):
         elif asset.get("mount") == "ceiling":
             if abs(z - set_["ceiling"]) > 0.01:
                 err.append(f"浮空: {i} 沒有掛在天花板上（z={z:.2f}）")
-        elif "sit_on" not in o["place"]:
+        elif asset.get("mount") == "wall":
+            pts = np.vstack([p.corners() for p in e.parts])
+            lo, hi = pts.min(0) - 0.02, pts.max(0) + 0.02
+            if not any((p.corners().min(0) <= hi).all() and (p.corners().max(0) >= lo).all() for p in ents["set"].parts):
+                err.append(f"浮空: {i} 沒有貼著牆面或窗台")
+        elif not {"sit_on", "hang_on"} & set(o["place"]):
             low = min(p.corners()[:, 2].min() for p in e.parts)
             if abs(low) > 0.015:
                 err.append(f"{'浮空' if low > 0 else '陷入地面'}: {i} 底部高度 {low:+.2f}m")

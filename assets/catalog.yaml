@@ -1,6 +1,8 @@
 # 單位公尺。原點 = 底部中心，正面 = -Y，Z 向上。
 # part.at = 該零件的「底部中心」；size = [寬 x, 深 y, 高 z]
 # mount: ceiling 的資產，原點在頂部（掛點），零件的 z 為負值。
+# mount: wall 的資產，用 at: [x, y, z] 放置，背面必須貼著牆或窗台。
+# back: true 的椅子可以用 hang_on 搭衣物，衣物與椅子共用原點。
 props:
   table_square:
     color: "#b08968"
@@ -14,6 +16,7 @@ props:
   chair:
     color: "#8d6e53"
     seat: [0, 0.08, 0.45]                     # 骨盆落點
+    back: true
     parts:
       - {shape: box, size: [0.44, 0.44, 0.04], at: [0, 0, 0.41]}
       - {shape: box, size: [0.44, 0.03, 0.42], at: [0, 0.205, 0.45]}
@@ -38,6 +41,238 @@ props:
     parts:
       - {shape: cylinder, size: [0.02, 0.02, 0.45], at: [0, 0, -0.45]}
       - {shape: cone, size: [0.40, 0.40, 0.22], at: [0, 0, -0.67]}
+  coat_draped:                                # 搭在椅背上的外套，座標以椅子為準
+    color: "#4a5a4a"
+    parts:
+      - {shape: box, size: [0.46, 0.045, 0.52], at: [0, 0.245, 0.37]}
+      - {shape: box, size: [0.46, 0.085, 0.03], at: [0, 0.225, 0.872]}
+      - {shape: box, size: [0.11, 0.05, 0.42], at: [0.225, 0.29, 0.42]}
+      - {shape: box, size: [0.11, 0.05, 0.42], at: [-0.225, 0.29, 0.42]}
+  coat_rack:
+    color: "#5b4032"
+    parts:
+      - {shape: cylinder, size: [0.42, 0.42, 0.03], at: [0, 0, 0]}
+      - {shape: cylinder, size: [0.045, 0.045, 1.72], at: [0, 0, 0.03]}
+      - {shape: box, size: [0.38, 0.03, 0.03], at: [0, 0, 1.62]}
+      - {shape: box, size: [0.03, 0.38, 0.03], at: [0, 0, 1.54]}
+      - {shape: box, size: [0.26, 0.13, 0.92], at: [0.17, -0.02, 0.66], color: "#c9b79c"}   # 米色大衣
+      - {shape: box, size: [0.07, 0.05, 0.75], at: [0.10, -0.115, 0.82], color: "#b5483a"}  # 圍巾
+  plant_floor:
+    color: "#4f7a4a"
+    parts:
+      - {shape: cylinder, size: [0.32, 0.32, 0.32], at: [0, 0, 0], color: "#b9775a"}
+      - {shape: cylinder, size: [0.04, 0.04, 0.55], at: [0, 0, 0.32], color: "#6d5f50"}
+      - {shape: sphere, size: [0.46, 0.42, 0.50], at: [0, 0, 0.70]}
+      - {shape: sphere, size: [0.34, 0.32, 0.38], at: [0.15, -0.04, 0.55]}
+      - {shape: sphere, size: [0.32, 0.32, 0.36], at: [-0.15, 0.02, 0.62]}
+      - {shape: sphere, size: [0.28, 0.28, 0.34], at: [0.02, -0.02, 1.05]}
+  plant_small:
+    color: "#5f8a55"
+    mount: wall
+    parts:
+      - {shape: cylinder, size: [0.11, 0.11, 0.10], at: [0, 0, 0], color: "#e8e2d4"}
+      - {shape: sphere, size: [0.17, 0.15, 0.17], at: [0, 0, 0.08]}
+  picture_large:
+    color: "#5b4032"
+    mount: wall
+    parts:
+      - {shape: box, size: [0.62, 0.03, 0.82], at: [0, 0, 0]}
+      - {shape: box, size: [0.52, 0.01, 0.72], at: [0, -0.018, 0.05], color: "#9fb3ad"}
+  picture_small:
+    color: "#5b4032"
+    mount: wall
+    parts:
+      - {shape: box, size: [0.42, 0.03, 0.34], at: [0, 0, 0]}
+      - {shape: box, size: [0.34, 0.01, 0.26], at: [0, -0.018, 0.04], color: "#d6b98c"}
+  wall_shelf:
+    color: "#7f5539"
+    mount: wall
+    parts:
+      - {shape: box, size: [1.10, 0.22, 0.035], at: [0, 0, 0]}
+      - {shape: box, size: [1.10, 0.22, 0.035], at: [0, 0, 0.42]}
+      - {shape: box, size: [0.03, 0.22, 0.42], at: [0.50, 0, 0]}
+      - {shape: box, size: [0.03, 0.22, 0.42], at: [-0.50, 0, 0]}
+      - {shape: cylinder, size: [0.10, 0.10, 0.20], at: [-0.36, 0, 0.035], color: "#8a5a3c"}   # 咖啡豆罐
+      - {shape: cylinder, size: [0.10, 0.10, 0.20], at: [-0.23, 0, 0.035], color: "#c9a56b"}
+      - {shape: cylinder, size: [0.10, 0.10, 0.20], at: [-0.10, 0, 0.035], color: "#5d6b4e"}
+      - {shape: cylinder, size: [0.09, 0.09, 0.09], at: [0.14, 0, 0.035], color: "#f4f1ea"}
+      - {shape: cylinder, size: [0.09, 0.09, 0.09], at: [0.26, 0, 0.035], color: "#f4f1ea"}
+      - {shape: cylinder, size: [0.09, 0.09, 0.09], at: [0.38, 0, 0.035], color: "#f4f1ea"}
+      - {shape: box, size: [0.34, 0.16, 0.22], at: [-0.28, 0, 0.455], color: "#a8583f"}        # 一排書
+      - {shape: sphere, size: [0.22, 0.18, 0.18], at: [0.28, 0, 0.455], color: "#5f8a55"}
+  radiator:
+    color: "#e4e0d6"
+    parts:
+      - {shape: box, size: [1.40, 0.10, 0.55], at: [0, 0, 0.12]}
+      - {shape: box, size: [0.05, 0.10, 0.12], at: [0.55, 0, 0]}
+      - {shape: box, size: [0.05, 0.10, 0.12], at: [-0.55, 0, 0]}
+  espresso_machine:
+    color: "#b8b8b4"
+    parts:
+      - {shape: box, size: [0.62, 0.42, 0.10], at: [0, 0, 0]}
+      - {shape: box, size: [0.62, 0.22, 0.20], at: [0, 0.10, 0.10]}
+      - {shape: box, size: [0.62, 0.42, 0.14], at: [0, 0, 0.30]}
+      - {shape: cylinder, size: [0.07, 0.07, 0.07], at: [0.15, -0.12, 0.23], color: "#333333"}
+      - {shape: cylinder, size: [0.07, 0.07, 0.07], at: [-0.15, -0.12, 0.23], color: "#333333"}
+  pastry_case:
+    color: "#cfd8d6"
+    parts:
+      - {shape: box, size: [0.60, 0.38, 0.04], at: [0, 0, 0], color: "#7f5539"}
+      - {shape: box, size: [0.56, 0.34, 0.28], at: [0, 0, 0.04]}
+      - {shape: box, size: [0.60, 0.38, 0.03], at: [0, 0, 0.32], color: "#7f5539"}
+  # 聖誕布置
+  xmas_tree:
+    color: "#2f5d3a"
+    parts:
+      - {shape: cylinder, size: [0.3, 0.3, 0.2], at: [0, 0, 0], color: "#8a5a3c"}
+      - {shape: cylinder, size: [0.09, 0.09, 0.2], at: [0, 0, 0.2], color: "#6d5f50"}
+      - {shape: cone, size: [1, 1, 0.75], at: [0, 0, 0.32]}
+      - {shape: cone, size: [0.78, 0.78, 0.65], at: [0, 0, 0.8]}
+      - {shape: cone, size: [0.55, 0.55, 0.55], at: [0, 0, 1.22]}
+      - {shape: cone, size: [0.3, 0.3, 0.35], at: [0, 0, 1.58]}
+      - {shape: sphere, size: [0.13, 0.05, 0.13], at: [0, 0, 1.92], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.43, 0, 0.45], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.215, 0.372, 0.45], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.215, 0.372, 0.45], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.43, 0, 0.45], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.215, -0.372, 0.45], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.215, -0.372, 0.45], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.316, 0.173, 0.62], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.008, 0.36, 0.62], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.307, 0.187, 0.62], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.316, -0.173, 0.62], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.008, -0.36, 0.62], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.307, -0.187, 0.62], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.173, 0.269, 0.95], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.147, 0.284, 0.95], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.32, 0.015, 0.95], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.173, -0.269, 0.95], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.147, -0.284, 0.95], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.32, -0.015, 0.95], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.018, 0.249, 1.12], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.207, 0.14, 1.12], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.225, -0.109, 1.12], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.018, -0.249, 1.12], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.207, -0.14, 1.12], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.225, 0.109, 1.12], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.087, 0.191, 1.36], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.209, 0.02, 1.36], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.122, -0.171, 1.36], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.087, -0.191, 1.36], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.209, -0.02, 1.36], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.122, 0.171, 1.36], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.12, 0.09, 1.52], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.138, -0.059, 1.52], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [-0.018, -0.149, 1.52], color: "#ffd98a"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.12, -0.09, 1.52], color: "#d8d8d0"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.138, 0.059, 1.52], color: "#b3352c"}
+      - {shape: sphere, size: [0.07, 0.07, 0.07], at: [0.018, 0.149, 1.52], color: "#ffd98a"}
+  gift_boxes:
+    color: "#b3352c"
+    parts:
+      - {shape: box, size: [0.34, 0.28, 0.22], at: [0, 0, 0]}
+      - {shape: box, size: [0.05, 0.285, 0.225], at: [0, 0, 0], color: "#e8dcb8"}
+      - {shape: box, size: [0.24, 0.24, 0.16], at: [0.32, 0.04, 0], color: "#3e6b57"}
+      - {shape: box, size: [0.245, 0.04, 0.165], at: [0.32, 0.04, 0], color: "#b3352c"}
+      - {shape: box, size: [0.2, 0.18, 0.12], at: [0.02, 0.01, 0.225], color: "#e8dcb8"}
+      - {shape: box, size: [0.04, 0.185, 0.125], at: [0.02, 0.01, 0.225], color: "#b3352c"}
+  wreath:
+    color: "#2f5d3a"
+    mount: wall
+    parts:
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [0.19, 0, 0.2]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [0.165, 0, 0.295]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [0.095, 0, 0.365]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [0, 0, 0.39]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [-0.095, 0, 0.365]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [-0.165, 0, 0.295]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [-0.19, 0, 0.2]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [-0.165, 0, 0.105]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [-0.095, 0, 0.035]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [-0, 0, 0.01]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [0.095, 0, 0.035]}
+      - {shape: sphere, size: [0.15, 0.07, 0.15], at: [0.165, 0, 0.105]}
+      - {shape: sphere, size: [0.045, 0.04, 0.045], at: [0.165, -0.035, 0.345], color: "#b3352c"}
+      - {shape: sphere, size: [0.045, 0.04, 0.045], at: [0, -0.035, 0.44], color: "#b3352c"}
+      - {shape: sphere, size: [0.045, 0.04, 0.045], at: [-0.165, -0.035, 0.345], color: "#b3352c"}
+      - {shape: sphere, size: [0.045, 0.04, 0.045], at: [-0.165, -0.035, 0.155], color: "#b3352c"}
+      - {shape: sphere, size: [0.045, 0.04, 0.045], at: [-0, -0.035, 0.06], color: "#b3352c"}
+      - {shape: sphere, size: [0.045, 0.04, 0.045], at: [0.165, -0.035, 0.155], color: "#b3352c"}
+      - {shape: box, size: [0.2, 0.05, 0.07], at: [0, -0.03, 0], color: "#b3352c"}
+  garland_window:
+    color: "#2f5d3a"
+    mount: wall
+    parts:
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-1.2, 0, -0]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-1.2, -0.04, -0.02], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-1.05, 0, -0.061]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-1.05, -0.04, -0.081], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-0.9, 0, -0.105]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.9, -0.04, -0.125], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-0.75, 0, -0.131]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.75, -0.04, -0.151], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-0.6, 0, -0.14]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.6, -0.04, -0.16], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-0.45, 0, -0.131]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.45, -0.04, -0.151], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-0.3, 0, -0.105]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.3, -0.04, -0.125], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [-0.15, 0, -0.061]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.15, -0.04, -0.081], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [0, 0, -0]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0, -0.04, -0.02], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [0.15, 0, -0.061]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.15, -0.04, -0.081], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [0.3, 0, -0.105]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.3, -0.04, -0.125], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [0.45, 0, -0.131]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.45, -0.04, -0.151], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [0.6, 0, -0.14]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.6, -0.04, -0.16], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [0.75, 0, -0.131]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.75, -0.04, -0.151], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [0.9, 0, -0.105]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.9, -0.04, -0.125], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [1.05, 0, -0.061]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [1.05, -0.04, -0.081], color: "#ffd98a"}
+      - {shape: sphere, size: [0.190588, 0.07, 0.09], at: [1.2, 0, -0]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [1.2, -0.04, -0.02], color: "#ffd98a"}
+  garland_short:
+    color: "#2f5d3a"
+    mount: wall
+    parts:
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [-0.6, 0, -0]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.6, -0.04, -0.02], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [-0.467, 0, -0.097]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.467, -0.04, -0.117], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [-0.333, 0, -0.138]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.333, -0.04, -0.158], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [-0.2, 0, -0.124]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.2, -0.04, -0.144], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [-0.067, 0, -0.055]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [-0.067, -0.04, -0.075], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [0.067, 0, -0.055]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.067, -0.04, -0.075], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [0.2, 0, -0.124]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.2, -0.04, -0.144], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [0.333, 0, -0.138]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.333, -0.04, -0.158], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [0.467, 0, -0.097]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.467, -0.04, -0.117], color: "#ffd98a"}
+      - {shape: sphere, size: [0.162, 0.07, 0.09], at: [0.6, 0, -0]}
+      - {shape: sphere, size: [0.05, 0.05, 0.05], at: [0.6, -0.04, -0.02], color: "#ffd98a"}
+  poinsettia:
+    color: "#b3352c"
+    mount: wall
+    parts:
+      - {shape: cylinder, size: [0.13, 0.13, 0.11], at: [0, 0, 0], color: "#e8e2d4"}
+      - {shape: sphere, size: [0.22, 0.18, 0.13], at: [0, 0, 0.09], color: "#2f5d3a"}
+      - {shape: sphere, size: [0.19, 0.16, 0.1], at: [0, 0, 0.15]}
+  candle_glass:
+    color: "#d9cdb4"
+    parts:
+      - {shape: cylinder, size: [0.07, 0.07, 0.08], at: [0, 0, 0]}
+      - {shape: sphere, size: [0.02, 0.02, 0.035], at: [0, 0, 0.08], color: "#ffb545"}
 
 characters:
   woman_165: {height: 1.65, color: "#c8553d"}
@@ -60,6 +295,10 @@ sets:
       - {shape: box, size: [2.4, 0.1, 0.6], at: [0, 2.55, 2.2]}
       - {shape: box, size: [0.05, 0.06, 1.3], at: [0, 2.55, 0.9], color: "#6d5f50"}
       - {shape: box, size: [2.4, 0.06, 0.05], at: [0, 2.55, 1.6], color: "#6d5f50"}
+      - {shape: box, size: [2.6, 0.18, 0.04], at: [0, 2.44, 0.88], color: "#7f5539"}      # 窗台
+      - {shape: box, size: [8.0, 0.02, 0.85], at: [0, 2.49, 0], color: "#a07a56"}         # 北牆木壁板
+      - {shape: box, size: [0.02, 4.55, 0.85], at: [-3.99, -2.2, 0], color: "#a07a56"}    # 西牆木壁板（門的兩側）
+      - {shape: box, size: [0.02, 1.35, 0.85], at: [-3.99, 1.80, 0], color: "#a07a56"}
       # 西牆與門
       - {shape: box, size: [0.1, 7.0, 2.8], at: [-4.05, -1.0, 0]}
       - {shape: box, size: [0.05, 0.95, 2.1], at: [-3.975, 0.6, 0], color: "#7f5539"}

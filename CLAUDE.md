@@ -14,8 +14,10 @@
 |---|---|
 | `{at: [x, y]}` 或 `{at: 站位名}` | 絕對位置；優先使用 catalog 的 marks |
 | `{from: table, dir: west, m: 0.75}` | 在 table 西側，中心距 0.75m |
-| `{on: table, toward: ann, m: 0.2}` | 放在檯面，從中心往 ann 偏 0.2m |
+| `{on: table, toward: ann, m: 0.2}` | 放在檯面，從中心往 ann 偏 0.2m；也可用 `dir: north` 指定方位 |
 | `{sit_on: chair_a}` | 坐下；身體方向跟椅子 |
+| `{hang_on: chair_b}` | 衣物搭在椅背；會跟著椅子移動 |
+| `{at: [x, y, z]}` | 只給掛牆（`mount: wall`）的資產，背面要貼牆 |
 
 - `facing`：物件 id、方位名或角度。坐著時只轉頭（最多 80 度）。
 - 姿勢可省略：有 `sit_on` 就是 sit，否則 stand。`sit_reach` 必須搭配 `reach: <有 grip 的物件>`。

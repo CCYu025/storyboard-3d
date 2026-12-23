@@ -140,3 +140,25 @@ def test_turnaround_views(spec):
     assert np.allclose(v[0].look, [0, -1, 0]) and np.allclose(v[2].look, [-1, 0, 0]) and np.allclose(v[3].look, [0, 1, 0])
     uv = cam.project(np.vstack([p.corners() for e in v for p in e.parts]))
     assert uv[:, :2].min() > 0.01 and uv[:, :2].max() < 0.99      # 四個角度完整入鏡
+
+
+def test_coat_follows_chair(spec):
+    before, _, _ = run(copy.deepcopy(spec))
+    obj(spec, "chair_b")["place"]["m"] = 0.85
+    after, _, _ = run(spec)
+    assert np.allclose(after["coat_ben"].pos - before["coat_ben"].pos, [0.1, 0, 0])
+
+
+def test_wall_item_must_touch_wall(spec):
+    obj(spec, "shelf")["place"] = {"at": [2.1, 1.8, 1.35]}
+    assert any("沒有貼著牆面" in e for e in run(spec)[2])
+
+
+def test_empty_set_and_prop_cells(spec):
+    from src import setsheets
+    ents = setsheets.empty_set(spec)
+    assert all(e.kind != "character" for e in ents.values()) and "tree" in ents
+    for a in sum(setsheets.SHEETS.values(), []):
+        cell, cam = setsheets.prop_cell(spec, a)
+        uv = cam.project(np.vstack([p.corners() for e in cell.values() for p in e.parts]))
+        assert uv[:, :2].min() > 0 and uv[:, :2].max() < 1, a
