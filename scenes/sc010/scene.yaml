@@ -19,6 +19,9 @@ objects:
   - id: cup_a
     asset: cup
     place: {on: table, toward: chair_a, m: 0.22}
+  - id: cup_b
+    asset: cup
+    place: {on: table, toward: chair_b, m: 0.22}
   - id: counter
     asset: counter
     place: {at: [2.275, -0.9]}            # 與後櫃間留 0.95m 給店員
@@ -36,14 +39,17 @@ objects:
   # 南牆長沙發座位
   - {id: sofa, asset: banquette, place: {at: [-1.40, -4.23]}, facing: north}
   - {id: table_3, asset: table_square, place: {at: [-2.95, -3.59]}}
+  - {id: candle_s3, asset: candle_glass, place: {on: table_3}}
   - {id: chair_s3, asset: chair, place: {from: table_3, dir: north, m: 0.58}, facing: table_3}
   - {id: lamp_s3, asset: pendant_lamp, place: {at: [-2.95, -3.59]}}
   - {id: picture_s3, asset: picture_small, place: {at: [-2.95, -4.485, 1.40]}, facing: north}
   - {id: table_4, asset: table_square, place: {at: [-1.4, -3.59]}}
+  - {id: candle_s4, asset: candle_glass, place: {on: table_4}}
   - {id: chair_s4, asset: chair, place: {from: table_4, dir: north, m: 0.58}, facing: table_4}
   - {id: lamp_s4, asset: pendant_lamp, place: {at: [-1.4, -3.59]}}
   - {id: picture_s4, asset: picture_small, place: {at: [-1.4, -4.485, 1.40]}, facing: north}
   - {id: table_5, asset: table_square, place: {at: [0.15, -3.59]}}
+  - {id: candle_s5, asset: candle_glass, place: {on: table_5}}
   - {id: chair_s5, asset: chair, place: {from: table_5, dir: north, m: 0.58}, facing: table_5}
   - {id: lamp_s5, asset: pendant_lamp, place: {at: [0.15, -3.59]}}
   - {id: picture_s5, asset: picture_small, place: {at: [0.15, -4.485, 1.40]}, facing: north}
