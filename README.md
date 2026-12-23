@@ -25,8 +25,10 @@ python -m pytest -q
 首次設定，需要 Node.js：
 ```bash
 npm install -g @openai/codex
-codex login
+codex login                  # 雲端或沒有瀏覽器的環境改用 codex login --device-auth
 ```
+雲端環境需開放 `auth.openai.com` 與 `chatgpt.com`。登入資訊在 `~/.codex`，不要放進 repo。
+
 ```bash
 python -m src.astra review scenes/sc010               # 顧問審稿 → astra_review.md
 python -m src.astra style scenes/sc010                # 主視覺定稿 → assets/style/keyvisual.png

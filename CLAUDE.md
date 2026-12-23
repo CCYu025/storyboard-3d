@@ -25,10 +25,10 @@
 | type | 欄位 |
 |---|---|
 | wide | subjects、from（方位角）、height、fill |
-| ots | over、subject、shoulder（over 角色自己的左／右肩） |
+| ots | over、subject、shoulder（over 角色自己的左／右肩）、back、side（攝影機在 over 後方／外側的公尺數） |
 | single | subject、size（ECU/CU/MCU/MS/FS）、angle（正值 = 角色左側） |
 
 所有鏡頭要在兩人軸線同一側，程式會檢查；刻意越軸時加 `cross_axis: true`，之後以新的一側為準。
 
 ## 分工
-顧問與主視覺設計由 GPT Astra 負責，由 `python -m src.astra` 呼叫（需在已執行 `codex login` 的電腦上）。沒有 Codex 時改用 `docs/astra_brief.md` 手動貼到 ChatGPT。Astra 的位置或鏡頭建議要改回 YAML 重新渲染，不以生成圖為準。
+顧問與主視覺設計由 GPT Astra 負責，由 `python -m src.astra` 呼叫（需先 `codex login`；雲端用 `codex login --device-auth`，由使用者自己在瀏覽器登入）。沒有 Codex 時改用 `docs/astra_brief.md` 手動貼到 ChatGPT。Astra 的位置或鏡頭建議要改回 YAML 重新渲染，不以生成圖為準。

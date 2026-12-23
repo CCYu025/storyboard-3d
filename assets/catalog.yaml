@@ -36,8 +36,8 @@ props:
     color: "#d4a373"
     mount: ceiling
     parts:
-      - {shape: cylinder, size: [0.02, 0.02, 0.75], at: [0, 0, -0.75]}
-      - {shape: cone, size: [0.40, 0.40, 0.22], at: [0, 0, -0.97]}
+      - {shape: cylinder, size: [0.02, 0.02, 0.45], at: [0, 0, -0.45]}
+      - {shape: cone, size: [0.40, 0.40, 0.22], at: [0, 0, -0.67]}
 
 characters:
   woman_165: {height: 1.65, color: "#c8553d"}

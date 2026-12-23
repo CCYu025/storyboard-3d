@@ -2,11 +2,11 @@
 - id: sh010
   type: wide
   subjects: [ann, ben]
-  from: 190              # 攝影機方位角：0=north, 90=east, 180=south
-  height: 1.5
-  fill: 0.55             # 主體佔畫面比例
-  lens: 28
-  seconds: 4
+  from: 186              # 攝影機方位角：0=north, 90=east, 180=south
+  height: 1.2
+  fill: 0.60             # 主體佔畫面比例
+  lens: 32
+  seconds: 3.5
   action: 午後的咖啡廳，兩人隔著小桌對坐。Ann 伸手碰杯子。
   dialogue: ""
 - id: sh020
@@ -14,16 +14,18 @@
   over: ben
   subject: ann
   shoulder: left
+  back: 0.95
+  side: 0.66             # 往外移，減少前景遮擋
   lens: 50
-  seconds: 3
+  seconds: 3.5
   action: 越過 Ben 的左肩看 Ann，她握著杯子，視線沒有離開他。
-  dialogue: "Ann：你真的決定要走了？"
+  dialogue: "Ann：你真的……決定要走了？"
 - id: sh030
   type: single
   subject: ann
   size: CU
   angle: -30             # 相對角色視線的偏角，負值 = 角色右側
   lens: 85
-  seconds: 2
-  action: Ann 的表情特寫，等待回答。
+  seconds: 3
+  action: 問句落下後切入。Ann 維持視線，嘴唇輕閉，等待回答。
   dialogue: ""

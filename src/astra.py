@@ -21,7 +21,8 @@ from .spec import ROOT, SpecError, load
 MODEL = "gpt-6.3-astra"
 STYLE = ROOT / "assets/style/keyvisual.png"
 KEEP = """不可更動：鏡頭角度、人物位置與大小、視線方向、姿勢、家具與道具的位置和數量。
-可以改變：造型細節、服裝、材質、光線、色彩。不要加入文字、對白框或邊框。輸出 16:9 橫式。"""
+可以改變：造型細節、服裝、材質、光線、色彩。不要加入文字、對白框或邊框。輸出 16:9 橫式。
+生圖後不需要複製或另存檔案，程式會自動取用。"""
 
 
 class AstraError(Exception):

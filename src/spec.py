@@ -14,7 +14,7 @@ PLACE_KEYS = {  # 主鍵 -> (必填, 選填)
 }
 SHOT_KEYS = {
     "wide": ({"subjects", "from"}, {"height", "fill"}),
-    "ots": ({"over", "subject", "shoulder"}, set()),
+    "ots": ({"over", "subject", "shoulder"}, {"back", "side"}),
     "single": ({"subject", "size"}, {"angle"}),
 }
 SHOT_COMMON = {"id", "type", "lens", "seconds", "action", "dialogue", "cross_axis"}
@@ -135,8 +135,8 @@ def validate(spec):
         seen.add(w)
         req, opt = SHOT_KEYS[s["type"]]
         _keys(w, s, req | {"id", "type", "lens"}, opt | SHOT_COMMON, err)
-        for k in ("lens", "height", "fill", "angle", "seconds"):
-            if k in s and (not is_num(s[k]) or (k in ("lens", "fill") and s[k] <= 0)):
+        for k in ("lens", "height", "fill", "angle", "seconds", "back", "side"):
+            if k in s and (not is_num(s[k]) or (k in ("lens", "fill", "back", "side") and s[k] <= 0)):
                 err.append(f"{w}: {k} 數值不正確")
         if not isinstance(s.get("cross_axis", False), bool):
             err.append(f"{w}: cross_axis 必須是 true 或 false")

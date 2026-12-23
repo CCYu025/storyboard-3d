@@ -56,10 +56,11 @@ def make_camera(shot, ents):
         fwd = flat(subj.head - over.head, shot["id"])
         left = np.cross(UP, fwd)
         side = left if shot["shoulder"] == "left" else -left
-        pos = over.head - fwd * 1.05 + side * 0.42 + UP * 0.04
+        back, out = shot.get("back", 1.05), shot.get("side", 0.42)
+        pos = over.head - fwd * back + side * out + UP * 0.04
         # 沿兩人頭部連線的斜率升降機位，一站一坐時前景的頭才不會出鏡
         gap = np.linalg.norm((over.head - subj.head)[:2])
-        pos[2] = max(0.3, pos[2] + (over.head[2] - subj.head[2]) / gap * 1.05)
+        pos[2] = max(0.3, pos[2] + (over.head[2] - subj.head[2]) / gap * back)
         # 主體放在三分線附近，另一側留給前景肩膀
         target = subj.head - side * 0.12 - UP * 0.10
         return Camera(shot["id"], pos, target, lens)
@@ -68,5 +69,10 @@ def make_camera(shot, ents):
     # 上緣保留約 12% 頭上空間；FS 時畫面中心自然落在身體中段
     top = max(p.corners()[:, 2].max() for p in subj.parts if p.name in ("head", "hair"))
     target = np.array([subj.head[0], subj.head[1], top - frame_h * 0.38])
-    pos = target + rot_z(np.radians(shot.get("angle", 0))) @ subj.look * dist
+    out = rot_z(np.radians(shot.get("angle", 0))) @ subj.look
+    pos = target + out * dist
+    # 視線留白：角色看向畫面哪一側，就把主體往反側移（正側面時約移 14% 畫面寬）
+    right = np.cross(-out, UP)
+    shift = right * (subj.look @ right) * 0.14 * frame_h * ASPECT
+    pos, target = pos + shift, target + shift
     return Camera(shot["id"], pos, target, lens)
