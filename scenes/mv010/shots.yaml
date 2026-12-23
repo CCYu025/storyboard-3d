@@ -126,15 +126,15 @@
   cut: 動作剪接，椅子往後的瞬間
 - id: mv100
   title: 玻璃兩側
-  state: leave
+  state: window
   type: view
-  at: [0.20, 6.0, 0.75]
-  look: [0.95, 2.4, 0.74]
-  lens: 35
+  at: [-0.40, 4.40, 1.28]
+  look: [0.90, 2.5, 1.06]
+  lens: 50
   subjects: [cat, child]
   ref: street
   counts: 3
-  action: 店外看進去。小女孩跑到窗邊，臉貼近玻璃呵出霧氣，睜大眼看著窗下的橘貓；貓也抬頭看她。
+  action: 店外看進去。小女孩跑到窗邊，臉貼近玻璃呵出霧氣；橘貓跳上積雪的外窗台，兩張臉隔著玻璃，鼻子對鼻子。
   move: 固定機位，隔著玻璃對望
   emotion: 天真，全片唯一注意到貓的人
   music: 副歌開始，旋律上揚
@@ -267,8 +267,8 @@
   title: 燭火一晃
   state: clear
   type: view
-  at: [-0.35, -2.2, 1.25]
-  look: [0.05, 1.5, 0.98]
+  at: [-0.40, -2.55, 1.25]
+  look: [0.05, 1.5, 1.05]
   subjects: [ann, barista]
   lens: 32
   counts: 2
@@ -299,8 +299,8 @@
   state: back
   type: view
   at: [0.25, 6.6, 1.15]
-  look: [0.15, 2.4, 1.28]
-  lens: 35
+  look: [0.12, 2.4, 1.36]
+  lens: 45
   subjects: [ann, ben, cat, child]
   ref: street
   wear: {ben: coat}

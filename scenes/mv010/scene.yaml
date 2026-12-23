@@ -31,15 +31,19 @@ states:
   rise:                    # Ben 起身，拿走椅背的外套
     ben: {place: {at: [1.02, 0.80]}, facing: 235}
     coat_ben: null
-  leave:                   # Ben 走到門口；小孩跑到窗邊看貓
+    mom: {place: {at: [1.45, -2.60]}}
+    child: {place: {at: [1.45, -2.05]}}
+  window:                  # 小孩跑到窗邊，貓跳上外窗台
+    ben: {place: {at: [1.02, 0.80]}, facing: 235}
+    coat_ben: null
+    child: {place: {at: [0.92, 2.08]}, facing: north}
+    cat: {place: {at: [0.86, 2.80, 0.90]}, facing: south}
+  leave:                   # Ben 走到門口
     ben: {place: {at: [-3.05, -1.90]}, facing: west}
     coat_ben: null
-    child: {place: {at: [1.15, 2.02]}, facing: north}
-    cat: {place: {at: [0.90, 3.30]}, facing: south}
   street:                  # Ben 在店外，貓擋在前面
     ben: {place: {at: [-5.60, -0.30]}, facing: cat}
     coat_ben: null
-    child: {place: {at: [1.15, 2.02]}, facing: north}
     cat: {place: {at: [-5.45, 1.10]}, facing: ben}
   memory: &plaza            # 回憶：去年高雄，「星光之冠」的人造飄雪
     set: kaohsiung_plaza
@@ -81,19 +85,17 @@ states:
     ben: null
     coat_ben: null
     ann: {facing: chair_b}
-    child: {place: {at: [1.15, 2.02]}, facing: north}
     cat: null
   clear:                   # 同上，店員來收杯子
     ben: null
     coat_ben: null
     ann: {facing: chair_b}
-    child: {place: {at: [1.15, 2.02]}, facing: north}
     barista: {place: {at: [1.05, 0.72]}, facing: cup_b}
     cat: null
   return:                  # Ben 抱著貓回到門口
     ben: {place: {at: [-3.05, -1.90]}, facing: ann}
     coat_ben: null
-    child: {place: {at: [1.15, 2.02]}, facing: ben}
+    child: {facing: ben}
     cat: {asset: cat_held, place: {hang_on: ben}, facing: null}
   back:                    # 兩人在桌邊面對面，貓坐在窗台往外看
     ann: {place: {at: [-0.50, 0.78]}, pose: null, reach: null, facing: ben}
