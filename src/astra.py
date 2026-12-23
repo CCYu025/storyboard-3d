@@ -275,6 +275,7 @@ def paint(spec, out, model, shots):
             if path.exists() and set(seen) & set(who):
                 sheets.append((key, path))
                 refs += f"圖 {len(sheets) + 3}：{text}；造型與服裝以它為準。\n"
+        gone = f"設定圖裡有、但這一鏡已經不存在，絕對不要畫：{s['absent']}\n" if s.get("absent") else ""
         hand = f"手勢例外（只改手臂與手，站位與身體方向不變）：{s['gesture']}\n" if s.get("gesture") else ""
         prompt = f"""你是動畫主視覺設計。使用 $imagegen 內建生圖工具，把灰模畫成 1 張分鏡完稿。
 圖 1：灰模，構圖的唯一基準（編輯對象）。
@@ -287,7 +288,7 @@ def paint(spec, out, model, shots):
 場景：{_yaml(ROOT / "assets/sets/designs.yaml").get(place, "")}
 光線：{_light(spec, s)}
 {KEEP}
-{hand}若你認為構圖該調整，請用文字說明，不要直接改圖。"""
+{hand}{gone}若你認為構圖該調整，請用文字說明，不要直接改圖。"""
         reply, images = ask(prompt, [out / f"{i}_clay.png", out / f"{i}_depth.png", STYLE, *(p for _, p in sheets)], model)
         final = out / f"{i}_final.png"
         _save(images, reply, final)

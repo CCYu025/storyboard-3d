@@ -158,6 +158,7 @@
   cut: 硬切
 - id: mv120
   title: 沒動過的杯子
+  absent: Ben 的墨綠大衣（他已穿走）；他的椅背是空的，沒有任何衣物
   state: leave
   type: insert
   subjects: [cup_a, cup_b]
@@ -266,6 +267,7 @@
   cut: 平行剪接
 - id: mv190
   title: 燭火一晃
+  absent: Ben 的墨綠大衣（他已穿走）；他的椅背是空的，沒有任何衣物
   state: clear
   type: view
   at: [-0.40, -2.55, 1.25]

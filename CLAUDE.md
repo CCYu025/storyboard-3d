@@ -37,7 +37,7 @@
 
 選填：title、move（運鏡）、emotion、music、cut（轉場）、counts（拍數，搭配場景的 bpm 自動算秒數）、
 ref（`street` / `plaza`，上色時用的地點設定圖）、wear（換裝，例如 `{ben: coat}`）、state（站位狀態）、
-gesture（灰模做不出的手勢；上色時只開放手臂與手，站位不變）。
+gesture（灰模做不出的手勢；上色時只開放手臂與手，站位不變）、absent（設定圖裡有、但這一鏡已不在的東西，避免連戲錯誤）。
 
 ## 一場戲多種站位
 `scene.yaml` 可用 `base: sc010` 沿用另一場的物件、`add` 追加物件、`states` 定義站位變化。鏡頭以 `state` 指定狀態，每個狀態分開檢查與渲染。
