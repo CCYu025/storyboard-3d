@@ -49,7 +49,7 @@ python -m src.sheets expressions scenes/sc010   # 表情集，以轉面圖為準
 ```bash
 python -m src.setsheets clay scenes/sc010                  # 空景與道具灰模，需要 Blender
 python -m src.setsheets sets scenes/sc010 --only master    # 先定全景，其他視角以它為準
-python -m src.setsheets sets scenes/sc010 --only door_side counter_side evening
+python -m src.setsheets sets scenes/sc010 --only door_side counter_side south_side overview evening
 python -m src.setsheets props scenes/sc010
 ```
 

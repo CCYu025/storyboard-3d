@@ -57,7 +57,7 @@ def test_one_line_move_updates_everything(spec):
 
 def test_moving_table_carries_group(spec):
     before, _, _ = run(copy.deepcopy(spec))
-    obj(spec, "table")["place"] = {"at": [0.5, 0.2]}
+    obj(spec, "table")["place"] = {"at": [0.5, 1.3]}
     after, _, err = run(spec)
     assert err == []
     for i in ("chair_a", "cup_a", "ann", "ben"):
@@ -65,9 +65,9 @@ def test_moving_table_carries_group(spec):
 
 
 @pytest.mark.parametrize("target,place,word", [
-    ("chair_b", {"at": [0.2, 0.4]}, "穿模"),
-    ("table", {"at": [0, 0.4, 0.3]}, "浮空"),
-    ("lamp", {"at": [0, 0.4, 2.0]}, "浮空"),
+    ("chair_b", {"at": [0.2, 1.5]}, "穿模"),
+    ("table", {"at": [0, 1.5, 0.3]}, "浮空"),
+    ("lamp", {"at": [0, 1.5, 2.0]}, "浮空"),
     ("counter", {"at": [9, 0]}, "出界"),
     ("counter", {"at": [-0.2, -1.2]}, "攝影機卡在"),
 ])
@@ -162,3 +162,8 @@ def test_empty_set_and_prop_cells(spec):
         cell, cam = setsheets.prop_cell(spec, a)
         uv = cam.project(np.vstack([p.corners() for e in cell.values() for p in e.parts]))
         assert uv[:, :2].min() > 0 and uv[:, :2].max() < 1, a
+
+
+def test_table_in_front_of_door_is_rejected(spec):
+    obj(spec, "table_2")["place"] = {"at": [-3.0, -1.9]}
+    assert any("擋住動線: table_2 侵入「門口」" in e for e in run(spec)[2])

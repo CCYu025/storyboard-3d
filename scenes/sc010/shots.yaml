@@ -4,7 +4,7 @@
   subjects: [ann, ben]
   from: 186              # 攝影機方位角：0=north, 90=east, 180=south
   height: 1.2
-  fill: 0.60             # 主體佔畫面比例
+  fill: 0.50             # 主體佔畫面比例
   lens: 32
   seconds: 3.5
   action: 聖誕節前的冬日午後，咖啡廳裡掛著燈串、立著聖誕樹，兩人隔著小桌對坐。Ann 伸手碰杯子。

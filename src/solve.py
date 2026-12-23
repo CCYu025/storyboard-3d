@@ -20,6 +20,7 @@ class Part:
     rot: np.ndarray     # 3x3，欄向量為局部 xyz 軸
     size: np.ndarray    # 局部軸向的外接尺寸
     color: str
+    pass_light: bool = False   # 看得到但不擋光
 
     def corners(self):
         s = np.array(np.meshgrid([-1, 1], [-1, 1], [-1, 1])).reshape(3, -1).T
@@ -127,7 +128,7 @@ def _parts(owner, asset, pos, yaw):
     for n, p in enumerate(asset["parts"]):
         size = np.array(p["size"], float)
         c = np.array(p["at"], float) + UP * size[2] / 2
-        res.append(Part(owner, f"part{n}", p["shape"], pos + R @ c, R, size, p.get("color", asset["color"])))
+        res.append(Part(owner, f"part{n}", p["shape"], pos + R @ c, R, size, p.get("color", asset["color"]), p.get("pass_light", False)))
     return res
 
 

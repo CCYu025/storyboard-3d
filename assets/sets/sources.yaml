@@ -1,0 +1,14 @@
+# 格局依據。照片只參考擺法，不收進 repo；尺寸是一般設計建議，不是法規。
+photos:                       # https://www.pexels.com/photo/<id>/
+  20454106: 吧檯端點放點心櫃、後方層架、聖誕樹在角落、牆上花圈
+  4940753: 桌子沿窗邊與牆面成排，走道留空
+  7535872: 桌子靠窗，掛畫在窗旁
+  19842816: 雙人桌靠牆，吊燈對準桌面，下半部壁板
+  35636443: 掛畫與吊燈對著桌位
+dimensions:                   # 公尺
+  main_aisle: 1.2             # 建議 1.07~1.22
+  behind_counter: 0.95        # 單人操作至少約 0.91
+  door_landing: 1.5
+urls:
+  - https://www.coohom.com/article/cafe-industry-layout-standards-for-small-coffee-shops
+  - https://pos.toasttab.com/blog/on-the-line/coffee-shop-floor-plans

@@ -51,6 +51,8 @@ def _primitive(part):
     ob.matrix_world = Matrix(M.tolist())
     ob.name = f"{part.owner}.{part.name}"
     ob.data.materials.append(_material(part.color))
+    if part.pass_light:
+        ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = False
     if part.shape == "box":
         if part.owner != "set":
             b = ob.modifiers.new("bevel", "BEVEL")

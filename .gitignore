@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 assets/style/candidates/
 *_v[0-9]*.png
+assets/sets/*/*_v[0-9]*.png

@@ -30,7 +30,7 @@ def draw(ents, cams, set_, path):
     fig, ax = plt.subplots(figsize=(10, 10 * (y1 - y0 + 0.6) / (x1 - x0 + 0.6)))
     for e in ents.values():
         for p in sorted(e.parts, key=lambda p: p.corners()[:, 2].max()):
-            if e.id == "set" and p.corners()[:, 2].max() <= 0.01:
+            if e.id == "set" and (p.corners()[:, 2].max() <= 0.01 or p.corners()[:, 2].min() > 2.5):   # 地板、天花板、橫樑
                 continue
             hung = e.kind == "prop" and p.corners()[:, 2].min() > 1.7      # 吊掛物只畫虛線外框
             ax.add_patch(Polygon(hull(p.corners()[:, :2]), fc="none" if hung else p.color, ec="#444",

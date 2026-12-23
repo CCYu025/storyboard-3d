@@ -3,6 +3,8 @@ from itertools import combinations
 
 import numpy as np
 
+from .solve import Part
+
 TOUCH = 0.02           # 小於 2cm 的重疊視為接觸
 CONTACT = 0.035        # 坐著的人與椅子、手與杯子允許稍多
 
@@ -69,6 +71,17 @@ def supports(ents, objs, catalog, set_):
             low = min(p.corners()[:, 2].min() for p in e.parts)
             if abs(low) > 0.015:
                 err.append(f"{'浮空' if low > 0 else '陷入地面'}: {i} 底部高度 {low:+.2f}m")
+    return err
+
+
+def clearance(ents, objs, catalog, set_):
+    """落地道具不可侵入動線淨空區；掛牆與吊掛的不算。"""
+    err = []
+    for name, (x0, y0, x1, y1) in set_.get("keep_clear", {}).items():
+        zone = Part("zone", name, "box", np.array([(x0 + x1) / 2, (y0 + y1) / 2, 1.0]), np.eye(3), np.array([x1 - x0, y1 - y0, 2.0]), "")
+        for e in ents.values():
+            if e.kind == "prop" and "mount" not in catalog["props"][objs[e.id]["asset"]] and (d := max(penetration(p, zone) for p in e.parts)) > TOUCH:
+                err.append(f"擋住動線: {e.id} 侵入「{name}」淨空區 {d * 100:.0f}cm")
     return err
 
 
@@ -146,7 +159,7 @@ def axis_checks(shots, cams, ents, objs):
 def run_all(spec, ents, cams):
     objs = {o["id"]: o for o in spec["scene"]["objects"]}
     set_ = spec["catalog"]["sets"][spec["scene"]["set"]]
-    err = supports(ents, objs, spec["catalog"], set_) + collisions(ents, objs)
+    err = supports(ents, objs, spec["catalog"], set_) + collisions(ents, objs) + clearance(ents, objs, spec["catalog"], set_)
     err += axis_checks(spec["shots"], cams, ents, objs)
     for shot, cam in zip(spec["shots"], cams):
         err += shot_checks(shot, cam, ents)

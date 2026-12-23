@@ -2,6 +2,7 @@
 # part.at = 該零件的「底部中心」；size = [寬 x, 深 y, 高 z]
 # mount: ceiling 的資產，原點在頂部（掛點），零件的 z 為負值。
 # mount: wall 的資產，用 at: [x, y, z] 放置，背面必須貼著牆或窗台。
+# pass_light: true 的零件看得到但不擋光，用在天花板與攝影機側的牆，灰模才不會變暗。
 # back: true 的椅子可以用 hang_on 搭衣物，衣物與椅子共用原點。
 props:
   table_square:
@@ -29,12 +30,50 @@ props:
     grip: {z: 0.05, radius: 0.04}             # 手抓取的高度與半徑
     parts:
       - {shape: cylinder, size: [0.08, 0.08, 0.10], at: [0, 0, 0]}
+      - {shape: box, size: [0.03, 0.012, 0.06], at: [0.052, 0, 0.02]}   # 把手
   counter:
     color: "#6b705c"
     surface: {z: 1.05, size: [2.4, 0.65]}
     parts:
       - {shape: box, size: [2.3, 0.55, 1.0], at: [0, 0, 0]}
       - {shape: box, size: [2.4, 0.65, 0.05], at: [0, 0, 1.0]}
+  back_counter:                               # 吧檯後方的矮櫃，靠牆
+    color: "#7f5539"
+    surface: {z: 0.90, size: [2.4, 0.45]}
+    parts:
+      - {shape: box, size: [2.4, 0.45, 0.90], at: [0, 0, 0]}
+  cash_register:
+    color: "#3b3b3b"
+    parts:
+      - {shape: box, size: [0.30, 0.30, 0.08], at: [0, 0, 0]}
+      - {shape: box, size: [0.28, 0.03, 0.20], at: [0, 0.05, 0.08]}
+  banquette:                                  # 靠牆長沙發，背面貼牆
+    color: "#5a3a30"
+    parts:
+      - {shape: box, size: [4.6, 0.48, 0.32], at: [0, 0, 0]}
+      - {shape: box, size: [4.6, 0.46, 0.12], at: [0, -0.01, 0.33], color: "#7a3b34"}
+      - {shape: box, size: [4.6, 0.12, 0.50], at: [0, 0.18, 0.46], color: "#7a3b34"}
+  bookshelf:
+    color: "#7f5539"
+    parts:
+      - {shape: box, size: [1.20, 0.02, 1.80], at: [0, 0.14, 0]}
+      - {shape: box, size: [0.04, 0.30, 1.80], at: [0.58, 0, 0]}
+      - {shape: box, size: [0.04, 0.30, 1.80], at: [-0.58, 0, 0]}
+      - {shape: box, size: [1.12, 0.30, 0.04], at: [0, 0, 0.05]}
+      - {shape: box, size: [1.12, 0.30, 0.04], at: [0, 0, 0.62]}
+      - {shape: box, size: [1.12, 0.30, 0.04], at: [0, 0, 1.19]}
+      - {shape: box, size: [1.12, 0.30, 0.04], at: [0, 0, 1.76]}
+      - {shape: box, size: [0.60, 0.20, 0.28], at: [-0.22, 0, 0.09], color: "#3e6b57"}
+      - {shape: box, size: [0.40, 0.20, 0.30], at: [0.30, 0, 0.66], color: "#a8583f"}
+      - {shape: box, size: [0.45, 0.20, 0.26], at: [-0.28, 0, 0.66], color: "#c9a56b"}
+      - {shape: box, size: [0.55, 0.20, 0.28], at: [-0.20, 0, 1.23], color: "#5a6a7a"}
+      - {shape: sphere, size: [0.22, 0.20, 0.22], at: [0.32, 0, 1.23], color: "#5f8a55"}
+  menu_board:
+    color: "#7f5539"
+    mount: wall
+    parts:
+      - {shape: box, size: [1.30, 0.03, 0.60], at: [0, 0, 0]}
+      - {shape: box, size: [1.22, 0.01, 0.52], at: [0, -0.018, 0.04], color: "#2f3a35"}
   pendant_lamp:
     color: "#d4a373"
     mount: ceiling
@@ -99,7 +138,8 @@ props:
       - {shape: cylinder, size: [0.09, 0.09, 0.09], at: [0.26, 0, 0.035], color: "#f4f1ea"}
       - {shape: cylinder, size: [0.09, 0.09, 0.09], at: [0.38, 0, 0.035], color: "#f4f1ea"}
       - {shape: box, size: [0.34, 0.16, 0.22], at: [-0.28, 0, 0.455], color: "#a8583f"}        # 一排書
-      - {shape: sphere, size: [0.22, 0.18, 0.18], at: [0.28, 0, 0.455], color: "#5f8a55"}
+      - {shape: cylinder, size: [0.11, 0.11, 0.10], at: [0.28, 0, 0.455], color: "#e8e2d4"}
+      - {shape: sphere, size: [0.22, 0.18, 0.18], at: [0.28, 0, 0.54], color: "#5f8a55"}
   radiator:
     color: "#e4e0d6"
     parts:
@@ -281,11 +321,18 @@ characters:
 sets:
   cafe_corner:
     color: "#d9d4c7"
-    floor: [-4.0, -4.5, 4.0, 2.5]             # x0, y0, x1, y1；南側開放給攝影機
+    floor: [-4.0, -4.5, 4.0, 2.5]             # x0, y0, x1, y1；四面都有牆
     ceiling: 2.8
     marks:                                    # 可用名稱指定的站位
-      window_spot: [0.9, 1.45]
-      door_spot: [-3.2, 0.6]
+      window_spot: [1.45, 1.55]
+      door_spot: [-3.2, -1.9]
+    keep_clear:                               # 動線淨空 [x0, y0, x1, y1]，落地道具不可侵入
+      門口: [-4.0, -2.65, -2.5, -1.15]
+      主走道: [-2.5, -2.5, 1.9, -1.3]
+      吧檯內走道: [2.65, -2.1, 3.5, 0.3]
+      吧檯出入口: [2.65, 0.3, 3.5, 1.2]
+      廚房門口: [2.90, 1.2, 4.0, 2.2]
+      洗手間門口: [2.70, -4.5, 3.70, -3.1]
     parts:
       - {shape: box, size: [8.0, 7.0, 0.05], at: [0, -1.0, -0.05], color: "#a89f91"}
       # 北牆（窗洞 x -1.2~1.2, z 0.9~2.2）
@@ -297,10 +344,27 @@ sets:
       - {shape: box, size: [2.4, 0.06, 0.05], at: [0, 2.55, 1.6], color: "#6d5f50"}
       - {shape: box, size: [2.6, 0.18, 0.04], at: [0, 2.44, 0.88], color: "#7f5539"}      # 窗台
       - {shape: box, size: [8.0, 0.02, 0.85], at: [0, 2.49, 0], color: "#a07a56"}         # 北牆木壁板
-      - {shape: box, size: [0.02, 4.55, 0.85], at: [-3.99, -2.2, 0], color: "#a07a56"}    # 西牆木壁板（門的兩側）
-      - {shape: box, size: [0.02, 1.35, 0.85], at: [-3.99, 1.80, 0], color: "#a07a56"}
+      - {shape: box, size: [0.02, 2.10, 0.85], at: [-3.99, -3.45, 0], color: "#a07a56"}    # 西牆木壁板（門的兩側）
+      - {shape: box, size: [0.02, 3.90, 0.85], at: [-3.99, 0.55, 0], color: "#a07a56"}
       # 西牆與門
       - {shape: box, size: [0.1, 7.0, 2.8], at: [-4.05, -1.0, 0]}
-      - {shape: box, size: [0.05, 0.95, 2.1], at: [-3.975, 0.6, 0], color: "#7f5539"}
-      # 東牆
+      - {shape: box, size: [0.05, 0.95, 2.1], at: [-3.975, -1.9, 0], color: "#7f5539"}
+      - {shape: box, size: [0.01, 0.65, 1.05], at: [-3.946, -1.9, 0.90], color: "#c3d0d8"}   # 門上玻璃
+      - {shape: box, size: [0.04, 0.03, 0.22], at: [-3.93, -2.29, 0.95], color: "#c9a56b"}   # 門把
+      - {shape: box, size: [0.70, 1.00, 0.008], at: [-3.45, -1.9, 0], color: "#5d5148"}      # 踏墊
+      # 南牆與洗手間門
+      - {shape: box, size: [8.2, 0.1, 2.8], at: [0, -4.55, 0], pass_light: true}
+      - {shape: box, size: [6.75, 0.02, 0.85], at: [-0.625, -4.49, 0], color: "#a07a56", pass_light: true}
+      - {shape: box, size: [0.85, 0.05, 2.05], at: [3.2, -4.475, 0], color: "#7f5539", pass_light: true}
+      - {shape: box, size: [0.12, 0.03, 0.03], at: [2.88, -4.435, 1.0], color: "#c9a56b"}
+      # 天花板與橫樑
+      - {shape: box, size: [8.2, 7.2, 0.05], at: [0, -1.0, 2.80], color: "#e4dfd2", pass_light: true}
+      - {shape: box, size: [0.16, 7.0, 0.14], at: [-2.1, -1.0, 2.66], color: "#5b4032", pass_light: true}
+      - {shape: box, size: [0.16, 7.0, 0.14], at: [-0.7, -1.0, 2.66], color: "#5b4032", pass_light: true}
+      - {shape: box, size: [0.16, 7.0, 0.14], at: [0.7, -1.0, 2.66], color: "#5b4032", pass_light: true}
+      - {shape: box, size: [0.16, 7.0, 0.14], at: [2.1, -1.0, 2.66], color: "#5b4032", pass_light: true}
+      # 東牆與廚房門
+      - {shape: box, size: [0.05, 0.85, 2.05], at: [3.975, 1.7, 0], color: "#7f5539"}
+      - {shape: box, size: [0.01, 0.30, 0.40], at: [3.947, 1.7, 1.35], color: "#c3d0d8"}
+      - {shape: box, size: [0.02, 7.0, 0.85], at: [3.99, -1.0, 0], color: "#a07a56"}
       - {shape: box, size: [0.1, 7.0, 2.8], at: [4.05, -1.0, 0]}
