@@ -27,10 +27,14 @@ def write(spec, out_dir):
     scene, rows = spec["scene"], []
     for s in spec["shots"]:
         i = s["id"]
+        final, clay = out_dir / f"{i}_final.png", out_dir / f"{i}_clay.png"
+        # 灰模比完稿新，代表布景改過，舊完稿不再採用
+        done = final.exists() and final.stat().st_mtime >= clay.stat().st_mtime
+        main, small = (final, clay) if done else (clay, out_dir / f"{i}_depth.png")
         say = f'<p class="say">{escape(s["dialogue"])}</p>' if s.get("dialogue") else ""
-        rows.append(f"""<section class="shot"><div>{_img(out_dir / f'{i}_clay.png', i + ' 灰模')}</div>
+        rows.append(f"""<section class="shot"><div>{_img(main, i)}</div>
 <div><div class="id">{escape(i)}</div><div class="cam">{escape(_label(s))}｜{s['lens']}mm｜{s.get('seconds', '-')} 秒</div>
-<p>{escape(s.get('action', ''))}</p>{say}{_img(out_dir / f'{i}_depth.png', i + ' 深度', 'depth')}</div></section>""")
+<p>{escape(s.get('action', ''))}</p>{say}{_img(small, i + ' 參考', 'depth')}</div></section>""")
     total = sum(s.get("seconds", 0) for s in spec["shots"])
     title = f"{scene['id']} {scene['title']}"
     path = out_dir / "storyboard.html"

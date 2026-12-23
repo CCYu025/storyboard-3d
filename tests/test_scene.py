@@ -116,3 +116,18 @@ def test_penetration_depth():
         return Part("a", "p", "box", np.array([x, 0, 0.0]), np.eye(3), np.ones(3), "#000000")
     assert check.penetration(box(0), box(0.9)) == pytest.approx(0.1)
     assert check.penetration(box(0), box(1.1)) == 0
+
+
+def test_crossing_axis(spec):
+    spec["shots"][1]["shoulder"] = "right"
+    assert any("180 度軸線" in e for e in run(spec)[2])
+    spec["shots"][1]["cross_axis"] = True
+    err = [e for e in run(spec)[2] if "180 度軸線" in e]
+    assert len(err) == 1 and err[0].startswith("sh030")      # 跳回原側也算一次越軸
+
+
+def test_ots_keeps_standing_head_in_frame(spec):
+    obj(spec, "ben")["place"] = {"at": "window_spot"}
+    ents, cams, err = run(spec)
+    hair = next(p for p in ents["ben"].parts if p.name == "hair")
+    assert err == [] and cams[1].project(hair.corners())[:, 1].max() < 1

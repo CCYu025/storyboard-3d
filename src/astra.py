@@ -1,0 +1,203 @@
+"""透過 Codex CLI 呼叫 GPT Astra（顧問、主視覺、上畫風），使用 ChatGPT 帳號登入。
+
+用法: python -m src.astra {status,review,style,paint,all} scenes/sc010 [--shots sh020]
+Codex 以唯讀沙箱執行；產出由本程式從 $CODEX_HOME/generated_images 複製，不讓模型碰專案檔案。
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageFilter
+
+from . import sheet
+from .spec import ROOT, SpecError, load
+
+MODEL = "gpt-6.3-astra"
+STYLE = ROOT / "assets/style/keyvisual.png"
+KEEP = """不可更動：鏡頭角度、人物位置與大小、視線方向、姿勢、家具與道具的位置和數量。
+可以改變：造型細節、服裝、材質、光線、色彩。不要加入文字、對白框或邊框。輸出 16:9 橫式。"""
+
+
+class AstraError(Exception):
+    pass
+
+
+def _env():
+    # 移除 API key，確保用的是 ChatGPT 方案額度，不會產生 API 費用
+    return {k: v for k, v in os.environ.items() if k not in ("OPENAI_API_KEY", "CODEX_API_KEY")}
+
+
+def codex_bin():
+    exe = shutil.which("codex")
+    if not exe:
+        raise AstraError("找不到 Codex CLI。請先執行: npm install -g @openai/codex")
+    return exe
+
+
+def require_login():
+    r = subprocess.run([codex_bin(), "login", "status"], capture_output=True, text=True, encoding="utf-8", env=_env())
+    text = (r.stdout + r.stderr).strip()
+    if r.returncode or "using chatgpt" not in text.lower():
+        raise AstraError(f"Codex 尚未以 ChatGPT 帳號登入（{text or '無回應'}）。請先執行: codex login")
+    return text
+
+
+def ask(prompt, images, model):
+    """執行一次 codex exec，回傳 (文字回覆, 新產生的圖片清單)。"""
+    missing = [str(p) for p in images if not Path(p).exists()]
+    if missing:
+        raise AstraError("缺少圖片，請先執行 python -m src.cli 渲染: " + ", ".join(missing))
+    gen = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "generated_images"
+    start = time.time() - 1
+    with tempfile.TemporaryDirectory() as tmp:
+        last = Path(tmp) / "last.md"
+        cmd = [codex_bin(), "exec", "--json", "--skip-git-repo-check", "-s", "read-only",
+               "-m", model, "-C", tmp, "-o", str(last)]
+        for p in images:
+            cmd += ["-i", str(Path(p).resolve())]
+        # 提示詞走 stdin：避免 Windows 命令列的編碼與換行問題
+        try:
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", env=_env(), timeout=1200)
+        except subprocess.TimeoutExpired:
+            raise AstraError("Codex 超過 20 分鐘沒有完成") from None
+        if r.returncode:
+            raise AstraError(f"Codex 執行失敗（代碼 {r.returncode}）\n{(r.stdout + r.stderr)[-1500:]}")
+        reply = last.read_text(encoding="utf-8") if last.exists() else ""
+    thread = ""
+    for line in r.stdout.splitlines():
+        try:
+            thread = json.loads(line).get("thread_id") or thread
+        except (ValueError, AttributeError):
+            continue
+    new = [p for p in gen.rglob("*") if p.suffix.lower() in (".png", ".webp", ".jpg", ".jpeg") and p.stat().st_mtime >= start]
+    # 同時有其他 Codex 工作在生圖時，只取屬於這次對話的檔案
+    mine = [p for p in new if thread and thread in str(p.relative_to(gen))]
+    return reply, sorted(mine or new, key=lambda p: p.stat().st_mtime)
+
+
+def _save(images, reply, dest):
+    if not images:
+        raise AstraError(f"Astra 沒有產生圖片，回覆如下:\n{reply}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():       # 保留舊版，不直接覆蓋
+        n = 1
+        while (old := dest.with_name(f"{dest.stem}_v{n}.png")).exists():
+            n += 1
+        dest.rename(old)
+    with Image.open(images[-1]) as im:
+        im.convert("RGB").save(dest)
+    print("已儲存:", dest)
+
+
+def _cast(spec):
+    chars = spec["catalog"]["characters"]
+    return "\n".join(f"- {o['id']}：灰模顏色 {chars[o['asset']]['color']}，身高 {chars[o['asset']]['height']}m"
+                     for o in spec["scene"]["objects"] if o["asset"] in chars)
+
+
+def _shot_text(s):
+    return f"{s['id']}｜{s['type']}｜{s['lens']}mm｜{s.get('seconds', '-')}秒｜{s.get('action', '')}｜{s.get('dialogue', '')}"
+
+
+def review(spec, out, model):
+    shots = spec["shots"]
+    prompt = f"""你是動畫分鏡顧問。附圖第 1 張是俯視圖（含機位），其後依序是各鏡頭的灰模圖。
+場景：{spec['scene']['title']}
+角色：
+{_cast(spec)}
+鏡頭：
+{chr(10).join(map(_shot_text, shots))}
+
+請用繁體中文審查：1) 景別與節奏 2) 視線與 180 度軸線 3) 前中後景與構圖重心 4) 情緒是否讀得出來。
+每項建議寫明鏡頭編號與具體改法（景別、焦段、角度、站位方位與公尺數），依重要性排序。
+灰模的造型粗糙是刻意的，不需評論。不要產生圖片，也不要執行指令。"""
+    reply, _ = ask(prompt, [out / "topview.png", *(out / f"{s['id']}_clay.png" for s in shots)], model)
+    if not reply.strip():
+        raise AstraError("Astra 沒有回覆內容")
+    (out / "astra_review.md").write_text(reply, encoding="utf-8")
+    print("已儲存:", out / "astra_review.md")
+
+
+def style(spec, out, model):
+    first = spec["shots"][0]["id"]
+    prompt = f"""你是動畫主視覺設計。使用 $imagegen 內建生圖工具，產生 1 張主視覺定稿。
+以附圖灰模的構圖為基準，設計畫風、色彩、光線與角色造型，之後所有鏡頭都會以此為準。
+場景：{spec['scene']['title']}。{spec['shots'][0].get('action', '')}
+角色：
+{_cast(spec)}
+{KEEP}"""
+    reply, images = ask(prompt, [out / f"{first}_clay.png"], model)
+    _save(images, reply, STYLE)
+
+
+def paint(spec, out, model, shots):
+    for s in spec["shots"]:
+        if shots and s["id"] not in shots:
+            continue
+        i = s["id"]
+        prompt = f"""你是動畫主視覺設計。使用 $imagegen 內建生圖工具，把灰模畫成 1 張分鏡完稿。
+圖 1：灰模，構圖的唯一基準（編輯對象）。
+圖 2：深度圖，越白越近，只用來判斷前後關係。
+圖 3：主視覺定稿，只參考畫風、色彩與角色造型，不要沿用它的構圖。
+鏡頭：{_shot_text(s)}
+角色：
+{_cast(spec)}
+{KEEP}
+若你認為構圖該調整，請用文字說明，不要直接改圖。"""
+        reply, images = ask(prompt, [out / f"{i}_clay.png", out / f"{i}_depth.png", STYLE], model)
+        final = out / f"{i}_final.png"
+        _save(images, reply, final)
+        compare(out / f"{i}_clay.png", final, out / f"{i}_compare.png")
+        if reply.strip():
+            (out / f"{i}_note.md").write_text(reply, encoding="utf-8")
+
+
+def compare(clay, final, dest):
+    """把灰模輪廓以紅線疊在完稿上，用來看構圖有沒有跑掉。"""
+    with Image.open(clay) as c, Image.open(final) as f:
+        size, base = c.size, c.convert("RGB").filter(ImageFilter.GaussianBlur(1.5))
+        if abs(f.width / f.height - size[0] / size[1]) > 0.03:
+            print(f"注意: {final.name} 比例為 {f.width}x{f.height}，與灰模不同，疊圖會有拉伸")
+        art = f.convert("RGB").resize(size)
+    r, g, b = base.filter(ImageFilter.FIND_EDGES).split()
+    edge = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v > 14 else 0)
+    edge.paste(0, (0, 0, size[0], 2))
+    edge = edge.filter(ImageFilter.MaxFilter(3))
+    art.paste((255, 30, 30), mask=edge)
+    art.save(dest)
+    print("疊圖比對:", dest)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=["status", "review", "style", "paint", "all"])
+    ap.add_argument("scene", nargs="?", default="scenes/sc010")
+    ap.add_argument("--shots", nargs="+")
+    ap.add_argument("--model", default=MODEL)
+    a = ap.parse_args()
+    try:
+        spec = load(a.scene)
+        unknown = set(a.shots or []) - {s["id"] for s in spec["shots"]}
+        if unknown:
+            raise AstraError(f"找不到鏡頭: {sorted(unknown)}")
+        print(require_login())
+        out = ROOT / "output" / spec["scene"]["id"]
+        if a.step in ("review", "all"):
+            review(spec, out, a.model)
+        if a.step == "style" or (a.step in ("paint", "all") and not STYLE.exists()):
+            style(spec, out, a.model)       # 已有定稿就沿用，避免每次畫風都變
+        if a.step in ("paint", "all"):
+            paint(spec, out, a.model, a.shots)
+            print("分鏡表:", sheet.write(spec, out))
+    except (AstraError, SpecError) as e:
+        sys.exit(f"[錯誤] {e}")
+
+
+if __name__ == "__main__":
+    main()

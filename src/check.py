@@ -108,10 +108,41 @@ def shot_checks(shot, cam, ents):
     return err
 
 
+def axis_side(shot, cam, ents, objs):
+    """回傳 (兩位角色, 攝影機在軸線哪一側)；沒有軸線或幾乎在線上則為 None。"""
+    if shot["type"] == "ots":
+        pair = [shot["over"], shot["subject"]]
+    elif shot["type"] == "wide":
+        pair = shot["subjects"][:2]
+    else:
+        pair = [shot["subject"], objs[shot["subject"]].get("facing")]
+    if len(set(pair)) < 2 or any(p not in ents or ents[p].kind != "character" for p in pair):
+        return None
+    a, b = sorted(pair)
+    line, to = (ents[b].head - ents[a].head)[:2], (cam.pos - ents[a].head)[:2]
+    s = (line[0] * to[1] - line[1] * to[0]) / np.linalg.norm(line)     # 攝影機與軸線的距離（帶正負號）
+    return None if abs(s) < 0.1 else ((a, b), s > 0)
+
+
+def axis_checks(shots, cams, ents, objs):
+    err, side = [], {}
+    for shot, cam in zip(shots, cams):
+        r = axis_side(shot, cam, ents, objs)
+        if r is None:
+            continue
+        pair, s = r
+        if side.get(pair, s) != s and not shot.get("cross_axis"):
+            err.append(f"{shot['id']}: 越過 {pair[0]} 與 {pair[1]} 的 180 度軸線（刻意越軸請加 cross_axis: true）")
+        else:
+            side[pair] = s
+    return err
+
+
 def run_all(spec, ents, cams):
     objs = {o["id"]: o for o in spec["scene"]["objects"]}
     set_ = spec["catalog"]["sets"][spec["scene"]["set"]]
     err = supports(ents, objs, spec["catalog"], set_) + collisions(ents, objs)
+    err += axis_checks(spec["shots"], cams, ents, objs)
     for shot, cam in zip(spec["shots"], cams):
         err += shot_checks(shot, cam, ents)
     return err

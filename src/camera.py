@@ -57,6 +57,9 @@ def make_camera(shot, ents):
         left = np.cross(UP, fwd)
         side = left if shot["shoulder"] == "left" else -left
         pos = over.head - fwd * 1.05 + side * 0.42 + UP * 0.04
+        # 沿兩人頭部連線的斜率升降機位，一站一坐時前景的頭才不會出鏡
+        gap = np.linalg.norm((over.head - subj.head)[:2])
+        pos[2] = max(0.3, pos[2] + (over.head[2] - subj.head[2]) / gap * 1.05)
         # 主體放在三分線附近，另一側留給前景肩膀
         target = subj.head - side * 0.12 - UP * 0.10
         return Camera(shot["id"], pos, target, lens)

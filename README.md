@@ -20,6 +20,21 @@ python -m src.cli scenes/sc010                  # 全部渲染 + 分鏡表
 python -m src.cli scenes/sc010 --shots sh020    # 只重渲染一鏡
 python -m pytest -q
 ```
+
+### GPT Astra（用 ChatGPT 帳號，不需要 API key）
+首次設定，需要 Node.js：
+```bash
+npm install -g @openai/codex
+codex login
+```
+```bash
+python -m src.astra review scenes/sc010               # 顧問審稿 → astra_review.md
+python -m src.astra style scenes/sc010                # 主視覺定稿 → assets/style/keyvisual.png
+python -m src.astra paint scenes/sc010 --shots sh020  # 上畫風 → sh020_final.png、sh020_compare.png
+python -m src.astra all scenes/sc010                  # 以上全部
+```
+`*_compare.png` 用紅線疊上灰模輪廓，用來確認構圖沒有跑掉。會使用 ChatGPT 方案的額度。
+
 輸出在 `output/<場景 id>/`，其中 `scene.blend` 可用 Blender 5.2 以上開啟。
 
 ## 設計決策
@@ -30,4 +45,4 @@ python -m pytest -q
 
 ## 目前限制
 - 資產只支援基本形狀，尚未支援匯入 `.glb`。
-- 遮擋檢查只看臉部中心；180 度軸線需看俯視圖人工確認。
+- 遮擋檢查只看臉部中心。

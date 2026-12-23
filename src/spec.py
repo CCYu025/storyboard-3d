@@ -17,7 +17,7 @@ SHOT_KEYS = {
     "ots": ({"over", "subject", "shoulder"}, set()),
     "single": ({"subject", "size"}, {"angle"}),
 }
-SHOT_COMMON = {"id", "type", "lens", "seconds", "action", "dialogue"}
+SHOT_COMMON = {"id", "type", "lens", "seconds", "action", "dialogue", "cross_axis"}
 SIZES = {"ECU": 0.26, "CU": 0.48, "MCU": 0.70, "MS": 1.05, "FS": 2.1}  # 畫面高度涵蓋公尺數
 
 
@@ -138,6 +138,8 @@ def validate(spec):
         for k in ("lens", "height", "fill", "angle", "seconds"):
             if k in s and (not is_num(s[k]) or (k in ("lens", "fill") and s[k] <= 0)):
                 err.append(f"{w}: {k} 數值不正確")
+        if not isinstance(s.get("cross_axis", False), bool):
+            err.append(f"{w}: cross_axis 必須是 true 或 false")
         subs = s.get("subjects", []) if s["type"] == "wide" else [s.get(k) for k in ("subject", "over") if k in s]
         if s["type"] == "wide" and (not isinstance(subs, list) or not subs):
             err.append(f"{w}: subjects 必須是非空清單")

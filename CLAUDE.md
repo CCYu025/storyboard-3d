@@ -3,7 +3,7 @@
 ## 流程
 1. 改 `scenes/<id>/scene.yaml`、`shots.yaml`，不要手改 `output/`。
 2. 跑 `python -m src.cli scenes/<id> --check`，依錯誤訊息修到通過。
-3. 看 `topview.png` 確認站位與機位，所有機位應在軸線同一側。
+3. 看 `topview.png` 確認站位與機位。
 4. 渲染後逐張看灰模圖，確認構圖符合該鏡的 action。
 
 ## 座標
@@ -28,5 +28,7 @@
 | ots | over、subject、shoulder（over 角色自己的左／右肩） |
 | single | subject、size（ECU/CU/MCU/MS/FS）、angle（正值 = 角色左側） |
 
+所有鏡頭要在兩人軸線同一側，程式會檢查；刻意越軸時加 `cross_axis: true`，之後以新的一側為準。
+
 ## 分工
-顧問與主視覺設計由 GPT Astra 負責（`docs/astra_brief.md`）。Astra 的位置或鏡頭建議要改回 YAML 重新渲染，不以生成圖為準。
+顧問與主視覺設計由 GPT Astra 負責，由 `python -m src.astra` 呼叫（需在已執行 `codex login` 的電腦上）。沒有 Codex 時改用 `docs/astra_brief.md` 手動貼到 ChatGPT。Astra 的位置或鏡頭建議要改回 YAML 重新渲染，不以生成圖為準。
