@@ -7,7 +7,7 @@
   fill: 0.60             # 主體佔畫面比例
   lens: 32
   seconds: 3.5
-  action: 午後的咖啡廳，兩人隔著小桌對坐。Ann 伸手碰杯子。
+  action: 冬日午後的咖啡廳，兩人隔著小桌對坐。Ann 伸手碰杯子。
   dialogue: ""
 - id: sh020
   type: ots

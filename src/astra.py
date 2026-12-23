@@ -1,11 +1,12 @@
 """透過 Codex CLI 呼叫 GPT Astra（顧問、主視覺、上畫風），使用 ChatGPT 帳號登入。
 
-用法: python -m src.astra {status,review,style,paint,all} scenes/sc010 [--shots sh020]
+用法: python -m src.astra {status,review,explore,pick,style,paint,all} scenes/sc010 [--shots sh020] [--look cel]
 Codex 以唯讀沙箱執行；產出由本程式從 $CODEX_HOME/generated_images 複製，不讓模型碰專案檔案。
 """
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -16,10 +17,12 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter
 
 from . import sheet
-from .spec import ROOT, SpecError, load
+from .spec import ROOT, SpecError, _yaml, load
 
 MODEL = "gpt-6.3-astra"
 STYLE = ROOT / "assets/style/keyvisual.png"
+DESIGNS = ROOT / "assets/characters/designs.yaml"
+LOOKS = ROOT / "assets/style/looks.yaml"
 KEEP = """不可更動：鏡頭角度、人物位置與大小、視線方向、姿勢、家具與道具的位置和數量。
 可以改變：造型細節、服裝、材質、光線、色彩。不要加入文字、對白框或邊框。輸出 16:9 橫式。
 生圖後不需要複製或另存檔案，程式會自動取用。"""
@@ -98,7 +101,8 @@ def _save(images, reply, dest):
 
 def _cast(spec):
     chars = spec["catalog"]["characters"]
-    return "\n".join(f"- {o['id']}：灰模顏色 {chars[o['asset']]['color']}，身高 {chars[o['asset']]['height']}m"
+    look = _yaml(DESIGNS)
+    return "\n".join(f"- {o['id']}：灰模顏色 {chars[o['asset']]['color']}，身高 {chars[o['asset']]['height']}m。{look.get(o['id'], '')}"
                      for o in spec["scene"]["objects"] if o["asset"] in chars)
 
 
@@ -137,6 +141,47 @@ def style(spec, out, model):
     _save(images, reply, STYLE)
 
 
+def explore(spec, out, model, shot, only=None):
+    """同一鏡頭、不同畫風各畫一張，方便並排比較。"""
+    looks = _yaml(LOOKS)["looks"]
+    for key in only or looks:
+        prompt = f"""你是動畫主視覺設計。使用 $imagegen 內建生圖工具，把附圖灰模畫成 1 張畫風提案。
+畫風：{looks[key]['prompt']}
+鏡頭：{_shot_text(shot)}
+角色：
+{_cast(spec)}
+光線：冬季午後的淡暖陽光只從北側窗戶照入。{_light(spec, shot)}
+{KEEP}"""
+        reply, images = ask(prompt, [out / f"{shot['id']}_clay.png", out / f"{shot['id']}_depth.png"], model)
+        _save(images, reply, LOOKS.parent / "candidates" / f"{key}.png")
+
+
+def _light(spec, shot):
+    """把世界方位的北側窗光換算成這個機位看到的方向。"""
+    from .camera import make_camera
+    from .solve import solve
+    right, _, fwd = make_camera(shot, solve(spec)).axes
+    side = "畫面右側" if right[1] > 0.35 else "畫面左側" if right[1] < -0.35 else ""
+    depth = "後方（逆光）" if fwd[1] > 0.35 else "攝影機後方（順光）" if fwd[1] < -0.35 else ""
+    return f"在這個鏡頭裡，光來自{side}{depth}，窗戶所在的牆面本身不會有窗格光影。"
+
+
+def pick(look):
+    """定案：候選圖成為主視覺，並記錄畫風文字供後續上色使用。"""
+    src = LOOKS.parent / "candidates" / f"{look}.png"
+    if look not in _yaml(LOOKS)["looks"] or not src.exists():
+        raise AstraError(f"沒有這個候選畫風: {look}")
+    shutil.copy(src, STYLE)
+    text = LOOKS.read_text(encoding="utf-8")
+    LOOKS.write_text(re.sub(r"(?m)^selected:.*$", f"selected: {look}", text), encoding="utf-8")
+    print("已定案:", look)
+
+
+def _look():
+    d = _yaml(LOOKS)
+    return f"畫風：{d['looks'][d['selected']]['prompt']}\n" if d["selected"] else ""
+
+
 def paint(spec, out, model, shots):
     for s in spec["shots"]:
         if shots and s["id"] not in shots:
@@ -146,9 +191,10 @@ def paint(spec, out, model, shots):
 圖 1：灰模，構圖的唯一基準（編輯對象）。
 圖 2：深度圖，越白越近，只用來判斷前後關係。
 圖 3：主視覺定稿，只參考畫風、色彩與角色造型，不要沿用它的構圖。
-鏡頭：{_shot_text(s)}
+{_look()}鏡頭：{_shot_text(s)}
 角色：
 {_cast(spec)}
+光線：冬季午後的淡暖陽光只從北側窗戶照入。{_light(spec, s)}
 {KEEP}
 若你認為構圖該調整，請用文字說明，不要直接改圖。"""
         reply, images = ask(prompt, [out / f"{i}_clay.png", out / f"{i}_depth.png", STYLE], model)
@@ -177,9 +223,10 @@ def compare(clay, final, dest):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["status", "review", "style", "paint", "all"])
+    ap.add_argument("step", choices=["status", "review", "explore", "pick", "style", "paint", "all"])
     ap.add_argument("scene", nargs="?", default="scenes/sc010")
     ap.add_argument("--shots", nargs="+")
+    ap.add_argument("--look", nargs="+", help="explore: 只畫指定畫風；pick: 定案的畫風")
     ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
     try:
@@ -187,10 +234,20 @@ def main():
         unknown = set(a.shots or []) - {s["id"] for s in spec["shots"]}
         if unknown:
             raise AstraError(f"找不到鏡頭: {sorted(unknown)}")
+        bad = set(a.look or []) - set(_yaml(LOOKS)["looks"])
+        if bad:
+            raise AstraError(f"找不到畫風: {sorted(bad)}")
+        if a.step == "pick":
+            if len(a.look or []) != 1:
+                raise AstraError("pick 需要剛好一個 --look")
+            return pick(a.look[0])
         print(require_login())
         out = ROOT / "output" / spec["scene"]["id"]
         if a.step in ("review", "all"):
             review(spec, out, a.model)
+        if a.step == "explore":
+            shot = next(s for s in spec["shots"] if not a.shots or s["id"] == a.shots[0])
+            explore(spec, out, a.model, shot, a.look)
         if a.step == "style" or (a.step in ("paint", "all") and not STYLE.exists()):
             style(spec, out, a.model)       # 已有定稿就沿用，避免每次畫風都變
         if a.step in ("paint", "all"):

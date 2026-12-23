@@ -31,6 +31,8 @@ codex login                  # 雲端或沒有瀏覽器的環境改用 codex log
 
 ```bash
 python -m src.astra review scenes/sc010               # 顧問審稿 → astra_review.md
+python -m src.astra explore scenes/sc010 --shots sh020 --look cel_warm   # 畫風提案（looks.yaml）
+python -m src.astra pick --look cel_warm              # 畫風定案
 python -m src.astra style scenes/sc010                # 主視覺定稿 → assets/style/keyvisual.png
 python -m src.astra paint scenes/sc010 --shots sh020  # 上畫風 → sh020_final.png、sh020_compare.png
 python -m src.astra all scenes/sc010                  # 以上全部
