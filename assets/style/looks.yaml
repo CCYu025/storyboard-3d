@@ -1,5 +1,5 @@
 # 畫風候選。python -m src.astra explore 產生比較圖，pick --look <名稱> 定案。
-selected: null
+selected: cel
 looks:
   cel:
     name: 日系賽璐璐
