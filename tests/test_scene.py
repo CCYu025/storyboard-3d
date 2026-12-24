@@ -185,3 +185,17 @@ def test_unknown_state_is_reported():
     full = sp.load(sp.ROOT / "scenes/mv010")
     full["shots"][0]["state"] = "nope"
     assert any("找不到狀態 nope" in e for e in sp.validate(full))
+
+
+def test_score_matches_the_cut():
+    import runpy
+    score = runpy.run_path(str(sp.ROOT / "scenes/mv010/score.py"))
+    full, t, start = sp.load(sp.ROOT / "scenes/mv010"), 0, {}
+    for s in full["shots"]:
+        start[s["title"]], t = t, t + s["counts"]
+    assert t == score["BEATS"] and full["scene"]["bpm"] == score["BPM"]
+    notes = [(k, n[0]) for k, v in score["compose"]().items() for n in v]
+    quiet, memory = start["擋路的貓"], start["去年的雪"]
+    assert not [n for n in notes if quiet <= n[1] < memory]                      # 貓擋路時全部靜音
+    assert min(b for k, b in notes if k == "music_box") == memory                # 音樂盒從回憶才出現
+    assert min(b for k, b in notes if k == "bell") == start["回來"]
