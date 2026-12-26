@@ -83,7 +83,7 @@ def _depth_material(near, far):
     return mat
 
 
-def render(ents, cams, out_dir, samples=16, depth=True, name="scene"):
+def render(ents, cams, out_dir, samples=16, depth=True, name="scene", only=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -104,7 +104,7 @@ def render(ents, cams, out_dir, samples=16, depth=True, name="scene"):
     layer = bpy.context.view_layer
     pts = np.vstack([p.corners() for e in ents.values() if e.kind != "set" for p in e.parts])
 
-    for cam in cams:
+    for cam in cams:                                          # 每台攝影機都建立；only 只限制要渲染哪些
         data = bpy.data.cameras.new(cam.id)
         data.lens, data.sensor_width, data.clip_start = cam.lens, 36, 0.05
         ob = bpy.data.objects.new(cam.id, data)
@@ -113,6 +113,8 @@ def render(ents, cams, out_dir, samples=16, depth=True, name="scene"):
         M = np.eye(4)
         M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = r, u, -f, cam.pos
         ob.matrix_world = Matrix(M.tolist())
+        if only and cam.id not in only:
+            continue
         sc.camera = ob
 
         layer.material_override = None

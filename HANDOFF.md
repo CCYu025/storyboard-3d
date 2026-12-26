@@ -5,7 +5,8 @@
 ## 從這裡開始
 1. 讀 [`handoff/mv010/script.md`](handoff/mv010/script.md)：完整腳本，每鏡附分鏡圖、秒數、動作、運鏡、情緒、音樂、轉場。
 2. 程式要用的資料在 [`handoff/mv010/shotlist.json`](handoff/mv010/shotlist.json)；用 Excel 看就開 `shotlist.csv`。
-3. 逐鏡製作：以 `keyframe` 為起始畫面，依 `action` 與 `camera_move` 生成動態，長度剪到 `seconds`。
+3. 先看 [`handoff/mv010/motion/previs.mp4`](handoff/mv010/motion/previs.mp4)：60 秒 3D 預演，每一鏡的攝影機實際怎麼動、走多快。
+4. 逐鏡製作：完稿當第一格，貼上 [`motion/prompts.md`](handoff/mv010/motion/prompts.md) 的提示詞，運鏡對照該鏡的標示圖與預演短片，長度剪到 `seconds`。
 
 ## 故事
 聖誕前夕的雪夜，一隻街貓在窗外看著一對說不出話的戀人。Ben 起身離開，貓擋住他的路；他想起去年在高雄聖誕樹下，兩人一起接住人造雪的那一刻，於是抱著貓回到店裡。
@@ -20,10 +21,28 @@
 | `animatic.mp4` | 60 秒動態分鏡，含試聽配樂，關鍵格依節拍切換 |
 | `music/guide.mp3` | 合成器試聽配樂，示範旋律與起伏，不是成品 |
 | `music/score.mid` | 同一份音符的 MIDI，5 軌，可放進 DAW 換音色 |
+| `motion/previs.mp4` | 60 秒 3D 運鏡預演，含鏡號、運鏡數值與音樂 |
+| `motion/boards/<id>.jpg` | 運鏡標示圖：綠框開始、紅框結束、黃箭頭走位、藍圈焦點 |
+| `motion/clips/<id>.mp4` | 單鏡預演（乾淨無字），可當運鏡參考影片輸入 |
+| `motion/end/<id>.jpg` | 結束畫面灰模，核對最後一格的構圖 |
+| `motion/prompts.md` | 21 段英文影片提示詞 |
+| `motion/camera_path.json` | 每秒 24 格的機位、目標與對焦距離 |
 | `topview/` | 各站位狀態的俯視圖與機位 |
 | `blend/` | Blender 場景，依站位狀態分檔 |
 
 `shotlist.json` 的 `camera` 是機位、目標與焦段，`visible` 是畫面中角色的世界座標，`reference_images` 是該鏡要附上的設定圖。
+
+## 運鏡怎麼做
+- **第一格就是完稿。** 運鏡從完稿出發，走到紅框結束。
+- **一鏡只做一種運鏡。** 標示「固定」的鏡頭請鎖死攝影機，不要自動加推拉。全片約三分之一固定，是刻意留給表情與靜音段。
+- **方向一律指畫面左右。** 人物的左右手才用角色自己的左右。
+- **時間：** 每鏡只有 1.7–4.2 秒。模型若只能生成 5 秒以上，運鏡和動作仍要在 `seconds` 之內完成，再剪掉後段，不要把整段加速。
+- **依工具選擇輸入：**
+  1. 支援參考影片或運鏡控制：完稿＋`motion/clips/<id>.mp4`，最準。灰模只取運鏡，不取外觀。
+  2. 支援首尾格：完稿當首格；尾格需先依 `motion/end/<id>.jpg` 畫成完稿風格，**不要直接拿灰模當尾格**。
+  3. 只有圖生影片：完稿＋提示詞，再拿標示圖核對結果。
+- **紅框超出綠框的鏡頭**（mv040、mv050、mv090、mv120、mv150、mv160、mv210）會露出原圖沒有的區域，請依灰模與場景設定圖補畫，生成後優先檢查。
+- **每鏡驗收：** 起訖構圖對得上標示圖、人數與左右位置沒變、服裝沒變、固定鏡頭沒有漂移。
 
 ## 設定圖
 | 類別 | 路徑（`assets/`） |
@@ -72,12 +91,13 @@
 | mv030 窗外的觀眾 | mv210 雪停 | 同在窗外；貓由外到內 |
 | mv060 她在等 | mv070 他避開 | 對稱的正反打 |
 | mv180 他心軟了 | mv210 雪停 | Ben 在戶外穿大衣；結尾已在店內脫下，只穿毛衣 |
+| mv050 兩杯咖啡 | mv120 沒動過的杯子 | 同樣向右橫移，第二次椅子已空 |
 | mv090 起身 | mv190 燭火一晃 | 同方向；Ben 的座位空了 |
 | mv110 門前 | mv200 回來 | 同一機位；Ben 由背對變成面向 |
 
 ## 尚未完成
 - 配樂目前是合成器試聽版。正式版需換成真實樂器或高品質音源，並保留靜音與剪接點。
-- 分鏡是靜態關鍵格，沒有動態、雪、燭火或呼吸白氣的特效。
+- 3D 預演只有攝影機、焦點與走位。表情、手勢、雪、燭火與白氣沒有動，請照 `performance` 與提示詞製作。
 - 高雄廣場除樹高外，尺寸是看照片目測，不是測量值。
 - 本片參考實際的公共聖誕燈飾造型。公開或商用前，請向主辦單位確認使用方式。
 
@@ -88,6 +108,9 @@
 python -m src.cli scenes/mv010 --check               # 只檢查空間，不需要 Blender
 python -m src.cli scenes/mv010 --shots mv010         # 重新渲染灰模與深度
 python -m src.astra paint scenes/mv010 --shots mv010 # 重新上色，需要 Codex CLI 與 ChatGPT 帳號
+python -m src.motion scenes/mv010 boards             # 運鏡標示圖；運鏡寫在 motion.yaml
+python -m src.motion scenes/mv010 previs             # 3D 預演，需要 Blender，全片約 30 分鐘
+python -m src.motion scenes/mv010 join               # 接成 60 秒並配樂
 python -m src.export scenes/mv010                    # 重建 handoff/mv010
 ```
 `output/` 不在 repo 裡。新環境要先完整渲染並上色 21 鏡，才能執行最後一步。

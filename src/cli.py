@@ -44,8 +44,8 @@ def main():
         return
     from . import render, sheet      # 延後匯入：--check 不需要安裝 bpy
     for name, _, ents, cams in groups:
-        if todo := [c for c in cams if not a.shots or c.id in a.shots]:
-            render.render(ents, todo, out, a.samples, name=name or "scene")
+        if not a.shots or any(c.id in a.shots for c in cams):
+            render.render(ents, cams, out, a.samples, name=name or "scene", only=a.shots)
     if any(not (out / f"{s['id']}_clay.png").exists() for s in spec["shots"]):
         print("部分鏡頭尚未渲染，略過分鏡表")
         return

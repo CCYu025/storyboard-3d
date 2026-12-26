@@ -78,6 +78,11 @@ def load(scene_dir):
     for s in spec["shots"] if isinstance(spec["shots"], list) else []:
         if isinstance(s, dict) and is_num(s.get("counts")) and is_num(scene.get("bpm")):
             s["seconds"] = s["counts"] * 60 / scene["bpm"]
+    motion = scene_dir / "motion.yaml"                      # 運鏡只寫在 motion.yaml，這裡帶出名稱給分鏡表與上色使用
+    if motion.exists():
+        moves = _yaml(motion)
+        for s in spec["shots"]:
+            s.setdefault("move", moves.get(s["id"], {}).get("move", ""))
     errors = validate(spec)
     if errors:
         raise SpecError("\n".join(errors))

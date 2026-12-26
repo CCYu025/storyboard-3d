@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from . import astra
+from . import astra, motion
 from .camera import ASPECT, SENSOR, make_camera
 from .sheet import label, timed
 from .solve import solve
@@ -51,6 +51,31 @@ def shot_data(full):
             "visible": {c: {"position": _r(ents[c].pos), "yaw_deg": round(float(np.degrees(ents[c].yaw)), 1)} for c in seen},
             "keyframe": f"boards/{i}.jpg", "clay": f"clay/{i}.jpg", "depth": f"depth/{i}.png", "reference_images": pics})
     return rows
+
+
+def add_motion(scene_dir, rows, src, out):
+    """補上運鏡：起訖機位、逐格路徑、分段演出、提示詞、標示圖與 3D 預演。"""
+    path, md = {"fps": 24, "units": "meters, Z up; lens in mm on 36mm sensor", "shots": {}}, ["# 逐鏡影片提示詞", "",
+          "輸入圖用 `boards/<鏡號>.jpg` 當第一格。提示詞整段貼上即可。", ""]
+    for d in ("boards", "end", "clips"):
+        shutil.copytree(src / "motion" / d, out / "motion" / d)
+    shutil.copy(src / "motion/previs.mp4", out / "motion")
+    for r, sh in zip(rows, motion.shots(scene_dir)):
+        sec, i, end = r["seconds"] / sh.beats, r["id"], sh.at(sh.beats)[0]
+        r["camera_move"] = motion.describe(sh)
+        r["camera_end"] = {"position": _r(end.pos), "target": _r(end.target), "lens_mm": end.lens}
+        r["move_seconds"] = [round(b * sec, 2) for b in sh.m["when"]] if "when" in sh.m else None
+        r["performance"] = [{"from": round(a * sec, 2), "to": round(b * sec, 2), "action": x} for a, b, x in sh.m["beats"]]
+        r["video_prompt"] = motion.prompt(sh)
+        r["motion"] = {"diagram": f"motion/boards/{i}.jpg", "end_clay": f"motion/end/{i}.jpg", "previs": f"motion/clips/{i}.mp4"}
+        n, frames = round(r["seconds"] * 24), []
+        for k in range(n):
+            c, _, focus = sh.at(k / (n - 1) * sh.beats)
+            frames.append({"position": _r(c.pos), "target": _r(c.target), **({"focus_m": round(focus, 3)} if focus else {})})
+        path["shots"][i] = {"lens_mm": sh.cam.lens, "frames": frames}
+        md += [f"## {i} {r['title']}（{r['seconds']:.1f} 秒）", "", "```text", r["video_prompt"], "```", ""]
+    (out / "motion/camera_path.json").write_text(json.dumps(path, separators=(",", ":")), encoding="utf-8")
+    (out / "motion/prompts.md").write_text("\n".join(md), encoding="utf-8")
 
 
 def animatic(rows, out):
@@ -91,20 +116,25 @@ def write(scene_dir):
         shutil.copy(src / f"{n}.blend", out / "blend")
     if (Path(scene_dir) / "music").is_dir():
         shutil.copytree(Path(scene_dir) / "music", out / "music")
+    if (ROOT / scene_dir / "motion.yaml").exists():
+        add_motion(scene_dir, rows, src, out)
     animatic(rows, out)
     data = {"id": sid, "title": scene["title"], "bpm": scene.get("bpm"), "total_seconds": rows[-1]["end"],
             "units": "meters, Z up, north=+Y, east=+X", "shots": rows}
     (out / "shotlist.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    keys = ["id", "title", "start", "end", "seconds", "beats", "framing", "action", "camera_move", "emotion", "music", "transition", "location", "keyframe"]
+    keys = ["id", "title", "start", "end", "seconds", "beats", "framing", "action", "camera_move", "emotion", "music", "transition", "location", "keyframe", "video_prompt"]
     with open(out / "shotlist.csv", "w", newline="", encoding="utf-8-sig") as f:      # utf-8-sig：Excel 開啟不亂碼
         w = csv.DictWriter(f, keys, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    md = [f"# {scene['title']}｜分鏡腳本", "", f"{rows[-1]['end']:.1f} 秒｜{len(rows)} 鏡｜{scene.get('bpm')} BPM｜只有音樂，沒有對白", ""]
+    md = [f"# {scene['title']}｜分鏡腳本", "", f"{rows[-1]['end']:.1f} 秒｜{len(rows)} 鏡｜{scene.get('bpm')} BPM｜只有音樂，沒有對白", "",
+          "圖上標示：綠框 = 開始畫面，紅框 = 結束畫面，黃箭頭 = 人物走位，藍圈 1→2 = 焦點轉移。沒有紅框代表攝影機不動。", ""]
     for r in rows:
-        md += [f"## {r['id']} {r['title']}", "", f"![{r['id']}]({r['keyframe']})", "",
+        acts = [f"  - {x['from']:.1f}–{x['to']:.1f} 秒：{x['action']}" for x in r.get("performance", [])]
+        extra = [f"- **結束畫面**：[灰模]({r['motion']['end_clay']})｜**3D 預演**：[影片]({r['motion']['previs']})"] if "motion" in r else []
+        md += [f"## {r['id']} {r['title']}", "", f"![{r['id']}]({r.get('motion', {}).get('diagram', r['keyframe'])})", "",
                f"**{r['start']:.1f}–{r['end']:.1f} 秒**（{r['seconds']:.1f} 秒，{r['beats']} 拍）｜{r['framing']}｜{r['camera']['lens_mm']}mm", "",
-               f"- **動作**：{r['action']}", f"- **運鏡**：{r['camera_move']}", f"- **情緒**：{r['emotion']}",
+               f"- **畫面**：{r['action']}", f"- **運鏡**：{r['camera_move']}", *extra, *(["- **演出**：", *acts] if acts else []), f"- **情緒**：{r['emotion']}",
                f"- **音樂**：{r['music']}", f"- **轉場**：{r['transition']}", ""]
     (out / "script.md").write_text("\n".join(md), encoding="utf-8")
     return out

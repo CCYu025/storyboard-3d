@@ -35,7 +35,10 @@
 | insert | subjects（可用道具）、from、height、fill |
 | view | at、look（[x, y, z]）、subjects（選填，用來檢查是否入鏡） |
 
-選填：title、framing（景別名稱）、move（運鏡）、emotion、music、cut（轉場）、counts（拍數，搭配場景的 bpm 自動算秒數）、
+運鏡寫在同資料夾的 `motion.yaml`（欄位說明在檔案開頭），改完跑 `python -m src.motion scenes/<id> check`：
+會檢查攝影機路徑有沒有撞到東西、走位有沒有穿模、結束畫面是否仍看得到主體。
+
+選填：title、framing（景別名稱）、move（沒有 motion.yaml 時的運鏡文字）、emotion、music、cut（轉場）、counts（拍數，搭配場景的 bpm 自動算秒數）、
 ref（`street` / `plaza`，上色時用的地點設定圖）、wear（換裝，例如 `{ben: coat}`）、state（站位狀態）、
 gesture（灰模做不出的手勢；上色時只開放手臂與手，站位不變）、absent（設定圖裡有、但這一鏡已不在的東西，避免連戲錯誤）。
 

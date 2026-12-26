@@ -14,7 +14,7 @@
    "beats": 5,
    "framing": "大遠景・俯角",
    "action": "聖誕前夕的雪夜街角，路燈與對街窗戶亮著暖光。撐傘的情侶、遛狗的人各走各的，路邊有雪人與紅色郵筒。咖啡廳的大窗最亮，一隻橘貓獨自坐在窗前的雪地上。",
-   "camera_move": "從路燈高度緩慢下降並推近",
+   "camera_move": "下降並推近（前進 3m；下降 1m；0.0–4.2 秒，緩起緩停；主體大小變為 136%）",
    "emotion": "熱鬧裡的孤單",
    "music": "風聲，鋼琴單音，主題前半句",
    "transition": "由黑淡入",
@@ -96,7 +96,42 @@
     "assets/characters/extras.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     4.211,
+     9.007,
+     2.116
+    ],
+    "target": [
+     -1.6,
+     2.6,
+     1.7
+    ],
+    "lens_mm": 28
+   },
+   "move_seconds": [
+    0.0,
+    4.17
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.67,
+     "action": "雪落下；情侶撐傘往畫面左側走，遛狗的人停著等狗聞雪"
+    },
+    {
+     "from": 1.67,
+     "to": 4.17,
+     "action": "鏡頭降到窗邊高度，注意力落到窗前獨坐的橘貓"
+    }
+   ],
+   "video_prompt": "Slow crane down combined with a gentle push-in toward the glowing cafe window; the framing tightens by about one third. The couple under the red umbrella strolls toward the left side of the frame. The dog walker stands still while the shiba sniffs the snow. The orange cat sits motionless in front of the window. Steady snowfall. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv010.jpg",
+    "end_clay": "motion/end/mv010.jpg",
+    "previs": "motion/clips/mv010.mp4"
+   }
   },
   {
    "id": "mv020",
@@ -106,8 +141,8 @@
    "seconds": 2.5,
    "beats": 3,
    "framing": "低角度全景",
-   "action": "貼近地面的高度。遛狗的人從後方走過，狗回頭看了貓一眼，被牽繩帶走。橘貓身上積著一點雪，沒有動。",
-   "camera_move": "低角度固定，路人從右往左穿過",
+   "action": "貼近地面的高度。遛狗的人由左往右走過，狗轉頭看了貓一眼，被牽繩帶走。橘貓身上積著一點雪，沒有動。",
+   "camera_move": "固定（攝影機完全不動）",
    "emotion": "被忽略",
    "music": "餘音散去，只剩風聲",
    "transition": "硬切，對在小節第一拍",
@@ -181,7 +216,39 @@
     "assets/characters/extras.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -1.548,
+     10.445,
+     0.55
+    ],
+    "target": [
+     1.977,
+     4.34,
+     0.37
+    ],
+    "lens_mm": 45
+   },
+   "move_seconds": null,
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "遛狗的人由畫面左往右走，狗走在前面"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "狗轉頭看貓，牽繩一緊被帶著繼續走；貓完全不動"
+    }
+   ],
+   "video_prompt": "Locked-off low-angle camera, no camera movement at all. The dog walker and the shiba walk from left to right along the snowy sidewalk. The shiba turns its head to look at the cat, then the leash tightens and it keeps walking. The cat, seen from behind, never moves. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv020.jpg",
+    "end_clay": "motion/end/mv020.jpg",
+    "previs": "motion/clips/mv020.mp4"
+   }
   },
   {
    "id": "mv030",
@@ -192,7 +259,7 @@
    "beats": 4,
    "framing": "全景・框中框",
    "action": "從貓的背後看向窗內。暖黃的窗裡，Ann 和 Ben 對坐，誰也沒有說話。貓的耳朵轉向他們。",
-   "camera_move": "緩慢往窗戶推近，焦點由貓移到兩人",
+   "camera_move": "推近，焦點由貓轉到窗內（前進 1.6m；0.0–3.3 秒，緩起緩停；主體大小變為 140%；焦點 貓 → Ann（0.8–2.1 秒））",
    "emotion": "溫暖，但隔著玻璃",
    "music": "鋼琴重複前半句，加一個低音",
    "transition": "硬切，視線接續",
@@ -269,7 +336,42 @@
     "assets/characters/extras.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     0.166,
+     6.403,
+     1.264
+    ],
+    "target": [
+     0.046,
+     0.803,
+     0.964
+    ],
+    "lens_mm": 34
+   },
+   "move_seconds": [
+    0.0,
+    3.33
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "貓的背影清楚，窗內微糊；貓耳轉向店內"
+    },
+    {
+     "from": 0.83,
+     "to": 3.33,
+     "action": "焦點移到窗內對坐的兩人；兩人都沒有說話"
+    }
+   ],
+   "video_prompt": "Slow steady push-in toward the window, subjects grow about 40 percent larger, the cat slides out through the bottom of the frame. Rack focus from the cat in the foreground to the couple seated inside. The cat's ears twitch once. The couple sits almost still, not talking. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv030.jpg",
+    "end_clay": "motion/end/mv030.jpg",
+    "previs": "motion/clips/mv030.mp4"
+   }
   },
   {
    "id": "mv040",
@@ -280,7 +382,7 @@
    "beats": 4,
    "framing": "店內全景",
    "action": "由窗外進到店內。店員從吧檯遞出熱可可，小女孩踮腳等著，媽媽在一旁笑。遠處窗邊，Ann 和 Ben 的桌子特別安靜。",
-   "camera_move": "由吧檯緩慢橫移到窗邊那一桌",
+   "camera_move": "推近並向左搖，由吧檯帶到窗邊桌（前進 1m；左搖 13°；0.4–3.3 秒，緩起緩停；主體大小變為 120%）",
    "emotion": "別人的快樂",
    "music": "分解和弦與輕弦樂進入",
    "transition": "推近的動作接續，穿過玻璃",
@@ -356,7 +458,42 @@
     "assets/characters/ben/outfit.png",
     "assets/characters/extras.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -2.236,
+     -2.364,
+     1.59
+    ],
+    "target": [
+     1.305,
+     2.302,
+     0.94
+    ],
+    "lens_mm": 24
+   },
+   "move_seconds": [
+    0.42,
+    3.33
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.67,
+     "action": "店員把熱可可遞給小女孩，小女孩踮腳接過，媽媽微笑"
+    },
+    {
+     "from": 1.67,
+     "to": 3.33,
+     "action": "吧檯滑出右側，畫面落在安靜的窗邊桌"
+    }
+   ],
+   "video_prompt": "The camera pushes in slowly while panning left, leaving the counter on the right and settling on the quiet couple at the window table. The barista hands a cup of cocoa to the little girl, who rises on tiptoe. The mother smiles. The couple at the table barely moves. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv040.jpg",
+    "end_clay": "motion/end/mv040.jpg",
+    "previs": "motion/clips/mv040.mp4"
+   }
   },
   {
    "id": "mv050",
@@ -367,7 +504,7 @@
    "beats": 3,
    "framing": "特寫・杯子",
    "action": "桌面特寫。兩杯咖啡隔著燭火，Ann 的手握著杯子，Ben 那杯一口都沒動。",
-   "camera_move": "固定機位，焦點由 Ann 的手移到 Ben 的杯子",
+   "camera_move": "微微向右橫移，帶向 Ben 的杯子（右移 0.12m；0.4–2.5 秒，緩起緩停）",
    "emotion": "沉默",
    "music": "分解和弦變輕，和弦懸著",
    "transition": "硬切",
@@ -418,7 +555,42 @@
     "assets/characters/ben/expressions.png",
     "assets/characters/ben/outfit.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     0.134,
+     -0.009,
+     1.05
+    ],
+    "target": [
+     0.134,
+     1.591,
+     0.797
+    ],
+    "lens_mm": 60
+   },
+   "move_seconds": [
+    0.42,
+    2.5
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "Ann 的手指在杯上輕輕收緊"
+    },
+    {
+     "from": 0.83,
+     "to": 2.5,
+     "action": "鏡頭滑向 Ben 那杯；燭火微晃，熱氣很淡"
+    }
+   ],
+   "video_prompt": "Close-up with a very small, slow slide to the right, shifting attention from the hand holding the left mug to the untouched mug on the right. The fingers tighten slightly. The candle flame flickers softly, faint steam rises. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv050.jpg",
+    "end_clay": "motion/end/mv050.jpg",
+    "previs": "motion/clips/mv050.mp4"
+   }
   },
   {
    "id": "mv060",
@@ -429,7 +601,7 @@
    "beats": 3,
    "framing": "特寫・Ann",
    "action": "Ann 看著 Ben，嘴唇微張又閉上，想問卻沒問。燭光在眼裡晃動，身後聖誕樹燈柔和失焦。",
-   "camera_move": "極慢推近",
+   "camera_move": "極慢推近（前進 0.2m；0.0–2.5 秒，緩起緩停；主體大小變為 111%）",
    "emotion": "猶豫不安",
    "music": "鋼琴短句，像欲言又止",
    "transition": "硬切",
@@ -469,7 +641,42 @@
     "assets/characters/ann/expressions.png",
     "assets/characters/ann/outfit.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     0.889,
+     0.644,
+     1.114
+    ],
+    "target": [
+     -0.856,
+     1.652,
+     1.114
+    ],
+    "lens_mm": 85
+   },
+   "move_seconds": [
+    0.0,
+    2.5
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "Ann 看著畫面右側的 Ben，嘴唇微張"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "話沒說出口，嘴閉上，眼神微微下沉"
+    }
+   ],
+   "video_prompt": "Barely perceptible push-in on her face, about 10 percent closer. She looks toward frame right, her lips part as if to speak, then close again. One slow blink. Tree lights twinkle softly out of focus behind her. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv060.jpg",
+    "end_clay": "motion/end/mv060.jpg",
+    "previs": "motion/clips/mv060.mp4"
+   }
   },
   {
    "id": "mv070",
@@ -480,7 +687,7 @@
    "beats": 3,
    "framing": "特寫・Ben",
    "action": "Ben 垂下眼看著杯子，不敢對上她的視線，下顎繃緊。",
-   "camera_move": "固定機位，與上一鏡對稱",
+   "camera_move": "固定（攝影機完全不動）",
    "emotion": "愧疚，忍著",
    "music": "鋼琴句尾停在不解決的音",
    "transition": "硬切，正反打",
@@ -520,7 +727,39 @@
     "assets/characters/ben/expressions.png",
     "assets/characters/ben/outfit.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -0.991,
+     0.544,
+     1.202
+    ],
+    "target": [
+     0.754,
+     1.552,
+     1.202
+    ],
+    "lens_mm": 85
+   },
+   "move_seconds": null,
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "Ben 垂眼看杯子，下顎繃緊"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "眼神往畫面左側的 Ann 抬一下，又避開"
+    }
+   ],
+   "video_prompt": "Locked-off close-up, no camera movement. He looks down, jaw tense. His eyes flick up toward frame left for an instant, then drop away again. Only subtle breathing. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv070.jpg",
+    "end_clay": "motion/end/mv070.jpg",
+    "previs": "motion/clips/mv070.mp4"
+   }
   },
   {
    "id": "mv080",
@@ -531,7 +770,7 @@
    "beats": 3,
    "framing": "中景・老先生",
    "action": "靠牆的老先生停下手邊的報紙，抬眼看向窗邊那一桌，像是想起自己的往事，輕輕嘆氣。",
-   "camera_move": "固定機位",
+   "camera_move": "慢推近（前進 0.35m；0.4–2.5 秒，緩起緩停；主體大小變為 113%）",
    "emotion": "旁觀者的理解",
    "music": "大提琴低音第一次出現",
    "transition": "硬切",
@@ -569,7 +808,42 @@
    "reference_images": [
     "assets/characters/extras.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -2.194,
+     -1.328,
+     0.923
+    ],
+    "target": [
+     -3.843,
+     1.311,
+     0.923
+    ],
+    "lens_mm": 60
+   },
+   "move_seconds": [
+    0.42,
+    2.5
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "老先生的視線從報紙抬起"
+    },
+    {
+     "from": 0.83,
+     "to": 2.5,
+     "action": "望向畫面左側的窗邊桌，肩膀隨嘆息微微落下"
+    }
+   ],
+   "video_prompt": "Slow gentle push-in on the old man, about 12 percent closer. He raises his eyes from the newspaper, gazes toward frame left, and lets out a small sigh, shoulders lowering slightly. The newspaper stays on the table. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv080.jpg",
+    "end_clay": "motion/end/mv080.jpg",
+    "previs": "motion/clips/mv080.mp4"
+   }
   },
   {
    "id": "mv090",
@@ -580,7 +854,7 @@
    "beats": 4,
    "framing": "全景・側面",
    "action": "Ben 站起來，墨綠大衣搭在左手臂上，側身準備離開。Ann 仍坐著，抬頭看他，手還握著杯子。",
-   "camera_move": "隨他起身微微上搖",
+   "camera_move": "微微上升，跟著他站直（上升 0.15m；0.0–1.7 秒，緩起緩停）",
    "emotion": "話已經說不出口",
    "music": "大提琴接手主題前半句",
    "transition": "動作剪接，椅子往後的瞬間",
@@ -631,7 +905,47 @@
     "assets/characters/ben/expressions.png",
     "assets/characters/ben/outfit.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -0.358,
+     -3.739,
+     1.4
+    ],
+    "target": [
+     0.154,
+     1.134,
+     0.901
+    ],
+    "lens_mm": 32
+   },
+   "move_seconds": [
+    0.0,
+    1.67
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "Ben 站直，大衣搭在手臂上；椅子剛被推開"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "低頭看 Ann，兩人對望"
+    },
+    {
+     "from": 2.5,
+     "to": 3.33,
+     "action": "Ben 轉頭看向門口（畫面左側），腳還沒動"
+    }
+   ],
+   "video_prompt": "Very small upward camera rise at the start, then hold still. He finishes straightening up with the coat over his arm and looks down at her. She looks up at him, hand still on her mug. At the end he turns his head toward the door at frame left. He does not walk away yet. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv090.jpg",
+    "end_clay": "motion/end/mv090.jpg",
+    "previs": "motion/clips/mv090.mp4"
+   }
   },
   {
    "id": "mv100",
@@ -642,7 +956,7 @@
    "beats": 3,
    "framing": "中景・隔窗",
    "action": "店外看進去。小女孩跑到窗邊，臉貼近玻璃呵出霧氣；橘貓跳上積雪的外窗台，兩張臉隔著玻璃，鼻子對鼻子。",
-   "camera_move": "固定機位，隔著玻璃對望",
+   "camera_move": "固定（攝影機完全不動）",
    "emotion": "天真，全片唯一注意到貓的人",
    "music": "大提琴旋律下行，弦樂墊底",
    "transition": "硬切，形成對比",
@@ -716,7 +1030,39 @@
     "assets/characters/extras.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -0.4,
+     4.4,
+     1.28
+    ],
+    "target": [
+     0.9,
+     2.5,
+     1.06
+    ],
+    "lens_mm": 50
+   },
+   "move_seconds": null,
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "小女孩貼近玻璃，呵出一小片霧氣"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "貓低頭湊近，鼻子對鼻子；尾巴尖動一下"
+    }
+   ],
+   "video_prompt": "Locked-off camera, no camera movement. The little girl leans to the window and her breath leaves a small patch of fog on the glass. The cat leans in until they are nose to nose with the glass between them; the tip of its tail flicks. Snow falls. The background people stay still. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv100.jpg",
+    "end_clay": "motion/end/mv100.jpg",
+    "previs": "motion/clips/mv100.mp4"
+   }
   },
   {
    "id": "mv110",
@@ -727,7 +1073,7 @@
    "beats": 3,
    "framing": "過肩・Ann 肩後",
    "action": "越過 Ann 的肩膀看向門口。Ben 已穿上墨綠大衣，背對著我們停在門前，沒有馬上開門。前景的 Ann 失焦。",
-   "camera_move": "焦點由 Ann 移到遠處的 Ben",
+   "camera_move": "固定，焦點由 Ann 轉到 Ben（焦點 Ann → Ben（0.4–1.2 秒））",
    "emotion": "最後的機會",
    "music": "弦樂變薄，分解和弦停止",
    "transition": "硬切",
@@ -778,7 +1124,39 @@
     "assets/characters/ben/expressions.png",
     "assets/characters/ben/outfit.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -0.595,
+     2.635,
+     1.091
+    ],
+    "target": [
+     -2.969,
+     -1.968,
+     1.564
+    ],
+    "lens_mm": 40
+   },
+   "move_seconds": null,
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "前景 Ann 的背影清楚，她沒有出聲"
+    },
+    {
+     "from": 0.83,
+     "to": 2.5,
+     "action": "焦點到門前的 Ben；他背對鏡頭，肩膀起伏一次，手抬向門把"
+    }
+   ],
+   "video_prompt": "Locked-off over-the-shoulder shot, no camera movement. Rack focus from the woman's hair and shoulder in the foreground to the man standing at the door with his back to us. His shoulders rise and fall once, then his hand slowly lifts toward the door handle. The door stays closed. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv110.jpg",
+    "end_clay": "motion/end/mv110.jpg",
+    "previs": "motion/clips/mv110.mp4"
+   }
   },
   {
    "id": "mv120",
@@ -789,7 +1167,7 @@
    "beats": 3,
    "framing": "特寫・桌面",
    "action": "Ann 握著自己的杯子，對面是沒動過的咖啡和空掉的椅子。燭火偏了一下，門關上了。",
-   "camera_move": "由她的手緩慢橫移到空椅",
+   "camera_move": "微微向右橫移，帶向空椅（右移 0.14m；右搖 2°；0.0–2.1 秒，緩起緩停）",
    "emotion": "失去",
    "music": "只剩大提琴尾音與鋼琴兩個音",
    "transition": "硬切，對在關門聲",
@@ -829,7 +1207,42 @@
     "assets/characters/ann/expressions.png",
     "assets/characters/ann/outfit.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -0.752,
+     0.44,
+     1.12
+    ],
+    "target": [
+     0.151,
+     1.375,
+     0.79
+    ],
+    "lens_mm": 50
+   },
+   "move_seconds": [
+    0.0,
+    2.08
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "鏡頭離開 Ann 的手，滑向對面沒動過的杯子"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "冷風讓燭火偏向一側又回正；椅子空著"
+    }
+   ],
+   "video_prompt": "Small slow slide to the right, shifting attention from the hand on the mug to the untouched mug and the empty chair. A draft bends the candle flame sideways for a moment, then it recovers. The hand stays still. The chair remains empty, with nothing hanging on it. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv120.jpg",
+    "end_clay": "motion/end/mv120.jpg",
+    "previs": "motion/clips/mv120.mp4"
+   }
   },
   {
    "id": "mv130",
@@ -840,7 +1253,7 @@
    "beats": 4,
    "framing": "遠景",
    "action": "高處遠景。Ben 獨自走在咖啡廳側面的雪地人行道，身後留下一排腳印，門上的暖光照在他背後。大雪，路燈把他的影子拉長。橘貓坐在前方路中央。",
-   "camera_move": "高角度緩慢下降",
+   "camera_move": "下降並推近（前進 1.2m；下降 1.3m；0.0–3.3 秒，緩起緩停；主體大小變為 123%）",
    "emotion": "渺小，寒冷",
    "music": "鋼琴三個單音，越來越空",
    "transition": "遠景硬切",
@@ -889,7 +1302,42 @@
     "assets/characters/ben/outfit.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -8.925,
+     5.459,
+     1.586
+    ],
+    "target": [
+     -5.3,
+     0.4,
+     1.2
+    ],
+    "lens_mm": 30
+   },
+   "move_seconds": [
+    0.0,
+    3.33
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 2.5,
+     "action": "Ben 低頭在雪中慢慢走，留下腳印"
+    },
+    {
+     "from": 2.5,
+     "to": 3.33,
+     "action": "看見前方的貓，腳步變慢"
+    }
+   ],
+   "video_prompt": "Slow crane down with a gentle push-in, from a high angle to nearly eye level. The man in the long green coat walks slowly toward the cat with his head lowered, leaving footprints, then slows down. The cat sits still in his path. Heavy snow drifts through the lamplight. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv130.jpg",
+    "end_clay": "motion/end/mv130.jpg",
+    "previs": "motion/clips/mv130.mp4"
+   }
   },
   {
    "id": "mv140",
@@ -900,7 +1348,7 @@
    "beats": 3,
    "framing": "過肩・Ben 背後",
    "action": "越過 Ben 看向前方，橘貓端坐在雪地正中間，抬頭直直看著他，不讓路。",
-   "camera_move": "停下，與他的腳步同時靜止",
+   "camera_move": "短推後急停，與腳步同時停住（前進 0.35m；0.0–0.8 秒，急停；主體大小變為 111%）",
    "emotion": "意外",
    "music": "全部靜音 3 拍，只留風聲",
    "transition": "動作剪接，腳步停住",
@@ -949,7 +1397,42 @@
     "assets/characters/ben/outfit.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -4.961,
+     -1.822,
+     1.694
+    ],
+    "target": [
+     -5.561,
+     1.428,
+     0.644
+    ],
+    "lens_mm": 30
+   },
+   "move_seconds": [
+    0.0,
+    0.83
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "鏡頭跟著 Ben 的最後一步前進，然後一起停住"
+    },
+    {
+     "from": 0.83,
+     "to": 2.5,
+     "action": "完全靜止，只有雪落下；貓抬頭直視 Ben"
+    }
+   ],
+   "video_prompt": "The camera follows the man's last step forward, then stops dead at the same moment he stops, and holds completely still. The orange cat sits in the middle of the path and stares straight up at him without moving. Only the snow keeps falling. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv140.jpg",
+    "end_clay": "motion/end/mv140.jpg",
+    "previs": "motion/clips/mv140.mp4"
+   }
   },
   {
    "id": "mv150",
@@ -960,7 +1443,7 @@
    "beats": 4,
    "framing": "大遠景・仰角",
    "action": "回憶。去年聖誕的高雄中央公園，二十六公尺高的星光聖誕樹亮著藍紫色的光，燈串向兩側展開。整點的人造雪落下，人群抬頭驚呼，Ann 和 Ben 的背影並肩站在最前面。",
-   "camera_move": "由兩人背影緩慢上搖到樹頂的星星",
+   "camera_move": "上仰並推近，由兩人帶到樹頂的星星（前進 3m；上仰 9°；0.4–3.3 秒，緩起緩停；主體大小變為 109%）",
    "emotion": "初見的悸動",
    "music": "音樂盒奏主題前半句，弦樂輕輕展開",
    "transition": "白雪疊化，貓的眼睛轉成樹頂的星光",
@@ -1011,7 +1494,42 @@
     "assets/characters/ben/expressions.png",
     "assets/characters/ben/outfit.png",
     "assets/sets/kaohsiung_plaza/plaza.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     0.0,
+     -31.106,
+     2.492
+    ],
+    "target": [
+     0.0,
+     1.02,
+     16.996
+    ],
+    "lens_mm": 24
+   },
+   "move_seconds": [
+    0.42,
+    3.33
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "兩人並肩的背影，抬頭看樹"
+    },
+    {
+     "from": 0.83,
+     "to": 3.33,
+     "action": "鏡頭上仰，沿著燈海到樹頂的星星；人造雪灑下"
+    }
+   ],
+   "video_prompt": "The camera tilts up while drifting forward, rising from the couple seen from behind to the blazing star at the top of the giant Christmas tree; the couple leaves through the bottom of the frame. Lights shimmer in waves of blue and violet, artificial snow sparkles as it falls. Dreamy soft glow. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv150.jpg",
+    "end_clay": "motion/end/mv150.jpg",
+    "previs": "motion/clips/mv150.mp4"
+   }
   },
   {
    "id": "mv160",
@@ -1022,7 +1540,7 @@
    "beats": 3,
    "framing": "中景・雙人",
    "action": "回憶。Ann 伸手接住一片人造雪花，笑著遞給 Ben 看；Ben 只看著她，忘了抬頭看樹。身後是巨大的聖誕樹與模糊的燈海。",
-   "camera_move": "緩慢環繞半圈",
+   "camera_move": "緩慢環繞約 18 度（環繞 18°；0.0–2.5 秒，緩起緩停）",
    "emotion": "心動",
    "music": "音樂盒第一次補完後半句，回到主和弦",
    "transition": "疊化回到現在",
@@ -1073,7 +1591,42 @@
     "assets/characters/ben/expressions.png",
     "assets/characters/ben/outfit.png",
     "assets/sets/kaohsiung_plaza/plaza.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     1.193,
+     -21.187,
+     1.2
+    ],
+    "target": [
+     0.0,
+     -18.0,
+     1.62
+    ],
+    "lens_mm": 40
+   },
+   "move_seconds": [
+    0.0,
+    2.5
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "雪花落在 Ann 掌心，她笑著給 Ben 看"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "Ben 的手靠近她的手，眼睛只看著她"
+    }
+   ],
+   "video_prompt": "Slow arc around the couple, about 18 degrees, the camera sliding to the right while keeping both centered, with the glowing tree shifting behind them in parallax. A glowing snowflake rests on her palm and she smiles at him. He moves his hand closer to hers and looks only at her. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv160.jpg",
+    "end_clay": "motion/end/mv160.jpg",
+    "previs": "motion/clips/mv160.mp4"
+   }
   },
   {
    "id": "mv170",
@@ -1084,7 +1637,7 @@
    "beats": 3,
    "framing": "特寫・Ann",
    "action": "Ann 望著對面的空椅，眼眶濕潤但沒有落淚，努力抿住嘴唇。",
-   "camera_move": "靜止，只有燭光在臉上晃",
+   "camera_move": "固定（攝影機完全不動）",
    "emotion": "忍住眼淚",
    "music": "音樂盒漸遠，剩零星幾音",
    "transition": "在靜音中硬切",
@@ -1124,7 +1677,39 @@
     "assets/characters/ann/expressions.png",
     "assets/characters/ann/outfit.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     1.062,
+     0.544,
+     1.114
+    ],
+    "target": [
+     -0.682,
+     1.552,
+     1.114
+    ],
+    "lens_mm": 85
+   },
+   "move_seconds": null,
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "Ann 望著對面的空位，眼眶濕潤"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "抿住嘴唇，吸一口氣；沒有落淚"
+    }
+   ],
+   "video_prompt": "Locked-off close-up, no camera movement. Her eyes glisten but no tear falls. She presses her lips together and takes one small breath. Candlelight flickers gently across her face. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv170.jpg",
+    "end_clay": "motion/end/mv170.jpg",
+    "previs": "motion/clips/mv170.mp4"
+   }
   },
   {
    "id": "mv180",
@@ -1135,7 +1720,7 @@
    "beats": 3,
    "framing": "中近景・Ben",
    "action": "Ben 穿著墨綠大衣、肩上積雪，低頭看著貓，緊繃的表情鬆開，回頭望向還亮著的店。呼出的白氣散在路燈下。他想起了那場雪。",
-   "camera_move": "極慢推近",
+   "camera_move": "極慢推近（前進 0.35m；0.0–2.5 秒，緩起緩停；主體大小變為 117%）",
    "emotion": "想通了",
    "music": "鋼琴慢慢接回",
    "transition": "平行剪接",
@@ -1175,7 +1760,42 @@
     "assets/characters/ben/expressions.png",
     "assets/characters/ben/outfit.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -6.294,
+     1.669,
+     1.536
+    ],
+    "target": [
+     -5.392,
+     -0.576,
+     1.536
+    ],
+    "lens_mm": 70
+   },
+   "move_seconds": [
+    0.0,
+    2.5
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.25,
+     "action": "Ben 低頭看著腳邊的貓（畫面外），緊繃的表情鬆開"
+    },
+    {
+     "from": 1.25,
+     "to": 2.5,
+     "action": "轉頭看向發亮的店門，呼出白氣"
+    }
+   ],
+   "video_prompt": "Very slow push-in, about 15 percent closer. He looks down at something low outside the frame and his tense face softens. Then he turns his head toward the glowing door at frame left and exhales a small cloud of breath. Snow settles on his shoulders. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv180.jpg",
+    "end_clay": "motion/end/mv180.jpg",
+    "previs": "motion/clips/mv180.mp4"
+   }
   },
   {
    "id": "mv190",
@@ -1186,7 +1806,7 @@
    "beats": 2,
    "framing": "中景・側面",
    "action": "與「起身」同一個角度。店員彎身要收走 Ben 的杯子，一陣冷風讓燭火猛地偏向一側，兩人同時停住。",
-   "camera_move": "固定機位",
+   "camera_move": "固定（攝影機完全不動）",
    "emotion": "屏息",
    "music": "弦樂漸強，和弦往上推",
    "transition": "硬切",
@@ -1235,7 +1855,39 @@
     "assets/characters/ann/outfit.png",
     "assets/characters/extras.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -0.4,
+     -2.55,
+     1.25
+    ],
+    "target": [
+     0.05,
+     1.5,
+     1.05
+    ],
+    "lens_mm": 32
+   },
+   "move_seconds": null,
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "店員伸手要收走 Ben 的杯子"
+    },
+    {
+     "from": 0.83,
+     "to": 1.67,
+     "action": "冷風讓燭火猛地偏向一側，兩人同時停住"
+    }
+   ],
+   "video_prompt": "Locked-off side view, no camera movement. The barista reaches for the untouched mug. A sudden draft bends the candle flame sharply to one side and both women freeze. The chair stays empty with nothing hanging on it. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv190.jpg",
+    "end_clay": "motion/end/mv190.jpg",
+    "previs": "motion/clips/mv190.mp4"
+   }
   },
   {
    "id": "mv200",
@@ -1246,7 +1898,7 @@
    "beats": 4,
    "framing": "過肩・Ann 肩後",
    "action": "與「門前」同一個角度，但這次他面向我們。Ben 滿身是雪站在門口，懷裡用大衣裹著橘貓，有點不好意思地看著 Ann。",
-   "camera_move": "焦點由遠處的 Ben 移回 Ann 的側影",
+   "camera_move": "固定，焦點停在 Ben，與「門前」同一機位（攝影機完全不動）",
    "emotion": "驚訝，鬆一口氣",
    "music": "門鈴一聲，全體合奏主題前半句，全片最滿",
    "transition": "硬切，與門前成對",
@@ -1306,7 +1958,44 @@
     "assets/characters/ben/outfit.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_corner/evening.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     -0.599,
+     2.636,
+     1.09
+    ],
+    "target": [
+     -2.941,
+     -1.953,
+     1.564
+    ],
+    "lens_mm": 40
+   },
+   "move_seconds": null,
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 0.83,
+     "action": "門鈴響過，Ben 抱著貓站在門口，肩上的雪還沒化"
+    },
+    {
+     "from": 0.83,
+     "to": 2.5,
+     "action": "不好意思地微微低頭，再抬眼看 Ann"
+    },
+    {
+     "from": 2.5,
+     "to": 3.33,
+     "action": "前景的 Ann 肩膀放鬆，頭微微抬起"
+    }
+   ],
+   "video_prompt": "Locked-off over-the-shoulder shot, no camera movement, focus on the man at the door. He holds the orange cat against his chest, lowers his head a little in embarrassment, then lifts his eyes to the woman and gives a faint smile. The cat blinks. The woman in the soft foreground lifts her head slightly. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv200.jpg",
+    "end_clay": "motion/end/mv200.jpg",
+    "previs": "motion/clips/mv200.mp4"
+   }
   },
   {
    "id": "mv210",
@@ -1317,7 +2006,7 @@
    "beats": 5,
    "framing": "中景・框中框",
    "action": "回到開場的窗外。雪停了。窗裡 Ann 和 Ben 站在桌邊面對面微笑，小女孩踮腳摸著窗台上的橘貓；貓坐在溫暖的室內，看著我們這一側的街。",
-   "camera_move": "緩慢拉遠上升，與開場相反",
+   "camera_move": "拉遠並上升（後退 2.2m；上升 0.7m；0.8–4.2 秒，緩起緩停；主體大小變為 66%）",
    "emotion": "釋懷，溫暖",
    "music": "鋼琴獨自補完後半句，落在主和弦",
    "transition": "停留後淡出至黑",
@@ -1394,7 +2083,42 @@
     "assets/characters/extras.png",
     "assets/characters/animals.png",
     "assets/sets/cafe_town/street.png"
-   ]
+   ],
+   "camera_end": {
+    "position": [
+     0.318,
+     8.796,
+     1.74
+    ],
+    "target": [
+     0.12,
+     2.4,
+     1.36
+    ],
+    "lens_mm": 45
+   },
+   "move_seconds": [
+    0.83,
+    4.17
+   ],
+   "performance": [
+    {
+     "from": 0.0,
+     "to": 1.67,
+     "action": "Ann 和 Ben 對視微笑；小女孩輕摸貓"
+    },
+    {
+     "from": 1.67,
+     "to": 4.17,
+     "action": "鏡頭退回街上；貓看著鏡頭，慢慢眨眼；雪已經停了"
+    }
+   ],
+   "video_prompt": "Slow pull-back and rise, the window becoming smaller within the brick facade, the reverse of the opening shot. Inside, the couple faces each other and smiles, the little girl gently strokes the cat. The cat looks out at us and blinks slowly. The snow has stopped, the air is clear and still. Japanese cel-shaded anime, clean line art, two-tone shadows. Use the input image as the exact first frame and keep its character designs, costumes, props, room layout, screen direction and lighting. One continuous shot. No cuts, no new characters, no text, no morphing.",
+   "motion": {
+    "diagram": "motion/boards/mv210.jpg",
+    "end_clay": "motion/end/mv210.jpg",
+    "previs": "motion/clips/mv210.mp4"
+   }
   }
  ]
 }

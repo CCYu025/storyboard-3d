@@ -1,0 +1,193 @@
+# 每鏡的運鏡與演出。分鏡完稿 = 第一格；camera.by 是「從第一格起」的移動量。
+#   by：dolly 前進、truck 右移、pedestal 上升（公尺）；pan 右轉、tilt 上仰、orbit 逆時針環繞（度）。負值為反向
+#   lock：移動時仍對準原本的目標    when：移動的起訖拍    ease：smooth（緩起緩停）或 stop（一開始就動、明確停住）
+#   focus：焦點轉移 [從誰, 到誰, 起拍, 訖拍]    walk：走位 {id: [東, 北]} 公尺    keep：結束畫面仍要看得到的主體
+#   beats：[起拍, 訖拍, 演出]    prompt：給影片生成模型的英文描述（共同的畫風與限制由程式加上）
+mv010:
+  move: 下降並推近
+  by: {dolly: 3.0, pedestal: -1.0}
+  lock: true
+  when: [0, 5]
+  walk: {pass_man: [1.6, 0], pass_woman: [1.6, 0], umbrella: [1.6, 0]}
+  keep: [cat]
+  beats:
+    - [0, 2, 雪落下；情侶撐傘往畫面左側走，遛狗的人停著等狗聞雪]
+    - [2, 5, 鏡頭降到窗邊高度，注意力落到窗前獨坐的橘貓]
+  prompt: Slow crane down combined with a gentle push-in toward the glowing cafe window; the framing tightens by about one third. The couple under the red umbrella strolls toward the left side of the frame. The dog walker stands still while the shiba sniffs the snow. The orange cat sits motionless in front of the window. Steady snowfall.
+mv020:
+  move: 固定
+  walk: {walker: [-2.0, 0], dog: [-2.0, 0]}
+  keep: [cat]
+  beats:
+    - [0, 1.5, 遛狗的人由畫面左往右走，狗走在前面]
+    - [1.5, 3, 狗轉頭看貓，牽繩一緊被帶著繼續走；貓完全不動]
+  prompt: Locked-off low-angle camera, no camera movement at all. The dog walker and the shiba walk from left to right along the snowy sidewalk. The shiba turns its head to look at the cat, then the leash tightens and it keeps walking. The cat, seen from behind, never moves.
+mv030:
+  move: 推近，焦點由貓轉到窗內
+  by: {dolly: 1.6}
+  when: [0, 4]
+  focus: [cat, ann, 1, 2.5]
+  keep: [ann, ben]
+  beats:
+    - [0, 1, 貓的背影清楚，窗內微糊；貓耳轉向店內]
+    - [1, 4, 焦點移到窗內對坐的兩人；兩人都沒有說話]
+  prompt: Slow steady push-in toward the window, subjects grow about 40 percent larger, the cat slides out through the bottom of the frame. Rack focus from the cat in the foreground to the couple seated inside. The cat's ears twitch once. The couple sits almost still, not talking.
+mv040:
+  move: 推近並向左搖，由吧檯帶到窗邊桌
+  by: {dolly: 1.0, pan: -13}
+  when: [0.5, 4]
+  keep: [ann, ben]
+  beats:
+    - [0, 2, 店員把熱可可遞給小女孩，小女孩踮腳接過，媽媽微笑]
+    - [2, 4, 吧檯滑出右側，畫面落在安靜的窗邊桌]
+  prompt: The camera pushes in slowly while panning left, leaving the counter on the right and settling on the quiet couple at the window table. The barista hands a cup of cocoa to the little girl, who rises on tiptoe. The mother smiles. The couple at the table barely moves.
+mv050:
+  move: 微微向右橫移，帶向 Ben 的杯子
+  by: {truck: 0.12}
+  when: [0.5, 3]
+  keep: [cup_a, cup_b]
+  beats:
+    - [0, 1, Ann 的手指在杯上輕輕收緊]
+    - [1, 3, 鏡頭滑向 Ben 那杯；燭火微晃，熱氣很淡]
+  prompt: Close-up with a very small, slow slide to the right, shifting attention from the hand holding the left mug to the untouched mug on the right. The fingers tighten slightly. The candle flame flickers softly, faint steam rises.
+mv060:
+  move: 極慢推近
+  by: {dolly: 0.20}
+  when: [0, 3]
+  keep: [ann]
+  beats:
+    - [0, 1.5, Ann 看著畫面右側的 Ben，嘴唇微張]
+    - [1.5, 3, 話沒說出口，嘴閉上，眼神微微下沉]
+  prompt: Barely perceptible push-in on her face, about 10 percent closer. She looks toward frame right, her lips part as if to speak, then close again. One slow blink. Tree lights twinkle softly out of focus behind her.
+mv070:
+  move: 固定
+  keep: [ben]
+  beats:
+    - [0, 1.5, Ben 垂眼看杯子，下顎繃緊]
+    - [1.5, 3, 眼神往畫面左側的 Ann 抬一下，又避開]
+  prompt: Locked-off close-up, no camera movement. He looks down, jaw tense. His eyes flick up toward frame left for an instant, then drop away again. Only subtle breathing.
+mv080:
+  move: 慢推近
+  by: {dolly: 0.35}
+  when: [0.5, 3]
+  keep: [grandpa]
+  beats:
+    - [0, 1, 老先生的視線從報紙抬起]
+    - [1, 3, 望向畫面左側的窗邊桌，肩膀隨嘆息微微落下]
+  prompt: Slow gentle push-in on the old man, about 12 percent closer. He raises his eyes from the newspaper, gazes toward frame left, and lets out a small sigh, shoulders lowering slightly. The newspaper stays on the table.
+mv090:
+  move: 微微上升，跟著他站直
+  by: {pedestal: 0.15}
+  lock: true
+  when: [0, 2]
+  keep: [ann, ben]
+  beats:
+    - [0, 1.5, Ben 站直，大衣搭在手臂上；椅子剛被推開]
+    - [1.5, 3, 低頭看 Ann，兩人對望]
+    - [3, 4, Ben 轉頭看向門口（畫面左側），腳還沒動]
+  prompt: Very small upward camera rise at the start, then hold still. He finishes straightening up with the coat over his arm and looks down at her. She looks up at him, hand still on her mug. At the end he turns his head toward the door at frame left. He does not walk away yet.
+mv100:
+  move: 固定
+  keep: [cat, child]
+  beats:
+    - [0, 1.5, 小女孩貼近玻璃，呵出一小片霧氣]
+    - [1.5, 3, 貓低頭湊近，鼻子對鼻子；尾巴尖動一下]
+  prompt: Locked-off camera, no camera movement. The little girl leans to the window and her breath leaves a small patch of fog on the glass. The cat leans in until they are nose to nose with the glass between them; the tip of its tail flicks. Snow falls. The background people stay still.
+mv110:
+  move: 固定，焦點由 Ann 轉到 Ben
+  focus: [ann, ben, 0.5, 1.5]
+  keep: [ben]
+  beats:
+    - [0, 1, 前景 Ann 的背影清楚，她沒有出聲]
+    - [1, 3, 焦點到門前的 Ben；他背對鏡頭，肩膀起伏一次，手抬向門把]
+  prompt: Locked-off over-the-shoulder shot, no camera movement. Rack focus from the woman's hair and shoulder in the foreground to the man standing at the door with his back to us. His shoulders rise and fall once, then his hand slowly lifts toward the door handle. The door stays closed.
+mv120:
+  move: 微微向右橫移，帶向空椅
+  by: {truck: 0.14, pan: 2}
+  when: [0, 2.5]
+  keep: [cup_b]
+  beats:
+    - [0, 1.5, 鏡頭離開 Ann 的手，滑向對面沒動過的杯子]
+    - [1.5, 3, 冷風讓燭火偏向一側又回正；椅子空著]
+  prompt: Small slow slide to the right, shifting attention from the hand on the mug to the untouched mug and the empty chair. A draft bends the candle flame sideways for a moment, then it recovers. The hand stays still. The chair remains empty, with nothing hanging on it.
+mv130:
+  move: 下降並推近
+  by: {dolly: 1.2, pedestal: -1.3}
+  lock: true
+  when: [0, 4]
+  walk: {ben: [0.06, 0.6]}
+  keep: [ben, cat]
+  beats:
+    - [0, 3, Ben 低頭在雪中慢慢走，留下腳印]
+    - [3, 4, 看見前方的貓，腳步變慢]
+  prompt: Slow crane down with a gentle push-in, from a high angle to nearly eye level. The man in the long green coat walks slowly toward the cat with his head lowered, leaving footprints, then slows down. The cat sits still in his path. Heavy snow drifts through the lamplight.
+mv140:
+  move: 短推後急停，與腳步同時停住
+  by: {dolly: 0.35}
+  when: [0, 1]
+  ease: stop
+  keep: [cat]
+  beats:
+    - [0, 1, 鏡頭跟著 Ben 的最後一步前進，然後一起停住]
+    - [1, 3, 完全靜止，只有雪落下；貓抬頭直視 Ben]
+  prompt: The camera follows the man's last step forward, then stops dead at the same moment he stops, and holds completely still. The orange cat sits in the middle of the path and stares straight up at him without moving. Only the snow keeps falling.
+mv150:
+  move: 上仰並推近，由兩人帶到樹頂的星星
+  by: {dolly: 3.0, tilt: 9}
+  when: [0.5, 4]
+  keep: [star_tree]
+  beats:
+    - [0, 1, 兩人並肩的背影，抬頭看樹]
+    - [1, 4, 鏡頭上仰，沿著燈海到樹頂的星星；人造雪灑下]
+  prompt: The camera tilts up while drifting forward, rising from the couple seen from behind to the blazing star at the top of the giant Christmas tree; the couple leaves through the bottom of the frame. Lights shimmer in waves of blue and violet, artificial snow sparkles as it falls. Dreamy soft glow.
+mv160:
+  move: 緩慢環繞約 18 度
+  by: {orbit: 18}
+  when: [0, 3]
+  keep: [ann, ben]
+  beats:
+    - [0, 1.5, 雪花落在 Ann 掌心，她笑著給 Ben 看]
+    - [1.5, 3, Ben 的手靠近她的手，眼睛只看著她]
+  prompt: Slow arc around the couple, about 18 degrees, the camera sliding to the right while keeping both centered, with the glowing tree shifting behind them in parallax. A glowing snowflake rests on her palm and she smiles at him. He moves his hand closer to hers and looks only at her.
+mv170:
+  move: 固定
+  keep: [ann]
+  beats:
+    - [0, 1.5, Ann 望著對面的空位，眼眶濕潤]
+    - [1.5, 3, 抿住嘴唇，吸一口氣；沒有落淚]
+  prompt: Locked-off close-up, no camera movement. Her eyes glisten but no tear falls. She presses her lips together and takes one small breath. Candlelight flickers gently across her face.
+mv180:
+  move: 極慢推近
+  by: {dolly: 0.35}
+  when: [0, 3]
+  keep: [ben]
+  beats:
+    - [0, 1.5, Ben 低頭看著腳邊的貓（畫面外），緊繃的表情鬆開]
+    - [1.5, 3, 轉頭看向發亮的店門，呼出白氣]
+  prompt: Very slow push-in, about 15 percent closer. He looks down at something low outside the frame and his tense face softens. Then he turns his head toward the glowing door at frame left and exhales a small cloud of breath. Snow settles on his shoulders.
+mv190:
+  move: 固定
+  keep: [ann, barista]
+  beats:
+    - [0, 1, 店員伸手要收走 Ben 的杯子]
+    - [1, 2, 冷風讓燭火猛地偏向一側，兩人同時停住]
+  prompt: Locked-off side view, no camera movement. The barista reaches for the untouched mug. A sudden draft bends the candle flame sharply to one side and both women freeze. The chair stays empty with nothing hanging on it.
+mv200:
+  move: 固定，焦點停在 Ben，與「門前」同一機位
+  focus: [ben, ben, 0, 1]
+  keep: [ann, ben]
+  beats:
+    - [0, 1, 門鈴響過，Ben 抱著貓站在門口，肩上的雪還沒化]
+    - [1, 3, 不好意思地微微低頭，再抬眼看 Ann]
+    - [3, 4, 前景的 Ann 肩膀放鬆，頭微微抬起]
+  prompt: Locked-off over-the-shoulder shot, no camera movement, focus on the man at the door. He holds the orange cat against his chest, lowers his head a little in embarrassment, then lifts his eyes to the woman and gives a faint smile. The cat blinks. The woman in the soft foreground lifts her head slightly.
+mv210:
+  move: 拉遠並上升
+  by: {dolly: -2.2, pedestal: 0.7}
+  lock: true
+  when: [1, 5]
+  keep: [ann, ben, cat]
+  beats:
+    - [0, 2, Ann 和 Ben 對視微笑；小女孩輕摸貓]
+    - [2, 5, 鏡頭退回街上；貓看著鏡頭，慢慢眨眼；雪已經停了]
+  prompt: Slow pull-back and rise, the window becoming smaller within the brick facade, the reverse of the opening shot. Inside, the couple faces each other and smiles, the little girl gently strokes the cat. The cat looks out at us and blinks slowly. The snow has stopped, the air is clear and still.

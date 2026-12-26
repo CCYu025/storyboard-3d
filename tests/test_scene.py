@@ -199,3 +199,29 @@ def test_score_matches_the_cut():
     assert not [n for n in notes if quiet <= n[1] < memory]                      # 貓擋路時全部靜音
     assert min(b for k, b in notes if k == "music_box") == memory                # 音樂盒從回憶才出現
     assert min(b for k, b in notes if k == "bell") == start["回來"]
+
+
+def test_every_mv_camera_move_is_clear():
+    from src import motion
+    all_shots = motion.shots("scenes/mv010")
+    assert [e for s in all_shots for e in motion.check(s)] == []
+    for s in all_shots:                                          # 第一格必須就是完稿的機位
+        cam, walk, _ = s.at(0)
+        assert np.allclose(cam.pos, s.cam.pos) and all(np.allclose(d, 0) for d in walk.values())
+
+
+def test_camera_moves_go_the_named_way():
+    from src.camera import Camera
+    from src.motion import move_camera
+    cam = Camera("t", np.array([0, -5.0, 1]), np.array([0, 0, 1.0]), 35)      # 朝北看，右手邊是東
+    go = lambda **by: move_camera(cam, by, 1)
+    assert np.allclose(go(dolly=1).pos, [0, -4, 1]) and np.allclose(go(truck=1).pos, [1, -5, 1])
+    assert go(pan=10).target[0] > 0 and go(tilt=10).target[2] > 1 and go(orbit=20).pos[0] > 0
+    assert np.isclose(np.linalg.norm(go(orbit=20).pos - cam.target), 5)
+
+
+def test_motion_check_catches_a_collision():
+    from src import motion
+    s = next(x for x in motion.shots("scenes/mv010") if x.id == "mv030")
+    s.m = {**s.m, "by": {"pedestal": -2}}
+    assert any("撞到" in e for e in motion.check(s))
